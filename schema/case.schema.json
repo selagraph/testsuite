@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://selagraph.org/testsuite/case.schema.json",
+  "title": "A Selagraph conformance case (Selagraph R8, Conformance suite)",
+  "type": "object",
+  "required": ["id", "clause", "kind", "input", "expect"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+/[a-z0-9-]+/[0-9]{3}$",
+      "description": "The test identifier: <document>/<clause-file>/<nnn>."
+    },
+    "clause": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+#[a-z0-9-]+$",
+      "description": "The clause the case tests: <document>#<clause>."
+    },
+    "kind": {
+      "enum": ["read", "diagnose", "evaluate", "project"],
+      "description": "read expects the graph; diagnose the codes; evaluate a value; project the bytes."
+    },
+    "input": {"type": "string", "description": "The Selagraph document the case reads."},
+    "modules": {"type": "array", "items": {"type": "string"}, "description": "The models loaded for the case."},
+    "schemas": {"type": "array", "items": {"type": "string"}, "description": "Schema files under schemas/ the case loads."},
+    "inputs": {"description": "Values bound for an evaluation."},
+    "base": {"type": "string", "description": "The graph a diff or a merge compares against."},
+    "expr": {"type": "string", "description": "The expression an evaluate case computes over input."},
+    "target": {"type": "string", "description": "The target a project case projects to."},
+    "expect": {"type": "object", "description": "What a conforming processor produces."}
+  }
+}

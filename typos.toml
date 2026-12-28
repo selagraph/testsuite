@@ -1,0 +1,10 @@
+# Configuration for typos spell checker — https://github.com/crate-ci/typos
+[files]
+extend-exclude = ["schemas/"]
+
+[default.extend-words]
+selagraph = "selagraph"
+Selagraph = "Selagraph"
+LutaML = "LutaML"
+lutaml = "lutaml"
+Oryza = "Oryza"
