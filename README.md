@@ -16,6 +16,9 @@ it — as a git submodule at `testsuite/`, read by its runner.
   and the documents it covers.
 - `cases/<document>/<clause>.yaml` — one directory per document, one file per
   clause; each file is a `cases:` list.
+- `samples/` — the syntax-v2 sample corpus (G4), one document per feature,
+  mirrored from `selagraph/docs` `samples/`. Every runtime parses every sample
+  green.
 - `schema/case.schema.json` — the shape of a case.
 - `schemas/` — the schemas the data cases validate against.
 - `tools/validate.py` — the gate: every case is well-formed before any runtime
