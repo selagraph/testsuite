@@ -55,9 +55,16 @@ def main() -> int:
             if case.get("kind") == "project" and "target" not in case:
                 problems.append(f"{file.relative_to(ROOT)}: project case {case_id} has no target")
 
+    samples = sorted((ROOT / "samples").glob("*.sel"))
+    if not samples:
+        problems.append("samples/: no sample documents")
+    for sample in samples:
+        if not sample.read_text().strip():
+            problems.append(f"{sample.relative_to(ROOT)}: empty sample")
+
     for problem in problems:
         print("FAIL", problem)
-    print(f"{len(ids)} cases, {len(problems)} problems")
+    print(f"{len(ids)} cases, {len(samples)} samples, {len(problems)} problems")
     return 1 if problems else 0
 
 
