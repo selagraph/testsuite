@@ -1,0 +1,223 @@
+lml "1.0"
+
+namespace iso-standard prefix iso iri "https://www.selagraph.org/ns/iso-standard#"
+
+models IsoStandard {
+  class Document {
+    attribute title, String
+    attribute identifier, String
+    attribute status, String
+    attribute language, String
+    attribute script, String
+    attribute revdate, String
+
+    mapping key_value {
+      map documentTitle to: title
+      map documentIdentifier to: identifier
+    }
+  }
+
+  class Section {
+    attribute title, String
+    attribute status, String
+    attribute number, String
+    attribute unnumbered, Boolean
+    attribute discrete, Boolean
+  }
+
+  class Section.Foreword < Section {
+    attribute unnumbered, Boolean
+  }
+
+  class Section.Introduction < Section {
+    attribute unnumbered, Boolean
+  }
+
+  class Section.Scope < Section {
+    attribute statement, String
+  }
+
+  class Section.Normref < Section {
+    attribute references, String
+  }
+
+  class Section.Terms < Section {
+    attribute statement, String
+  }
+
+  class Section.Clause < Section {
+    attribute statement, String
+  }
+
+  class Section.Annex < Section {
+    attribute statement, String
+  }
+
+  class Term {
+    attribute term, String { cardinality 1 }
+    attribute definition, String
+    attribute source, String
+    attribute designation, String
+  }
+
+  class Requirement {
+    attribute obligation, Obligation { cardinality 1 }
+    attribute statement, String { cardinality 1 }
+    attribute verification, Verification
+
+    mapping key_value {
+      map requirementStatement to: statement
+    }
+  }
+
+  class Verification {
+    attribute method, VerificationMethod
+    attribute criteria, String
+    attribute description, String
+  }
+
+  class Admonition {
+    attribute kind, AdmonitionKind
+    attribute title, String
+    attribute body, String
+  }
+
+  class Media {
+    attribute alt, String
+    attribute path, String
+    attribute title, String
+  }
+
+  enum Obligation {
+    value normative
+    value informative
+  }
+
+  enum VerificationMethod {
+    value inspection
+    value analysis
+    value demonstration
+    value test
+  }
+
+  enum AdmonitionKind {
+    value note
+    value tip
+    value important
+    value warning
+    value caution
+    value example
+  }
+}
+
+region iso-standard.foreword {
+  title: {
+    en: "Foreword"
+    fr: "Avant-propos"
+  }
+}
+
+region iso-standard.introduction {
+  title: {
+    en: "Introduction"
+    fr: "Introduction"
+  }
+}
+
+region iso-standard.scope {
+  title: {
+    en: "Scope"
+    fr: "Domaine d'application"
+  }
+}
+
+region iso-standard.normref {
+  title: {
+    en: "Normative references"
+    fr: "Références normatives"
+  }
+}
+
+region iso-standard.normref.title {
+  title: {
+    en: "Normative references"
+    fr: "Références normatives"
+  }
+}
+
+region iso-standard.terms {
+  title: {
+    en: "Terms and definitions"
+    fr: "Termes et définitions"
+  }
+}
+
+region iso-standard.terms.title {
+  title: {
+    en: "Terms and definitions"
+    fr: "Termes et définitions"
+  }
+}
+
+region iso-standard.bibliography {
+  title: {
+    en: "Bibliography"
+    fr: "Bibliographie"
+  }
+}
+
+region iso-standard.bibliography.title {
+  title: {
+    en: "Bibliography"
+    fr: "Bibliographie"
+  }
+}
+
+region iso-standard.annex {
+  title: {
+    en: "Annex"
+    fr: "Annexe"
+  }
+}
+
+profile iso-standard {
+  class Section.Foreword {
+    role: section
+    content: {
+      title: region(iso-standard.foreword)
+    }
+  }
+
+  class Section.Introduction {
+    role: section
+    content: {
+      title: region(iso-standard.introduction)
+    }
+  }
+
+  class Section.Scope {
+    role: section
+    content: {
+      title: region(iso-standard.scope)
+    }
+  }
+
+  class Section.Normref {
+    role: section
+    content: {
+      title: region(iso-standard.normref)
+    }
+  }
+
+  class Section.Terms {
+    role: section
+    content: {
+      title: region(iso-standard.terms)
+    }
+  }
+
+  projection html { target: "html" }
+  projection pdf { target: "pdf" }
+  projection xml { target: "xml" }
+  projection json { target: "json" }
+}

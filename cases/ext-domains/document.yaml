@@ -1,0 +1,66 @@
+# Selagraph Extension 9 — The document model; Numbering and title variants;
+# Requirements and conformance tests.
+cases:
+  - id: ext-domains/document/001
+    clause: ext-domains#the-document-model
+    kind: read
+    input: |
+      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      The scope.
+    expect:
+      node: iso-standard.section.scope
+      title: Scope
+      depth: 2
+  - id: ext-domains/document/002
+    clause: ext-domains#numbering-and-title-variants
+    kind: read
+    input: |
+      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+
+      ~~ Test report
+      type: iso-standard.section.clause
+      id: clause-7
+      number: 7
+      unnumbered: true
+
+      The report.
+    expect:
+      node: iso-standard.section.clause
+      id: clause-7
+      slots:
+        number: 7
+        unnumbered: true
+  - id: ext-domains/document/003
+    clause: ext-domains#requirements-and-conformance-tests
+    kind: read
+    input: |
+      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+
+      {
+      type: iso-standard.requirement
+      obligation: normative
+      statement: The mass fraction of moisture shall not exceed 15 %.
+      verification { method: inspection }
+      }
+    expect:
+      node: iso-standard.requirement
+      slots:
+        obligation: normative
+        verification.method: inspection
+  - id: ext-domains/document/004
+    clause: ext-domains#requirements-and-conformance-tests
+    kind: diagnose
+    input: |
+      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+
+      {
+      type: iso-standard.requirement
+      obligation: shall
+      statement: The mass fraction of moisture shall not exceed 15 %.
+      }
+    expect:
+      codes: [SG-Type-004]

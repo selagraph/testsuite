@@ -1,0 +1,78 @@
+# Selagraph Extension 9 — Units and quantities.
+cases:
+  - id: ext-domains/units/001
+    clause: ext-domains#units-and-quantities
+    kind: read
+    input: |
+      use units from "models/units/1.0.0/model.lml"
+
+      {
+      type: units.quantity
+      surface: asciiunits
+      value: 2.5
+      unit: microgram
+      uncertainty: 0.1
+      }
+    expect:
+      node: units.quantity
+      slots:
+        surface: asciiunits
+        value: 2.5
+        unit: microgram
+        uncertainty: 0.1
+  - id: ext-domains/units/002
+    clause: ext-domains#units-and-quantities
+    kind: read
+    input: |
+      use unitsml from "models/unitsml/1.0.0/model.lml"
+
+      {
+      type: unitsml.quantity
+      surface: asciiunits
+      value: 2.5
+      unit: microgram
+      }
+    expect:
+      node: unitsml.quantity
+      slots:
+        surface: asciiunits
+        unit: microgram
+  - id: ext-domains/units/003
+    clause: ext-domains#units-and-quantities
+    kind: read
+    input: |
+      use units from "models/units/1.0.0/model.lml"
+
+      {
+      type: units.unit
+      symbol: µg
+      name: microgram
+      dimension: mass
+      }
+    expect:
+      node: units.unit
+      slots:
+        symbol: µg
+        name: microgram
+        dimension: mass
+  - id: ext-domains/units/004
+    clause: ext-domains#units-and-quantities
+    kind: diagnose
+    input: |
+      use units from "models/units/1.0.0/model.lml"
+
+      {
+      type: units.quantity
+      surface: binary
+      unit: microgram
+      }
+    expect:
+      codes: [SG-Type-004]
+  - id: ext-domains/units/005
+    clause: ext-domains#units-and-quantities
+    kind: evaluate
+    input: |
+      use units from "models/units/1.0.0/model.lml"
+    expr: model.describe("units.quantity").slots |> count
+    expect:
+      value: 5

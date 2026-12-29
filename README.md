@@ -21,6 +21,14 @@ it — as a git submodule at `testsuite/`, read by its runner.
   green. `samples/models/rice.selm` is the rice model the `fill-in` and
   `nesting` samples import (`use rice from "models/rice.selm"`), read relative
   to the sample's directory.
+- `models/` — the standard model library, mirrored from
+  [selagraph/selagraph-models](https://github.com/selagraph/selagraph-models)
+  `registry/` in the registry layout `<module>/<version>/model.lml`:
+  `iso-standard`, `relaton`, `glossarist`, `pubid`, `units`, `unitsml`,
+  `edoxen` and `cham`, with `models/index.yaml` the registry index (module,
+  version, SHA3-256 checksum, description). The model library cases import the
+  models by path relative to the suite root (`use relaton from
+  "models/relaton/1.0.0/model.lml"`).
 - `schema/case.schema.json` — the shape of a case.
 - `schemas/` — the schemas the data cases validate against.
 - `tools/validate.py` — the gate: every case is well-formed before any runtime
@@ -72,9 +80,15 @@ testsuite/`, Selagraph G5). A malformed case never reaches an engine.
 
 ## Status
 
-23 cases across Core I (headings and title delegation, the value forms, inline
+58 cases across Core I (headings and title delegation, the value forms, inline
 constructs and interpolation, predicates, indexes and `match`, locale), Core II
 (validation, static checking), R7 (error recovery), Extension 2 (data with a
-schema, in JSON and in XML) and Extension 11 (collection, cross-document
-references). The generator from the identified examples of the specifications
-is tracked in selagraph/docs#12; the runner in selagraph/selagraph#21.
+schema, in JSON and in XML), Extension 8 (CHAM annotations), Extension 9 (the
+document model, requirements, terminology, bibliography, identifiers, units
+and quantities, governance and decisions) and Extension 11 (collection,
+cross-document references), including the model library cases that import the
+standard models of `selagraph/selagraph-models`, fill samples of each domain,
+report their constraint violations, and report their declarations through
+`model.describe` and JSON-LD. The generator from the identified examples of the
+specifications is tracked in selagraph/docs#12; the runner in
+selagraph/selagraph#21.

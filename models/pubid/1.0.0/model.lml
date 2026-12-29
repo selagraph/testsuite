@@ -1,0 +1,45 @@
+lml "1.0"
+
+namespace pubid prefix pubid iri "https://www.selagraph.org/ns/pubid#"
+
+models Pubid {
+  class Identifier {
+    attribute docnumber, String { cardinality 1 }
+    attribute edition, String
+    attribute partnumber, String
+    attribute year, String
+    attribute stage, String
+    attribute "typed-stage", String
+    attribute publisher, String
+    attribute language, String
+
+    mapping key_value {
+      map documentNumber to: docnumber
+      map publicationYear to: year
+    }
+  }
+
+  class Iso < Identifier {
+    attribute amendment, String
+    attribute corrigendum, String
+    attribute prefix, String
+  }
+
+  class Isbn < Identifier {
+    attribute isbn, String
+    attribute checksum, String
+  }
+
+  class Pubid {
+    attribute flavour, String { cardinality 1 }
+    attribute number, String
+    attribute edition, String
+    attribute language, String
+  }
+}
+
+profile pubid {
+  projection html { target: "html" }
+  projection json { target: "json" }
+  projection jsonld { target: "jsonld" }
+}

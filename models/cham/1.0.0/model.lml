@@ -1,0 +1,122 @@
+lml "1.0"
+
+namespace cham prefix cham iri "https://www.selagraph.org/ns/cham#"
+
+models Cham {
+  class Book {
+    attribute title, String
+    attribute contributor, String
+    attribute date, String
+    attribute genre, String
+
+    mapping key_value {
+      map bookTitle to: title
+    }
+  }
+
+  class Piece {
+    attribute title, String
+    attribute book, String
+    attribute number, String
+  }
+
+  class Part {
+    attribute title, String
+    attribute piece, String
+    attribute number, String
+  }
+
+  class Frontmatter {
+    attribute title, String
+    attribute contributors, String
+    attribute date, String
+    attribute genre, String
+    attribute source, String
+    attribute hierarchy, String
+  }
+
+  class AnnotationSection {
+    attribute nature, Nature
+    attribute title, String
+  }
+
+  class Annotation {
+    attribute target, String
+    attribute kind, AnnotationKind
+    attribute layer, Layer
+    attribute overrides, String
+    attribute witnesses, String
+    attribute text, String
+
+    mapping key_value {
+      map annotationKind to: kind
+      map annotationLayer to: layer
+      map annotationTarget to: target
+    }
+  }
+
+  class Reference {
+    attribute target, String
+    attribute kind, ReferenceKind
+  }
+
+  class Registry {
+    attribute kinds, String
+    attribute names, String
+    attribute natures, String
+  }
+
+  class Marker {
+    attribute text, String
+    attribute target, String
+  }
+
+  class TextBlock {
+    attribute text, String
+    attribute markers, String
+    attribute entries, String
+  }
+
+  enum Nature {
+    value commentary
+    value textual
+    value translation
+    value reference
+  }
+
+  enum AnnotationKind {
+    value pron
+    value meaning
+    value person
+    value place
+    value event
+    value date
+    value allusion
+    value commentary
+    value translation
+    value collation
+    value variant
+    value "see-also"
+    value speaker
+    value "skqs-variant"
+  }
+
+  enum Layer {
+    value author
+    value commentator
+    value editor
+  }
+
+  enum ReferenceKind {
+    value "see-also"
+    value see
+    value compare
+  }
+}
+
+profile cham {
+  projection html { target: "html" }
+  projection json { target: "json" }
+  projection jsonld { target: "jsonld" }
+  projection text { target: "text" }
+}

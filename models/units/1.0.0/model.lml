@@ -1,0 +1,68 @@
+lml "1.0"
+
+namespace unitsml prefix unitsml iri "https://www.selagraph.org/ns/unitsml#"
+
+models Unitsml {
+  class Quantity {
+    attribute value, String
+    attribute unit, String
+    attribute surface, QuantitySurface
+    attribute uncertainty, String
+    attribute dimension, String
+
+    mapping key_value {
+      map quantityValue to: value
+      map quantityUnit to: unit
+    }
+  }
+
+  class Unit {
+    attribute symbol, String { cardinality 1 }
+    attribute name, String
+    attribute dimension, String
+    attribute system, String
+    attribute prefix, String
+
+    mapping key_value {
+      map unitSymbol to: symbol
+      map unitName to: name
+    }
+  }
+
+  class Dimension {
+    attribute symbol, String
+    attribute name, String
+    attribute quantityKind, String
+  }
+
+  class Prefix {
+    attribute symbol, String
+    attribute name, String
+    attribute factor, String
+  }
+
+  class UnitSystem {
+    attribute name, String
+    attribute units, String
+  }
+
+  class QuantityKind {
+    attribute name, String
+    attribute dimension, String
+  }
+
+  enum QuantitySurface {
+    value asciiunits
+    value mathml
+    value unitsml
+    value latexmath
+  }
+}
+
+profile unitsml {
+  projection text { target: "text" }
+  projection mathml { target: "mathml" }
+  projection svg { target: "svg" }
+  projection html { target: "html" }
+  projection json { target: "json" }
+}

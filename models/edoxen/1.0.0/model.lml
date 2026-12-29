@@ -1,0 +1,101 @@
+lml "1.0"
+
+namespace edoxen prefix edoxen iri "https://www.selagraph.org/ns/edoxen#"
+
+models Edoxen {
+  class Meeting {
+    attribute title, String
+    attribute body, String
+    attribute "date-range", String
+    attribute venue, String
+    attribute status, String
+  }
+
+  class Agenda {
+    attribute title, String
+    attribute meeting, String
+    attribute date, String
+  }
+
+  class AgendaItem {
+    attribute number, String
+    attribute topic, String
+    attribute title, String
+    attribute decision, String
+  }
+
+  class Minutes {
+    attribute title, String
+    attribute meeting, String
+    attribute date, String
+  }
+
+  class Motion {
+    attribute title, String
+    attribute text, String
+    attribute mover, String
+    attribute decision, String
+  }
+
+  class Voting {
+    attribute counts, VoteCounts
+    attribute record, VoteRecord
+    attribute result, Vote
+
+    mapping key_value {
+      map voteCounts to: counts
+    }
+  }
+
+  class VoteCounts {
+    attribute "in-favour", String
+    attribute against, String
+    attribute abstain, String
+  }
+
+  class VoteRecord {
+    attribute person, String
+    attribute vote, Vote
+  }
+
+  class Decision {
+    attribute kind, DecisionKind { cardinality 1 }
+    attribute title, String { cardinality 1 }
+    attribute date, String
+    attribute "approved-by", String
+    attribute "decision-relation", String
+    attribute text, String
+
+    mapping key_value {
+      map decisionKind to: kind
+      map decisionTitle to: title
+    }
+  }
+
+  class Action {
+    attribute actor, String
+    attribute task, String
+    attribute due, String
+    attribute decision, String
+  }
+
+  enum DecisionKind {
+    value resolution
+    value declaration
+    value statement
+    value action
+  }
+
+  enum Vote {
+    value "in-favour"
+    value against
+    value abstain
+  }
+}
+
+profile edoxen {
+  projection html { target: "html" }
+  projection json { target: "json" }
+  projection jsonld { target: "jsonld" }
+  projection text { target: "text" }
+}

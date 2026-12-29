@@ -1,0 +1,44 @@
+# Selagraph Extension 9 — Bibliography.
+cases:
+  - id: ext-domains/bibliography/001
+    clause: ext-domains#bibliography
+    kind: read
+    input: |
+      use relaton from "models/relaton/1.0.0/model.lml"
+
+      {
+      type: relaton.bibliographic-item
+      id: iso712
+      identifier { docnumber: 712, edition: 2009 }
+      title: Cereals and cereal products — Determination of moisture content
+      contributor { name: ISO/TC 34, role: technical-committee }
+      date: 2009
+      }
+    expect:
+      node: relaton.bibliographic-item
+      id: iso712
+      slots:
+        title: Cereals and cereal products — Determination of moisture content
+        identifier.docnumber: 712
+        contributor.name: ISO/TC 34
+  - id: ext-domains/bibliography/002
+    clause: ext-domains#bibliography
+    kind: diagnose
+    input: |
+      use relaton from "models/relaton/1.0.0/model.lml"
+
+      {
+      type: relaton.bibliographic-item
+      id: iso712
+      identifier { docnumber: 712 }
+      }
+    expect:
+      codes: [SG-Type-002]
+  - id: ext-domains/bibliography/003
+    clause: ext-domains#bibliography
+    kind: evaluate
+    input: |
+      use relaton from "models/relaton/1.0.0/model.lml"
+    expr: model.describe("relaton.bibliographic-item").mappings |> count
+    expect:
+      value: 3
