@@ -1,0 +1,86 @@
+# Selagraph Extension 9 — The edoxen model; Decisions and resolutions.
+cases:
+  - id: ext-domains/governance/001
+    clause: ext-domains#decisions-and-resolutions
+    kind: read
+    input: |
+      use edoxen from "models/edoxen/1.0.0/model.lml"
+
+      {
+      type: edoxen.decision
+      id: resolution-2026-1
+      kind: resolution
+      date: 2026-03-11
+      title: Adoption of the framework for rice quality
+      approved-by: #cipm-2026
+
+      {
+      type: edoxen.voting
+      counts { in-favour: 18, against: 1, abstain: 2 }
+      record { person: #person-a, vote: in-favour }
+      }
+      }
+    expect:
+      node: edoxen.decision
+      id: resolution-2026-1
+      slots:
+        kind: resolution
+        title: Adoption of the framework for rice quality
+  - id: ext-domains/governance/002
+    clause: ext-domains#the-edoxen-model
+    kind: read
+    input: |
+      use edoxen from "models/edoxen/1.0.0/model.lml"
+
+      {
+      type: edoxen.voting
+      counts { in-favour: 18, against: 1, abstain: 2 }
+      record { person: #person-a, vote: in-favour }
+      }
+    expect:
+      node: edoxen.voting
+      slots:
+        counts.in-favour: 18
+        counts.against: 1
+        counts.abstain: 2
+        record.vote: in-favour
+  - id: ext-domains/governance/003
+    clause: ext-domains#the-edoxen-model
+    kind: read
+    input: |
+      use edoxen from "models/edoxen/1.0.0/model.lml"
+
+      {
+      type: edoxen.meeting
+      id: cipm-2026
+      body: CIPM
+      date-range { start: 2026-03-10, end: 2026-03-11 }
+      venue { type: physical, place: Sèvres }
+      }
+    expect:
+      node: edoxen.meeting
+      id: cipm-2026
+      slots:
+        body: CIPM
+        venue.place: Sèvres
+  - id: ext-domains/governance/004
+    clause: ext-domains#decisions-and-resolutions
+    kind: diagnose
+    input: |
+      use edoxen from "models/edoxen/1.0.0/model.lml"
+
+      {
+      type: edoxen.decision
+      kind: ruling
+      title: Adoption of the framework for rice quality
+      }
+    expect:
+      codes: [SG-Type-004]
+  - id: ext-domains/governance/005
+    clause: ext-domains#decisions-and-resolutions
+    kind: evaluate
+    input: |
+      use edoxen from "models/edoxen/1.0.0/model.lml"
+    expr: model.describe("edoxen.decision").mappings |> count
+    expect:
+      value: 2

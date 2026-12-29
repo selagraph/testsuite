@@ -1,0 +1,78 @@
+# Selagraph Extension 1 — Importing the model; The region; The model file;
+# Instances, mappings and transforms.
+cases:
+  - id: ext-model/model-library/001
+    clause: ext-model#use-by-name-and-by-path
+    kind: read
+    input: |
+      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+
+      ~~
+      type: iso-standard.section.foreword
+      title-from: iso-standard.foreword
+    expect:
+      node: iso-standard.section.foreword
+      title: Foreword
+  - id: ext-model/model-library/002
+    clause: ext-model#region
+    kind: read
+    input: |
+      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+
+      ~~
+      type: iso-standard.section.scope
+    expect:
+      node: iso-standard.section.scope
+      title: Scope
+  - id: ext-model/model-library/003
+    clause: ext-model#region
+    kind: read
+    input: |
+      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+
+      ~~
+      type: iso-standard.section.foreword
+      locale: "fr"
+    expect:
+      node: iso-standard.section.foreword
+      locale: fr
+      title: Avant-propos
+  - id: ext-model/model-library/004
+    clause: ext-model#use-by-name-and-by-path
+    kind: evaluate
+    input: |
+      use relaton from "models/relaton/1.0.0/model.lml"
+    expr: model.describe("relaton.bibliographic-item").slots |> count
+    expect:
+      value: 13
+  - id: ext-model/model-library/005
+    clause: ext-model#instances-mappings-and-transforms
+    kind: evaluate
+    input: |
+      use relaton from "models/relaton/1.0.0/model.lml"
+    expr: model.describe("relaton.bibliographic-item").mappings |> count
+    expect:
+      value: 3
+  - id: ext-model/model-library/006
+    clause: ext-model#the-model-file
+    kind: project
+    input: |
+      use relaton from "models/relaton/1.0.0/model.lml"
+
+      {
+      type: relaton.bibliographic-item
+      id: iso712
+      title: Rice
+      }
+    target: jsonld
+    expect:
+      text: |-
+        {"@context":{"relaton":"https://www.selagraph.org/ns/relaton#"},"@type":"document","slots":{},"content":[{"@type":"use","slots":{},"content":["relaton from \"models/relaton/1.0.0/model.lml\""]},{"@type":"relaton:bibliographic-item","@id":"iso712","slots":{"title":"Rice"},"content":[]}]}
+  - id: ext-model/model-library/007
+    clause: ext-model#classes-and-slots
+    kind: evaluate
+    input: |
+      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+    expr: model.describe("iso-standard.section.clause").slots |> count
+    expect:
+      value: 6

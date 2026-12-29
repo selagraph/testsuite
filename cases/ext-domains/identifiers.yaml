@@ -1,0 +1,43 @@
+# Selagraph Extension 9 — Identifiers.
+cases:
+  - id: ext-domains/identifiers/001
+    clause: ext-domains#identifiers
+    kind: read
+    input: |
+      use pubid from "models/pubid/1.0.0/model.lml"
+
+      {
+      type: pubid.iso
+      docnumber: 17301
+      partnumber: 1
+      edition: 2
+      stage: 30
+      typed-stage: stage-30
+      }
+    expect:
+      node: pubid.iso
+      slots:
+        docnumber: 17301
+        partnumber: 1
+        edition: 2
+        typed-stage: stage-30
+  - id: ext-domains/identifiers/002
+    clause: ext-domains#identifiers
+    kind: diagnose
+    input: |
+      use pubid from "models/pubid/1.0.0/model.lml"
+
+      {
+      type: pubid.iso
+      edition: 2
+      }
+    expect:
+      codes: [SG-Type-002]
+  - id: ext-domains/identifiers/003
+    clause: ext-domains#identifiers
+    kind: evaluate
+    input: |
+      use pubid from "models/pubid/1.0.0/model.lml"
+    expr: model.describe("pubid.iso").slots |> count
+    expect:
+      value: 11

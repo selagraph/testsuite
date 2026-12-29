@@ -1,0 +1,90 @@
+lml "1.0"
+
+namespace glossarist prefix glossarist iri "https://www.selagraph.org/ns/glossarist#"
+
+models Glossarist {
+  class Concept {
+    attribute designation, Designation
+    attribute designations, Designation
+    attribute definition, DetailedDefinition
+    attribute notes, String
+    attribute examples, String
+    attribute domain, String
+    attribute subject, String
+    attribute sources, ConceptSource
+    attribute related, String
+    attribute annotations, String
+
+    mapping key_value {
+      map definitionText to: definition
+      map subjectField to: subject
+    }
+  }
+
+  class Designation {
+    attribute text, String { cardinality 1 }
+    attribute language, String
+    attribute locale, String
+    attribute status, NormativeStatus
+    attribute normativeStatus, NormativeStatus
+
+    mapping key_value {
+      map designationText to: text
+      map designationStatus to: status
+    }
+  }
+
+  class ExpressionDesignation < Designation {
+    attribute text, String { cardinality 1 }
+    attribute language, String
+    attribute locale, String
+    attribute status, NormativeStatus
+    attribute normativeStatus, NormativeStatus
+  }
+
+  class DetailedDefinition {
+    attribute text, String
+    attribute content, String
+    attribute source, String
+
+    mapping key_value {
+      map definitionContent to: content
+    }
+  }
+
+  class ConceptSource {
+    attribute title, String
+    attribute target, String
+    attribute ref, String
+    attribute locality, String
+  }
+
+  class LocalizedConcept {
+    attribute designation, Designation
+    attribute definition, DetailedDefinition
+    attribute locale, String
+  }
+
+  class RelatedConcept {
+    attribute concept, String
+    attribute relation, String
+  }
+
+  class ConceptSystem {
+    attribute name, String
+    attribute concepts, String
+    attribute language, String
+  }
+
+  enum NormativeStatus {
+    value preferred
+    value admitted
+    value deprecated
+  }
+}
+
+profile glossarist {
+  projection html { target: "html" }
+  projection json { target: "json" }
+  projection jsonld { target: "jsonld" }
+}

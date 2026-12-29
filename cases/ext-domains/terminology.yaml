@@ -1,0 +1,40 @@
+# Selagraph Extension 9 — Terminology.
+cases:
+  - id: ext-domains/terminology/001
+    clause: ext-domains#terminology
+    kind: read
+    input: |
+      use glossarist from "models/glossarist/1.0.0/model.lml"
+
+      {
+      type: glossarist.concept
+      id: paddy
+      designation { text: paddy, locale: "en", status: preferred }
+      definition { text: rice in the husk, source: #iso7301 }
+      }
+    expect:
+      node: glossarist.concept
+      id: paddy
+      slots:
+        designation.text: paddy
+        definition.text: rice in the husk
+  - id: ext-domains/terminology/002
+    clause: ext-domains#terminology
+    kind: diagnose
+    input: |
+      use glossarist from "models/glossarist/1.0.0/model.lml"
+
+      {
+      type: glossarist.concept
+      designation { text: paddy, status: obsolete }
+      }
+    expect:
+      codes: [SG-Type-004]
+  - id: ext-domains/terminology/003
+    clause: ext-domains#terminology
+    kind: evaluate
+    input: |
+      use glossarist from "models/glossarist/1.0.0/model.lml"
+    expr: model.describe("glossarist.concept").slots |> count
+    expect:
+      value: 10

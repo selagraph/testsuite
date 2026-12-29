@@ -1,0 +1,86 @@
+lml "1.0"
+
+namespace relaton prefix relaton iri "https://www.selagraph.org/ns/relaton#"
+
+models Relaton {
+  class BibliographicItem {
+    attribute title, String { cardinality 1 }
+    attribute identifier, String
+    attribute docnumber, String
+    attribute edition, String
+    attribute date, String
+    attribute language, String
+    attribute script, String
+    attribute status, String
+    attribute copyright, String
+    attribute ext, String
+    attribute contributor, Contributor
+    attribute url, String
+    attribute abstract, String
+
+    mapping key_value {
+      map title to: title
+      map docidentifier to: identifier
+      map docnumber to: docnumber
+    }
+  }
+
+  class Citation {
+    attribute target, String { cardinality 1 }
+    attribute style, CitationStyle
+    attribute locality, String
+    attribute title, String
+    attribute text, String
+
+    mapping key_value {
+      map citationStyle to: style
+      map citationLocality to: locality
+    }
+  }
+
+  class DocumentIdentifier {
+    attribute docnumber, String { cardinality 1 }
+    attribute edition, String
+    attribute partnumber, String
+    attribute year, String
+
+    mapping key_value {
+      map documentNumber to: docnumber
+    }
+  }
+
+  class Contributor {
+    attribute name, String { cardinality 1 }
+    attribute role, ContributorRole
+    attribute affiliation, String
+
+    mapping key_value {
+      map contributorRole to: role
+    }
+  }
+
+  enum CitationStyle {
+    value iso690
+    value apa
+    value mla
+    value chicago
+    value jis
+  }
+
+  enum ContributorRole {
+    value author
+    value editor
+    value publisher
+    value organization
+    value "technical-committee"
+    value subcommittee
+    value "working-group"
+  }
+}
+
+profile relaton {
+  projection html { target: "html" }
+  projection json { target: "json" }
+  projection jsonld { target: "jsonld" }
+  projection xml { target: "xml" }
+}
