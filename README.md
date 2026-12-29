@@ -18,7 +18,9 @@ it — as a git submodule at `testsuite/`, read by its runner.
   clause; each file is a `cases:` list.
 - `samples/` — the syntax-v2 sample corpus (G4), one document per feature,
   mirrored from `selagraph/docs` `samples/`. Every runtime parses every sample
-  green.
+  green. `samples/models/rice.selm` is the rice model the `fill-in` and
+  `nesting` samples import (`use rice from "models/rice.selm"`), read relative
+  to the sample's directory.
 - `schema/case.schema.json` — the shape of a case.
 - `schemas/` — the schemas the data cases validate against.
 - `tools/validate.py` — the gate: every case is well-formed before any runtime
