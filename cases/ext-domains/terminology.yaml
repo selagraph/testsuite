@@ -4,7 +4,7 @@ cases:
     clause: ext-domains#terminology
     kind: read
     input: |
-      use glossarist from "models/glossarist/1.0.0/model.lml"
+      use glossarist from "models/glossarist/1.0.0/model.selm"
 
       {
       type: glossarist.concept
@@ -22,7 +22,7 @@ cases:
     clause: ext-domains#terminology
     kind: diagnose
     input: |
-      use glossarist from "models/glossarist/1.0.0/model.lml"
+      use glossarist from "models/glossarist/1.0.0/model.selm"
 
       {
       type: glossarist.concept
@@ -34,7 +34,7 @@ cases:
     clause: ext-domains#terminology
     kind: evaluate
     input: |
-      use glossarist from "models/glossarist/1.0.0/model.lml"
+      use glossarist from "models/glossarist/1.0.0/model.selm"
     expr: model.describe("glossarist.concept").slots |> count
     expect:
       value: 10

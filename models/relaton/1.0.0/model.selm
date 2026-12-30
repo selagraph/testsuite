@@ -1,6 +1,9 @@
 lml "1.0"
 
-namespace relaton prefix relaton iri "https://www.selagraph.org/ns/relaton#"
+namespace relaton {
+  prefix relaton
+  uri "https://www.selagraph.org/ns/relaton#"
+}
 
 models Relaton {
   class BibliographicItem {

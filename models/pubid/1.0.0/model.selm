@@ -1,6 +1,9 @@
 lml "1.0"
 
-namespace pubid prefix pubid iri "https://www.selagraph.org/ns/pubid#"
+namespace pubid {
+  prefix pubid
+  uri "https://www.selagraph.org/ns/pubid#"
+}
 
 models Pubid {
   class Identifier {

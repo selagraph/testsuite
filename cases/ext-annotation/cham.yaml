@@ -5,7 +5,7 @@ cases:
     clause: ext-annotation#the-file-structure
     kind: read
     input: |
-      use cham from "models/cham/1.0.0/model.lml"
+      use cham from "models/cham/1.0.0/model.selm"
 
       ~~ 學而
       type: cham.piece
@@ -18,7 +18,7 @@ cases:
     clause: ext-annotation#the-three-layers
     kind: read
     input: |
-      use cham from "models/cham/1.0.0/model.lml"
+      use cham from "models/cham/1.0.0/model.selm"
 
       {
       type: cham.annotation
@@ -37,7 +37,7 @@ cases:
     clause: ext-annotation#layers-sections-and-natures
     kind: read
     input: |
-      use cham from "models/cham/1.0.0/model.lml"
+      use cham from "models/cham/1.0.0/model.selm"
 
       {
       type: cham.annotation-section
@@ -51,7 +51,7 @@ cases:
     clause: ext-annotation#registries-and-hierarchy
     kind: read
     input: |
-      use cham from "models/cham/1.0.0/model.lml"
+      use cham from "models/cham/1.0.0/model.selm"
 
       {
       type: cham.reference
@@ -67,7 +67,7 @@ cases:
     clause: ext-annotation#annotation-entries
     kind: diagnose
     input: |
-      use cham from "models/cham/1.0.0/model.lml"
+      use cham from "models/cham/1.0.0/model.selm"
 
       {
       type: cham.annotation
@@ -80,7 +80,7 @@ cases:
     clause: ext-annotation#annotation-entries
     kind: evaluate
     input: |
-      use cham from "models/cham/1.0.0/model.lml"
+      use cham from "models/cham/1.0.0/model.selm"
     expr: model.describe("cham.annotation").slots |> count
     expect:
       value: 6

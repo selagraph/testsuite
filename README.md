@@ -23,12 +23,12 @@ it — as a git submodule at `testsuite/`, read by its runner.
   to the sample's directory.
 - `models/` — the standard model library, mirrored from
   [selagraph/selagraph-models](https://github.com/selagraph/selagraph-models)
-  `registry/` in the registry layout `<module>/<version>/model.lml`:
+  `registry/` in the registry layout `<module>/<version>/model.selm`:
   `iso-standard`, `relaton`, `glossarist`, `pubid`, `units`, `unitsml`,
   `edoxen` and `cham`, with `models/index.yaml` the registry index (module,
   version, SHA3-256 checksum, description). The model library cases import the
   models by path relative to the suite root (`use relaton from
-  "models/relaton/1.0.0/model.lml"`).
+  "models/relaton/1.0.0/model.selm"`).
 - `schema/case.schema.json` — the shape of a case.
 - `schemas/` — the schemas the data cases validate against.
 - `tools/validate.py` — the gate: every case is well-formed before any runtime

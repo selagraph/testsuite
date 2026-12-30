@@ -1,6 +1,9 @@
 lml "1.0"
 
-namespace glossarist prefix glossarist iri "https://www.selagraph.org/ns/glossarist#"
+namespace glossarist {
+  prefix glossarist
+  uri "https://www.selagraph.org/ns/glossarist#"
+}
 
 models Glossarist {
   class Concept {
