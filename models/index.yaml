@@ -11,7 +11,7 @@ registry: selagraph-models
 models:
   - module: iso-standard
     version: 1.0.0
-    checksum: sha3-256:452fda8b84cf198e0f2e2d4ea2c40ec197e30e53ac57494c030c53956baf2b77
+    checksum: sha3-256:0817dfb6b3e5ee37ffa8707d1834dd729a043dedb688389af88b0ce5dfd32ff7
     path: models/iso-standard/1.0.0/model.selm
     namespace: https://www.selagraph.org/ns/iso-standard#
     description: The ISO document model — document, sections, clauses, annexes, terms and requirements, with delegated titles.
