@@ -54,3 +54,38 @@ cases:
       slots:
         mass: 2.5 µg
         moisture: 15 %
+  - id: ext-surfaces/data/004
+    clause: ext-surfaces#data-with-a-schema
+    kind: read
+    modules: [rice]
+    schemas:
+      - sample.schema.json
+    input: |
+      {
+      type: rice.sample
+      format: yaml
+      schema: "schemas/sample.schema.json"
+
+      { mass: "2.5 µg", moisture: "15 %" }
+      }
+    expect:
+      node: rice.sample
+      slots:
+        mass: 2.5 µg
+        moisture: 15 %
+  - id: ext-surfaces/data/005
+    clause: ext-surfaces#data-with-a-schema
+    kind: diagnose
+    modules: [rice]
+    schemas:
+      - sample.schema.json
+    input: |
+      {
+      type: rice.sample
+      format: yaml
+      schema: "schemas/sample.schema.json"
+
+      { mass: "2.5 µg", moisture: 15 }
+      }
+    expect:
+      codes: [SG-Schema-001]
