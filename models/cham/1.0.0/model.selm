@@ -1,6 +1,9 @@
 lml "1.0"
 
-namespace cham prefix cham iri "https://www.selagraph.org/ns/cham#"
+namespace cham {
+  prefix cham
+  uri "https://www.selagraph.org/ns/cham#"
+}
 
 models Cham {
   class Book {

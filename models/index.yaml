@@ -1,59 +1,59 @@
 # The registry index of the Selagraph standard model library.
 #
 # Every entry names one model version: its module, its version, the
-# sha3-256 checksum of its `model.lml` bytes, the path of the file relative
+# sha3-256 checksum of its `model.selm` bytes, the path of the file relative
 # to the repository root, the namespace IRI its classes live under, and a
 # description. The layout the engine's registry resolution reads is
-# `<registry>/<module>/<version>/model.lml`; point `SELAGRAPH_REGISTRY` at
+# `<registry>/<module>/<version>/model.selm`; point `SELAGRAPH_REGISTRY` at
 # the `models/` directory of this repository (a mirror of
 # selagraph/selagraph-models registry/).
 registry: selagraph-models
 models:
   - module: iso-standard
     version: 1.0.0
-    checksum: sha3-256:89ed6a8642665d1ce4a36092e725a6d40c0b67b9d08d18aa70f18888606a53e2
-    path: models/iso-standard/1.0.0/model.lml
+    checksum: sha3-256:452fda8b84cf198e0f2e2d4ea2c40ec197e30e53ac57494c030c53956baf2b77
+    path: models/iso-standard/1.0.0/model.selm
     namespace: https://www.selagraph.org/ns/iso-standard#
     description: The ISO document model — document, sections, clauses, annexes, terms and requirements, with delegated titles.
   - module: relaton
     version: 1.0.0
-    checksum: sha3-256:80a9942707d71a24bba4157ae6a67581915dc08cc755308374682342e32fd4e9
-    path: models/relaton/1.0.0/model.lml
+    checksum: sha3-256:046bfd8b8899919bd91eca3a03d23b7c036ed96f274d324339895d0d4a705026
+    path: models/relaton/1.0.0/model.selm
     namespace: https://www.selagraph.org/ns/relaton#
     description: The Relaton bibliographic model — bibliographic items, citations, document identifiers and contributors.
   - module: glossarist
     version: 1.0.0
-    checksum: sha3-256:827d6954bbe263e0f630ea9792cf055bcbb1dea633497511a2012af3e84169ff
-    path: models/glossarist/1.0.0/model.lml
+    checksum: sha3-256:176af921844bad1a5dcd95d0c709b0ad74cfc21106360238ff97c2459876bd11
+    path: models/glossarist/1.0.0/model.selm
     namespace: https://www.selagraph.org/ns/glossarist#
     description: The glossarist terminology model — concepts, designations, definitions, sources and relations.
   - module: pubid
     version: 1.0.0
-    checksum: sha3-256:d0b3087fbae9abb42cdfabfa15ee5aff1c1970c0ca995decd49d35fc319cdad2
-    path: models/pubid/1.0.0/model.lml
+    checksum: sha3-256:cb4aed3bf8190121ce4d992d6f9e5e71b55357562466dff44e1f34d3ae8de2b9
+    path: models/pubid/1.0.0/model.selm
     namespace: https://www.selagraph.org/ns/pubid#
     description: The pubid identifier model — identifiers and their flavours (ISO, ISBN).
   - module: units
     version: 1.0.0
-    checksum: sha3-256:5b7420dba5b52e76c53689cbd96319eed6f392ad3e04564b0c5e7af4b919b52d
-    path: models/units/1.0.0/model.lml
+    checksum: sha3-256:b1a919af8bf89fa5d1c8ca2431e6b92155124cab084cad1afcc3484494b746d2
+    path: models/units/1.0.0/model.selm
     namespace: https://www.selagraph.org/ns/unitsml#
     description: The unitsml/unitsdb model under the module name the specifications and samples use — quantities, units, dimensions, prefixes and quantity kinds.
   - module: unitsml
     version: 1.0.0
-    checksum: sha3-256:5b7420dba5b52e76c53689cbd96319eed6f392ad3e04564b0c5e7af4b919b52d
-    path: models/unitsml/1.0.0/model.lml
+    checksum: sha3-256:b1a919af8bf89fa5d1c8ca2431e6b92155124cab084cad1afcc3484494b746d2
+    path: models/unitsml/1.0.0/model.selm
     namespace: https://www.selagraph.org/ns/unitsml#
     description: The unitsml family name — the same units model as `units`, registered under the family name.
   - module: edoxen
     version: 1.0.0
-    checksum: sha3-256:9a2c2cebaf2c3bbf056b07e79871ccfb14c1ed35ed1ff23eb35f820532231a71
-    path: models/edoxen/1.0.0/model.lml
+    checksum: sha3-256:4a4c0433014f0f96d119cbf6ce404295ea2f4c56831e3e9f2b50d343674d24eb
+    path: models/edoxen/1.0.0/model.selm
     namespace: https://www.selagraph.org/ns/edoxen#
     description: The edoxen governance model — meetings, agendas, minutes, motions, voting and decisions.
   - module: cham
     version: 1.0.0
-    checksum: sha3-256:ff5f9068cf8036c03a488af73affefc818d1cedd112151e88c2a9c689d9f3294
-    path: models/cham/1.0.0/model.lml
+    checksum: sha3-256:c2e964228504725807ea64b83b54357b788213f4824cbafbfd28584a6f982d3f
+    path: models/cham/1.0.0/model.selm
     namespace: https://www.selagraph.org/ns/cham#
     description: The CHAM profile of the annotation model — books, pieces, parts, annotation sections, annotations, references and registries.

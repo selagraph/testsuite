@@ -5,7 +5,7 @@ cases:
     clause: ext-model#use-by-name-and-by-path
     kind: read
     input: |
-      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+      use iso-standard from "models/iso-standard/1.0.0/model.selm"
 
       ~~
       type: iso-standard.section.foreword
@@ -17,7 +17,7 @@ cases:
     clause: ext-model#region
     kind: read
     input: |
-      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+      use iso-standard from "models/iso-standard/1.0.0/model.selm"
 
       ~~
       type: iso-standard.section.scope
@@ -28,7 +28,7 @@ cases:
     clause: ext-model#region
     kind: read
     input: |
-      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+      use iso-standard from "models/iso-standard/1.0.0/model.selm"
 
       ~~
       type: iso-standard.section.foreword
@@ -41,7 +41,7 @@ cases:
     clause: ext-model#use-by-name-and-by-path
     kind: evaluate
     input: |
-      use relaton from "models/relaton/1.0.0/model.lml"
+      use relaton from "models/relaton/1.0.0/model.selm"
     expr: model.describe("relaton.bibliographic-item").slots |> count
     expect:
       value: 13
@@ -49,7 +49,7 @@ cases:
     clause: ext-model#instances-mappings-and-transforms
     kind: evaluate
     input: |
-      use relaton from "models/relaton/1.0.0/model.lml"
+      use relaton from "models/relaton/1.0.0/model.selm"
     expr: model.describe("relaton.bibliographic-item").mappings |> count
     expect:
       value: 3
@@ -57,7 +57,7 @@ cases:
     clause: ext-model#the-model-file
     kind: project
     input: |
-      use relaton from "models/relaton/1.0.0/model.lml"
+      use relaton from "models/relaton/1.0.0/model.selm"
 
       {
       type: relaton.bibliographic-item
@@ -67,12 +67,12 @@ cases:
     target: jsonld
     expect:
       text: |-
-        {"@context":{"relaton":"https://www.selagraph.org/ns/relaton#"},"@type":"document","slots":{},"content":[{"@type":"use","slots":{},"content":["relaton from \"models/relaton/1.0.0/model.lml\""]},{"@type":"relaton:bibliographic-item","@id":"iso712","slots":{"title":"Rice"},"content":[]}]}
+        {"@context":{"relaton":"https://www.selagraph.org/ns/relaton#"},"@type":"document","slots":{},"content":[{"@type":"use","slots":{},"content":["relaton from \"models/relaton/1.0.0/model.selm\""]},{"@type":"relaton:bibliographic-item","@id":"iso712","slots":{"title":"Rice"},"content":[]}]}
   - id: ext-model/model-library/007
     clause: ext-model#classes-and-slots
     kind: evaluate
     input: |
-      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+      use iso-standard from "models/iso-standard/1.0.0/model.selm"
     expr: model.describe("iso-standard.section.clause").slots |> count
     expect:
       value: 6

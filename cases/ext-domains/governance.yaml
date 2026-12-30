@@ -4,7 +4,7 @@ cases:
     clause: ext-domains#decisions-and-resolutions
     kind: read
     input: |
-      use edoxen from "models/edoxen/1.0.0/model.lml"
+      use edoxen from "models/edoxen/1.0.0/model.selm"
 
       {
       type: edoxen.decision
@@ -30,7 +30,7 @@ cases:
     clause: ext-domains#the-edoxen-model
     kind: read
     input: |
-      use edoxen from "models/edoxen/1.0.0/model.lml"
+      use edoxen from "models/edoxen/1.0.0/model.selm"
 
       {
       type: edoxen.voting
@@ -48,7 +48,7 @@ cases:
     clause: ext-domains#the-edoxen-model
     kind: read
     input: |
-      use edoxen from "models/edoxen/1.0.0/model.lml"
+      use edoxen from "models/edoxen/1.0.0/model.selm"
 
       {
       type: edoxen.meeting
@@ -67,7 +67,7 @@ cases:
     clause: ext-domains#decisions-and-resolutions
     kind: diagnose
     input: |
-      use edoxen from "models/edoxen/1.0.0/model.lml"
+      use edoxen from "models/edoxen/1.0.0/model.selm"
 
       {
       type: edoxen.decision
@@ -80,7 +80,7 @@ cases:
     clause: ext-domains#decisions-and-resolutions
     kind: evaluate
     input: |
-      use edoxen from "models/edoxen/1.0.0/model.lml"
+      use edoxen from "models/edoxen/1.0.0/model.selm"
     expr: model.describe("edoxen.decision").mappings |> count
     expect:
       value: 2

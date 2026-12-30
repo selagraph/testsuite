@@ -4,7 +4,7 @@ cases:
     clause: ext-domains#units-and-quantities
     kind: read
     input: |
-      use units from "models/units/1.0.0/model.lml"
+      use units from "models/units/1.0.0/model.selm"
 
       {
       type: units.quantity
@@ -24,7 +24,7 @@ cases:
     clause: ext-domains#units-and-quantities
     kind: read
     input: |
-      use unitsml from "models/unitsml/1.0.0/model.lml"
+      use unitsml from "models/unitsml/1.0.0/model.selm"
 
       {
       type: unitsml.quantity
@@ -41,7 +41,7 @@ cases:
     clause: ext-domains#units-and-quantities
     kind: read
     input: |
-      use units from "models/units/1.0.0/model.lml"
+      use units from "models/units/1.0.0/model.selm"
 
       {
       type: units.unit
@@ -59,7 +59,7 @@ cases:
     clause: ext-domains#units-and-quantities
     kind: diagnose
     input: |
-      use units from "models/units/1.0.0/model.lml"
+      use units from "models/units/1.0.0/model.selm"
 
       {
       type: units.quantity
@@ -72,7 +72,7 @@ cases:
     clause: ext-domains#units-and-quantities
     kind: evaluate
     input: |
-      use units from "models/units/1.0.0/model.lml"
+      use units from "models/units/1.0.0/model.selm"
     expr: model.describe("units.quantity").slots |> count
     expect:
       value: 5

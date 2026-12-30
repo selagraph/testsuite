@@ -1,6 +1,9 @@
 lml "1.0"
 
-namespace edoxen prefix edoxen iri "https://www.selagraph.org/ns/edoxen#"
+namespace edoxen {
+  prefix edoxen
+  uri "https://www.selagraph.org/ns/edoxen#"
+}
 
 models Edoxen {
   class Meeting {

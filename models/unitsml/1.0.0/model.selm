@@ -1,6 +1,9 @@
 lml "1.0"
 
-namespace unitsml prefix unitsml iri "https://www.selagraph.org/ns/unitsml#"
+namespace unitsml {
+  prefix unitsml
+  uri "https://www.selagraph.org/ns/unitsml#"
+}
 
 models Unitsml {
   class Quantity {

@@ -4,7 +4,7 @@ cases:
     clause: ext-domains#bibliography
     kind: read
     input: |
-      use relaton from "models/relaton/1.0.0/model.lml"
+      use relaton from "models/relaton/1.0.0/model.selm"
 
       {
       type: relaton.bibliographic-item
@@ -25,7 +25,7 @@ cases:
     clause: ext-domains#bibliography
     kind: diagnose
     input: |
-      use relaton from "models/relaton/1.0.0/model.lml"
+      use relaton from "models/relaton/1.0.0/model.selm"
 
       {
       type: relaton.bibliographic-item
@@ -38,7 +38,7 @@ cases:
     clause: ext-domains#bibliography
     kind: evaluate
     input: |
-      use relaton from "models/relaton/1.0.0/model.lml"
+      use relaton from "models/relaton/1.0.0/model.selm"
     expr: model.describe("relaton.bibliographic-item").mappings |> count
     expect:
       value: 3

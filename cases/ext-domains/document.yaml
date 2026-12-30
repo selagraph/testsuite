@@ -5,7 +5,7 @@ cases:
     clause: ext-domains#the-document-model
     kind: read
     input: |
-      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+      use iso-standard from "models/iso-standard/1.0.0/model.selm"
 
       ~~ Scope
       type: iso-standard.section.scope
@@ -19,7 +19,7 @@ cases:
     clause: ext-domains#numbering-and-title-variants
     kind: read
     input: |
-      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+      use iso-standard from "models/iso-standard/1.0.0/model.selm"
 
       ~~ Test report
       type: iso-standard.section.clause
@@ -38,7 +38,7 @@ cases:
     clause: ext-domains#requirements-and-conformance-tests
     kind: read
     input: |
-      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+      use iso-standard from "models/iso-standard/1.0.0/model.selm"
 
       {
       type: iso-standard.requirement
@@ -55,7 +55,7 @@ cases:
     clause: ext-domains#requirements-and-conformance-tests
     kind: diagnose
     input: |
-      use iso-standard from "models/iso-standard/1.0.0/model.lml"
+      use iso-standard from "models/iso-standard/1.0.0/model.selm"
 
       {
       type: iso-standard.requirement

@@ -1,6 +1,9 @@
 lml "1.0"
 
-namespace iso-standard prefix iso iri "https://www.selagraph.org/ns/iso-standard#"
+namespace iso-standard {
+  prefix iso
+  uri "https://www.selagraph.org/ns/iso-standard#"
+}
 
 models IsoStandard {
   class Document {

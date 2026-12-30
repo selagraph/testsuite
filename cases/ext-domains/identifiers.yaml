@@ -4,7 +4,7 @@ cases:
     clause: ext-domains#identifiers
     kind: read
     input: |
-      use pubid from "models/pubid/1.0.0/model.lml"
+      use pubid from "models/pubid/1.0.0/model.selm"
 
       {
       type: pubid.iso
@@ -25,7 +25,7 @@ cases:
     clause: ext-domains#identifiers
     kind: diagnose
     input: |
-      use pubid from "models/pubid/1.0.0/model.lml"
+      use pubid from "models/pubid/1.0.0/model.selm"
 
       {
       type: pubid.iso
@@ -37,7 +37,7 @@ cases:
     clause: ext-domains#identifiers
     kind: evaluate
     input: |
-      use pubid from "models/pubid/1.0.0/model.lml"
+      use pubid from "models/pubid/1.0.0/model.selm"
     expr: model.describe("pubid.iso").slots |> count
     expect:
       value: 11
