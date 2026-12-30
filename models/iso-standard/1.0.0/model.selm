@@ -1,6 +1,6 @@
 lml "1.0"
 
-namespace iso-standard {
+namespace iso_standard {
   prefix iso
   uri "https://www.selagraph.org/ns/iso-standard#"
 }
