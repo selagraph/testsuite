@@ -1,0 +1,47 @@
+# The selm profile (reserved namespace `selm`, https://www.selagraph.org/ns/selm#).
+# A selm profile document declares the namespace and requires "selm/1.0"; its
+# Selagraph extension constructs are canonical LML instances of selm:: classes.
+# The profile manifest is fixtures/interchange/profiles/selm/1.0/manifest.lml.
+cases:
+  - id: interchange/selm-profile/001
+    clause: interchange#selm-profile
+    kind: canonical
+    profiles:
+      - fixtures/interchange/profiles/selm/1.0/manifest.lml
+    input_file: fixtures/interchange/canonical/selm-profile.input.lml
+    expect:
+      file: fixtures/interchange/canonical/selm-profile.canonical.lml
+      fixed_point: true
+      codes: []
+      capabilities:
+        selm: native
+  - id: interchange/selm-profile/002
+    clause: interchange#selm-profile
+    kind: canonical
+    profiles:
+      - fixtures/interchange/profiles/selm/1.0/manifest.lml
+    input_file: fixtures/interchange/canonical/selm-extensions.input.lml
+    expect:
+      file: fixtures/interchange/canonical/selm-extensions.canonical.lml
+      fixed_point: true
+      codes: []
+      capabilities:
+        selm: native
+  - id: interchange/selm-profile/003
+    clause: interchange#profile-manifest
+    kind: diagnose
+    profiles:
+      - fixtures/interchange/profiles/selm/1.0/manifest.lml
+    input: |
+      lml "1.0"
+
+      require "selm/1.0"
+
+      namespace selm {
+        uri "https://www.selagraph.org/ns/selm#"
+        prefix selm
+      }
+    expect:
+      codes: []
+      capabilities:
+        selm: native

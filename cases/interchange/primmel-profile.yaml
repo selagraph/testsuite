@@ -1,0 +1,36 @@
+# The primmel profile (reserved namespace `primmel`, urn:primmel:vocab:).
+# A primmel profile document declares the namespace and requires "primmel/1.0";
+# its constructs are canonical LML instances of primmel:: classes. Selagraph
+# preserves the Primmel profile and delegates its semantics to the Primmel
+# evaluator declared by the manifest (capability `delegated`).
+cases:
+  - id: interchange/primmel-profile/001
+    clause: interchange#primmel-profile
+    kind: canonical
+    profiles:
+      - fixtures/interchange/profiles/primmel/1.0/manifest.lml
+    input_file: fixtures/interchange/canonical/primmel-profile.input.lml
+    expect:
+      file: fixtures/interchange/canonical/primmel-profile.canonical.lml
+      fixed_point: true
+      codes: []
+      capabilities:
+        primmel: delegated
+  - id: interchange/primmel-profile/002
+    clause: interchange#profile-manifest
+    kind: diagnose
+    profiles:
+      - fixtures/interchange/profiles/primmel/1.0/manifest.lml
+    input: |
+      lml "1.0"
+
+      require "primmel/1.0"
+
+      namespace primmel {
+        uri "urn:primmel:vocab:"
+        prefix primmel
+      }
+    expect:
+      codes: []
+      capabilities:
+        primmel: delegated

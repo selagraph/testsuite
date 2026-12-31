@@ -3,7 +3,7 @@
   "$id": "https://selagraph.org/testsuite/case.schema.json",
   "title": "A Selagraph conformance case (Selagraph R8, Conformance suite)",
   "type": "object",
-  "required": ["id", "clause", "kind", "input", "expect"],
+  "required": ["id", "clause", "kind", "expect"],
   "additionalProperties": false,
   "properties": {
     "id": {
@@ -17,10 +17,21 @@
       "description": "The clause the case tests: <document>#<clause>."
     },
     "kind": {
-      "enum": ["read", "diagnose", "evaluate", "project"],
-      "description": "read expects the graph; diagnose the codes; evaluate a value; project the bytes."
+      "enum": ["read", "diagnose", "evaluate", "project", "canonical"],
+      "description": "read expects the graph; diagnose the codes; evaluate a value; project the bytes; canonical the canonical LML bytes."
     },
     "input": {"type": "string", "description": "The Selagraph document the case reads."},
+    "input_file": {
+      "type": "string",
+      "pattern": "^fixtures/",
+      "description": "A fixture document the case reads, relative to the suite root (canonical LML interchange cases)."
+    },
+    "profiles": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^fixtures/"},
+      "uniqueItems": true,
+      "description": "Profile manifest files the case loads, relative to the suite root."
+    },
     "modules": {
       "type": "array",
       "items": {"type": "string"},
@@ -105,11 +116,31 @@
         "text": {
           "type": "string",
           "description": "The projected bytes a project case expects, as text."
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^fixtures/",
+          "description": "A fixture file holding the expected canonical LML text of a canonical case."
+        },
+        "fixed_point": {
+          "type": "boolean",
+          "description": "A canonical case expects the canonical form to be a fixed point."
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": {"enum": ["native", "delegated", "refused"]},
+          "description": "The capability outcome of each profile a case names: native, delegated or refused."
         }
       }
     }
   },
   "allOf": [
+    {
+      "oneOf": [
+        {"required": ["input"]},
+        {"required": ["input_file"]}
+      ]
+    },
     {
       "if": {
         "required": ["kind"],
@@ -162,6 +193,21 @@
         "properties": {
           "expect": {
             "anyOf": [{"required": ["text"]}, {"required": ["value"]}]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["kind"],
+        "properties": {"kind": {"const": "canonical"}}
+      },
+      "then": {
+        "properties": {
+          "expect": {
+            "oneOf": [{"required": ["text"]}, {"required": ["file"]}],
+            "required": ["fixed_point"],
+            "properties": {"fixed_point": {"const": true}}
           }
         }
       }

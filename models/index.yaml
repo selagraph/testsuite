@@ -63,3 +63,61 @@ models:
     path: models/profile/1.0.0/model.selm
     namespace: https://example.org/ns/profile#
     description: The document-profile fixture — roles, content models, functions, templates, views, assertions, surfaces, configuration, metadata and shorthands.
+  - module: selm
+    version: "1.0"
+    checksum: sha3-256:7034295fe7cff7f746dfef93b7a61e28ce4a9451e13bb04e2a1b0944d6597440
+    path: models/selm/1.0/model.selm
+    namespace: https://www.selagraph.org/ns/selm#
+    description: The Selagraph LML profile model — the Profile manifest and the Selagraph extensions (node, slot, region, template, view, rule, assertion, surface, projection, data, security, evaluation, annotation).
+    license: MIT
+    provenance: selagraph/selagraph-models registry/selm; canonical LML profile model 1.0.
+    profile:
+      name: selm
+      version: "1.0"
+      namespace: selm
+      uri: https://www.selagraph.org/ns/selm#
+      evaluator: selagraph
+      manifest: models/selm/1.0/manifest.lml
+      checksum: sha3-256:7134bbdfdfbc19bbc15006a8eb59b8d981f4611e5b98ae4b230c1052e3ac1f78
+      constructs:
+        - document
+        - node
+        - slot
+        - region
+        - profile
+        - template
+        - view
+        - rule
+        - assertion
+        - surface
+        - projection
+        - data
+        - security
+        - evaluation
+  - module: primmel
+    version: "1.0"
+    checksum: sha3-256:bf66d14576fbec28d609b4c827bb124a9556f2c9eaabc2d17f1221fd9b55c7ea
+    path: models/primmel/1.0/model.selm
+    namespace: "urn:primmel:vocab:"
+    description: The Primmel LML profile model — the Profile manifest and the Primmel executable-standard constructs (subject, requirement, limit, conformance-test, verdict, evidence, process, state-machine, form, passport).
+    license: MIT
+    provenance: Pinned canonical LML transcription of the Primmel construct registry (primmel/spec, Annex A; MIT, Primmel project contributors), published through selagraph/selagraph-models registry/primmel.
+    profile:
+      name: primmel
+      version: "1.0"
+      namespace: primmel
+      uri: "urn:primmel:vocab:"
+      evaluator: primmel
+      manifest: models/primmel/1.0/manifest.lml
+      checksum: sha3-256:6db9838608794a24019258fd7053117d57903d5292662b7b97e583e71c91f67e
+      constructs:
+        - subject
+        - requirement
+        - limit
+        - conformance-test
+        - verdict
+        - evidence
+        - process
+        - state-machine
+        - form
+        - passport

@@ -13,7 +13,8 @@ it — as a git submodule at `testsuite/`, read by its runner.
 ## Layout
 
 - `manifest.yaml` — the suite: its name, the edition of the series it tracks,
-  and the documents it covers (all 15 documents of the series have cases).
+  and the documents it covers (all 15 documents of the series and the
+  `interchange` canonical LML and profile interchange class have cases).
 - `cases/<document>/<clause>.yaml` — one directory per document, one file per
   clause; each file is a `cases:` list.
 - `samples/` — the sample corpus (G4), mirrored from `selagraph/docs`
@@ -36,7 +37,13 @@ it — as a git submodule at `testsuite/`, read by its runner.
   `edoxen` and `cham`, with `models/index.yaml` the registry index (module,
   version, SHA3-256 checksum, description). The model library cases import the
   models by path relative to the suite root (`use relaton from
-  "models/relaton/1.0.0/model.selm"`).
+  "models/relaton/1.0.0/model.selm"`). The canonical LML profile model
+  libraries `selm` and `primmel` are mirrored the same way at
+  `models/selm/1.0/model.selm` and `models/primmel/1.0/model.selm`, with their
+  canonical LML `Profile` manifests `models/<module>/1.0/manifest.lml`; the
+  index entry of a profile model carries `license`, `provenance` and a
+  `profile` block (name, version, namespace, uri, evaluator, manifest
+  checksum and constructs).
 - `models/profile/1.0.0/model.selm` — the document-profile fixture model
   (`profile`): roles, a content model with a title region, `fn` declarations,
   templates, a view, an assertion, a surface, configuration options, metadata
@@ -52,18 +59,28 @@ it — as a git submodule at `testsuite/`, read by its runner.
 - `fixtures/` — the files cases name relative to the suite root: `include/`
   (included documents, an include cycle, an included document with its own
   model, a CHAM text and an AsciiDoc document), `data/` (data files in YAML,
-  JSON, TOML, LML, XML and table format), and `models/` (fixture models for
+  JSON, TOML, LML, XML and table format), `models/` (fixture models for
   derived slots, named instances, transforms, deprecation, match
-  exhaustiveness, references and a domain annotation profile).
+  exhaustiveness, references and a domain annotation profile), and
+  `interchange/` (canonical LML core documents and their canonical expected
+  forms, the `selm` and `primmel` profile manifests, malformed and mismatched
+  manifests, and `PROVENANCE.md` recording sources and licensing).
 - `tools/validate.py` — the gate: every case is well-formed before any runtime
   runs it. It checks the manifest and that every manifest document has cases,
   every case against the schema, identifier uniqueness and prefix, the
   expectation each kind requires (`codes` on diagnose, `text` or `value` on
   project, `node` or `inlines` on read, `value`/`values`/a read expectation on
-  evaluate, `base` on a `diff` projection), the schemas a case names, the
-  fixtures a case names and every fixture's parse, the model index checksums
-  and coverage, and the sample corpus recursively (every sample is non-empty
-  and every YAML, JSON and XML sample parses).
+  evaluate, `base` on a `diff` projection, `text` or `file` with `fixed_point`
+  on canonical), the schemas a case names, the fixtures a case names and every
+  fixture's parse, the model index checksums and coverage (and, for a profile
+  model, the canonical LML manifest, reserved namespace, licence and
+  provenance), the canonical LML interchange fixtures (canonicalizing each
+  input to its expected bytes and verifying the fixed point, the valid
+  manifests against the mirrored profile models, and the malformed and
+  mismatched manifests against their diagnostics), and the sample corpus
+  recursively (every sample is non-empty and every YAML, JSON and XML sample
+  parses). `tools/canonical_lml.py` implements the canonical LML parser,
+  renderer and profile manifest checks the gate uses.
 
 ## A case
 
@@ -85,23 +102,72 @@ it — as a git submodule at `testsuite/`, read by its runner.
 - `clause` is the clause the case tests, `<document>#<clause>`.
 - `kind` is one of `read` (the graph), `diagnose` (the codes, in order, with
   the path), `evaluate` (a value — `expr` over `input`, or the expressions the
-  document writes) or `project` (the bytes of a target).
+  document writes), `project` (the bytes of a target) or `canonical` (the
+  canonical LML bytes of an LML document; `input` or `input_file`, and
+  `expect.text` or `expect.file`, with `expect.fixed_point: true` — the
+  expected canonical form is a fixed point and canonicalizing the input
+  produces it).
 - `modules` names the models a case loads; `schemas` names files under
-  `schemas/`. A case's input resolves relative paths — model imports, included
-  documents, data files, resources, attachments and fixtures — against the
-  suite root.
+  `schemas/`; `profiles` names the profile manifest files (canonical LML
+  instances of `<prefix>::Profile`) a canonical LML case loads; `input_file`
+  names an LML fixture document under `fixtures/`. A case's input resolves
+  relative paths — model imports, included documents, data files, resources,
+  attachments and fixtures — against the suite root.
 - `inputs` binds values for an evaluation (a mapping of names to core values);
   `base` is the graph a diff or a merge compares against.
 - `expect` is what a conforming processor produces, compared exactly. A
   `diagnose` case may name `path` — the first diagnostic's path, or the path of
   every diagnostic in order. A `project` case with `target: diff` and a `base`
   expects the canonical semantic diff (Extension 10) of the base graph to the
-  input graph.
+  input graph. A `canonical` case states `expect.file` (or `expect.text`) and
+  `expect.fixed_point: true`; any case may state `expect.capabilities`, a
+  mapping of a required profile name to `native`, `delegated` or `refused`
+  (the capability outcome of the profile).
 - A `diagnose` case reports the diagnostics of the full pipeline: the reader's
   diagnostics, then the static check, then the evaluation (rules, assertions
   and expressions), then the security declarations and the review annotations,
   stopping at the first stage that reports. `codes: []` states that a
   conforming processor reports no diagnostic.
+
+## Canonical LML and profile interchange
+
+Canonical LML (RS 3001 / RS 3010) is the interchange interface between
+Selagraph and Primmel (`selagraph/selagraph#38`). Language-specific constructs
+are versioned canonical LML profile models in reserved namespaces — `selm` ->
+`https://www.selagraph.org/ns/selm#` and `primmel` -> `urn:primmel:vocab:` —
+using standard LML constructs only; LML core gains no language keywords. A
+profile manifest is a canonical LML instance of `<prefix>::Profile` with
+`name`, `version`, `namespace`, `uri`, `evaluator` and `constructs`, and a
+document declares the namespace and requires the profile as
+`require "<profile>/<version>"`.
+
+The `interchange` document (`cases/interchange/`) is the declarative
+conformance class for the contract:
+
+- `core-lml` — core LML constructs (packages, classes, enums, attributes,
+  instances, references, strings, null, requires, mappings) canonicalized;
+- `canonical-form` — the deterministic canonical form and its fixed point;
+- `selm-profile` — the Selagraph profile document (nodes, slots, regions,
+  templates, views, rules, assertions, surfaces, projections, data, security,
+  evaluation);
+- `primmel-profile` — the Primmel profile document (subjects, requirements,
+  limits, conformance tests, verdicts, evidence);
+- `mixed-profile` — a document requiring both profiles, capabilities
+  `selm: native` and `primmel: delegated`;
+- `unknown-profile` — lossless preservation of an unknown foreign profile
+  (`acme`) in canonical LML, with its semantics refused (`SG-Profile-003`);
+- `profile-manifest` — a valid manifest (`codes: []`), a malformed manifest
+  (`SG-Profile-001`: missing field, unknown construct, wrong namespace URI,
+  wrong instance type, missing evaluator) and a manifest whose version
+  conflicts with the required profile version (`SG-Profile-002`).
+
+The `SG-Profile-001`, `SG-Profile-002` and `SG-Profile-003` diagnostic codes
+are proposed by this class and await the R3 catalogue entry (selagraph/docs#63).
+The fixtures under `fixtures/interchange/` are canonical LML inputs and their
+canonical expected forms; `fixtures/interchange/PROVENANCE.md` records their
+sources and licensing. The valid `selm` and `primmel` manifests are
+byte-for-byte the manifests of the profile model packages published by
+`selagraph/selagraph-models`, so both suites pin the same canonical form.
 
 ## The gate
 
@@ -125,7 +191,7 @@ testsuite/`, Selagraph G5). A malformed case never reaches an engine.
 
 ## Status
 
-485 cases across all 15 documents of the manifest: Core 0 (the model graph,
+508 cases across all 16 documents of the manifest: Core 0 (the model graph,
 expressions, rules and derivation, projection and model-to-text programming),
 Core I (headings and title delegation, the value forms, inline constructs and
 interpolation, predicates, indexes and `match`, locale, references and include),
@@ -159,8 +225,12 @@ bibliography, identifiers, units and quantities, mathematics, dates and
 versions, governance and decisions), Extension 10 (the diff, the canonical
 diff with `base`, the merge conflict, the change set and review annotations),
 Extension 11 (collection members, cross-document references and their positive
-resolution) and the model library cases that import the standard models of
+resolution), the model library cases that import the standard models of
 `selagraph/selagraph-models`, fill samples of each domain, report their
 constraint violations, and report their declarations through `model.describe`
-and JSON-LD. The generator from the identified examples of the specifications
-is tracked in selagraph/docs#12; the runner in selagraph/selagraph#21.
+and JSON-LD, and the `interchange` class (23 cases: canonical LML core and
+fixed-point fixtures, the `selm` and `primmel` profile documents, the
+mixed-profile document, unknown-profile preservation and refusal, and
+malformed and mismatched profile manifests). The generator from the identified
+examples of the specifications is tracked in selagraph/docs#12; the runner in
+selagraph/selagraph#21.

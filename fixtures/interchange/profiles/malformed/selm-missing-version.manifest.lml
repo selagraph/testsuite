@@ -1,0 +1,15 @@
+lml "1.0"
+
+require "selm/1.0"
+
+selm::Profile "selm" {
+  name = "selm"
+
+  namespace = "selm"
+
+  uri = "https://www.selagraph.org/ns/selm#"
+
+  evaluator = "selagraph"
+
+  constructs = ["document", "node"]
+}
