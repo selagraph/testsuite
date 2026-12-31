@@ -1,0 +1,54 @@
+# Canonical LML core fixtures (RS 3001 / RS 3010). Each case reads an LML
+# input document and expects its deterministic canonical LML form; the
+# canonical form is a fixed point (canonical(canonical(x)) == canonical(x)).
+# The fixtures derive from the RS 3001 examples and the LutaML canonical
+# corpus; see fixtures/interchange/PROVENANCE.md.
+cases:
+  - id: interchange/core-lml/001
+    clause: interchange#core-lml
+    kind: canonical
+    input_file: fixtures/interchange/canonical/core-classes.input.lml
+    expect:
+      file: fixtures/interchange/canonical/core-classes.canonical.lml
+      fixed_point: true
+      codes: []
+  - id: interchange/core-lml/002
+    clause: interchange#core-lml
+    kind: canonical
+    input_file: fixtures/interchange/canonical/core-instances.input.lml
+    expect:
+      file: fixtures/interchange/canonical/core-instances.canonical.lml
+      fixed_point: true
+      codes: []
+  - id: interchange/core-lml/003
+    clause: interchange#core-lml
+    kind: canonical
+    input_file: fixtures/interchange/canonical/core-references.input.lml
+    expect:
+      file: fixtures/interchange/canonical/core-references.canonical.lml
+      fixed_point: true
+      codes: []
+  - id: interchange/core-lml/004
+    clause: interchange#core-lml
+    kind: canonical
+    input_file: fixtures/interchange/canonical/core-requires.input.lml
+    expect:
+      file: fixtures/interchange/canonical/core-requires.canonical.lml
+      fixed_point: true
+      codes: []
+  - id: interchange/core-lml/005
+    clause: interchange#core-lml
+    kind: canonical
+    input_file: fixtures/interchange/canonical/core-attributes.input.lml
+    expect:
+      file: fixtures/interchange/canonical/core-attributes.canonical.lml
+      fixed_point: true
+      codes: []
+  - id: interchange/core-lml/006
+    clause: interchange#core-lml
+    kind: canonical
+    input_file: fixtures/interchange/canonical/core-mapping.input.lml
+    expect:
+      file: fixtures/interchange/canonical/core-mapping.canonical.lml
+      fixed_point: true
+      codes: []

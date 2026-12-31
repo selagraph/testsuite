@@ -6,17 +6,24 @@ per document of the manifest, and every document given cases), every case
 against schema/case.schema.json, the uniqueness and the prefix of every
 identifier, the expectations each kind of case requires (diagnose codes,
 project text or value, read node or inlines, evaluate value, values or a read
-expectation), the schemas a case names, the model library index (every listed
-model exists and its sha3-256 checksum matches its bytes, and every model file
-is listed), the fixtures a case names (every fixture named in a case exists
-under fixtures/, and every YAML, JSON and XML fixture parses), and the sample
-corpus recursively (every sample is non-empty and every YAML, JSON and XML
-sample parses).
+expectation, canonical canonical LML text and fixed point), the schemas a case
+names, the model library index (every listed model exists and its sha3-256
+checksum matches its bytes, every model file is listed, and every profile
+model's manifest matches its index metadata and reserved namespace), the
+fixtures a case names (every fixture named in a case exists under fixtures/,
+and every YAML, JSON and XML fixture parses), the canonical LML interchange
+fixtures (every input/canonical pair canonicalizes to the expected bytes and
+is a fixed point; every valid profile manifest matches the mirrored profile
+model; every malformed or mismatched manifest is diagnosed with its expected
+code), and the sample corpus recursively (every sample is non-empty and every
+YAML, JSON and XML sample parses).
 
 Exit status is 0 when the suite is well-formed and 1 otherwise.
 
 Every runtime runs this before its own runner, so a malformed case never
-reaches an engine. The case format is Selagraph R8, Conformance suite.
+reaches an engine. The case format is Selagraph R8, Conformance suite; the
+canonical LML and profile interchange class is the canonical LML interchange
+program (selagraph/selagraph#38, selagraph/testsuite#17).
 """
 
 import hashlib
@@ -29,16 +36,39 @@ from pathlib import Path
 import yaml
 from jsonschema import Draft202012Validator
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import canonical_lml  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 
 READ_KEYS = ("node", "title", "depth", "id", "locale", "slots", "inlines")
 
 FIXTURE_PATH = re.compile(r'"(fixtures/[^"]+)"')
+REQUIRE_PROFILE = re.compile(r'^require\s+"([^"]+)"', re.MULTILINE)
+
+
+def fixture_path(value, relative, problems, label):
+    """Resolve a fixture path named by a case and record it for coverage."""
+    if not isinstance(value, str) or not value.startswith("fixtures/"):
+        problems.append(f"{relative}: {label} {value!r} is not under fixtures/")
+        return None
+    candidate = (ROOT / value).resolve()
+    try:
+        candidate.relative_to(ROOT.resolve())
+    except ValueError:
+        problems.append(f"{relative}: {label} {value!r} escapes the suite root")
+        return None
+    if candidate.is_symlink() or not candidate.is_file():
+        problems.append(f"{relative}: fixture {value} does not exist")
+        return None
+    return value
 
 
 def validate_models(problems):
     """Every model in models/index.yaml exists with its checksum, and every
-    model.selm under models/ is listed in the index."""
+    model.selm under models/ is listed in the index. A profile model entry
+    also declares its canonical LML manifest, licence and provenance, and
+    the manifest agrees with the profile model and the reserved namespace."""
     index_path = ROOT / "models" / "index.yaml"
     if not index_path.exists():
         problems.append("models/index.yaml: the model index is missing")
@@ -46,6 +76,7 @@ def validate_models(problems):
     index = yaml.safe_load(index_path.read_text()) or {}
     entries = index.get("models", [])
     listed = set()
+    profile_manifests = set()
     for entry in entries:
         module = entry.get("module", "")
         version = entry.get("version", "")
@@ -70,10 +101,95 @@ def validate_models(problems):
             problems.append(
                 f"models/index.yaml: {path}: checksum {checksum} does not match {actual}"
             )
+        profile = entry.get("profile")
+        if profile is not None:
+            validate_profile_model_entry(
+                entry, profile, file, module, version, problems, profile_manifests
+            )
     for file in sorted((ROOT / "models").glob("*/*/model.selm")):
         relative = file.relative_to(ROOT).as_posix()
         if relative not in listed:
             problems.append(f"{relative}: the model is not listed in models/index.yaml")
+    for file in sorted((ROOT / "models").glob("*/*/manifest.lml")):
+        relative = file.relative_to(ROOT).as_posix()
+        if relative not in profile_manifests:
+            problems.append(
+                f"{relative}: the profile manifest is not listed in models/index.yaml"
+            )
+
+
+def validate_profile_model_entry(
+    entry, profile, model_file, module, version, problems, profile_manifests
+):
+    """Validate one profile model entry: model and manifest are canonical LML
+    and agree with the index metadata and the reserved namespace."""
+    label = f"models/index.yaml: {module} {version}"
+    for field in ("name", "version", "namespace", "uri", "evaluator", "manifest", "checksum"):
+        if not isinstance(profile.get(field), str) or not profile[field]:
+            problems.append(f"{label}: profile metadata has no `{field}`")
+    if not isinstance(entry.get("license"), str) or not entry["license"]:
+        problems.append(f"{label}: profile entry has no `license`")
+    if not isinstance(entry.get("provenance"), str) or not entry["provenance"]:
+        problems.append(f"{label}: profile entry has no `provenance`")
+    if entry.get("namespace") != profile.get("uri"):
+        problems.append(f"{label}: entry namespace does not equal profile uri")
+    manifest_path = profile.get("manifest", "")
+    expected_manifest = f"models/{module}/{version}/manifest.lml"
+    if manifest_path != expected_manifest:
+        problems.append(
+            f"{label}: manifest {manifest_path!r} is not {expected_manifest!r}"
+        )
+    manifest_file = ROOT / manifest_path
+    if not manifest_file.is_file():
+        problems.append(f"{label}: manifest {manifest_path} does not exist")
+        return
+    profile_manifests.add(manifest_path)
+    manifest_checksum = str(profile.get("checksum", ""))
+    actual_manifest = (
+        "sha3-256:" + hashlib.sha3_256(manifest_file.read_bytes()).hexdigest()
+    )
+    if manifest_checksum != actual_manifest:
+        problems.append(
+            f"{label}: manifest checksum {manifest_checksum} does not match {actual_manifest}"
+        )
+    try:
+        model_text = model_file.read_text()
+        model = canonical_lml.inspect_model(model_text)
+        if not canonical_lml.is_canonical(model_text):
+            problems.append(f"{label}: model file is not canonical LML")
+    except canonical_lml.LmlError as error:
+        problems.append(f"{label}: model is not canonical LML: {error}")
+        return
+    try:
+        manifest_text = manifest_file.read_text()
+        info = canonical_lml.parse_profile_manifest(manifest_text)
+        if not canonical_lml.is_canonical(manifest_text):
+            problems.append(f"{label}: manifest is not canonical LML")
+    except canonical_lml.LmlError as error:
+        problems.append(f"{label}: manifest is not a canonical LML Profile instance: {error}")
+        return
+    expected = canonical_lml.RESERVED_PROFILES.get(module)
+    if expected is not None:
+        for field in ("name", "version", "namespace", "uri", "evaluator"):
+            if profile.get(field) != expected[field]:
+                problems.append(
+                    f"{label}: profile {field} {profile.get(field)!r} is reserved as {expected[field]!r}"
+                )
+    for code, message in canonical_lml.reserved_profile_errors(
+        info, model, expected_version=profile.get("version")
+    ):
+        problems.append(f"{label}: {code}: {message}")
+    for field in ("name", "version", "namespace", "uri", "evaluator"):
+        if profile.get(field) != getattr(info, field):
+            problems.append(
+                f"{label}: profile {field} {profile.get(field)!r} does not match manifest {getattr(info, field)!r}"
+            )
+    if profile.get("constructs") != info.constructs:
+        problems.append(f"{label}: profile constructs do not match the manifest")
+    if model.uri != entry.get("namespace"):
+        problems.append(
+            f"{label}: model namespace {model.uri!r} does not match entry namespace {entry.get('namespace')!r}"
+        )
 
 
 def validate_fixtures(problems):
@@ -131,6 +247,140 @@ def validate_samples(problems):
     return len(samples)
 
 
+def validate_interchange(problems, referenced, profile_refs):
+    """Validate the canonical LML and profile interchange fixtures: every
+    input/canonical pair (canonicalizes to the expected bytes and is a fixed
+    point), the valid profile manifests against the mirrored profile models,
+    the malformed and mismatched manifests, and that every fixture is named by
+    a case."""
+    interchange = ROOT / "fixtures" / "interchange"
+    if not interchange.is_dir():
+        problems.append("fixtures/interchange: the interchange fixtures are missing")
+        return 0
+    provenance = interchange / "PROVENANCE.md"
+    if not provenance.is_file() or not provenance.read_text().strip():
+        problems.append("fixtures/interchange/PROVENANCE.md: missing provenance notes")
+    canonical_dir = interchange / "canonical"
+    pairs = 0
+    if not canonical_dir.is_dir():
+        problems.append("fixtures/interchange/canonical: no canonical fixtures")
+    else:
+        for input_file in sorted(canonical_dir.glob("*.input.lml")):
+            pairs += 1
+            relative = input_file.relative_to(ROOT).as_posix()
+            expected_file = input_file.with_name(
+                input_file.name[: -len(".input.lml")] + ".canonical.lml"
+            )
+            expected_relative = expected_file.relative_to(ROOT).as_posix()
+            if relative not in referenced:
+                problems.append(f"{relative}: canonical fixture input is unused by a case")
+            if not expected_file.is_file():
+                problems.append(
+                    f"{relative}: no canonical expected fixture {expected_file.name}"
+                )
+                continue
+            if expected_relative not in referenced:
+                problems.append(
+                    f"{expected_relative}: canonical expected fixture is unused by a case"
+                )
+            input_text = input_file.read_text()
+            expected_text = expected_file.read_text()
+            try:
+                rendered = canonical_lml.canonicalize(input_text)
+            except canonical_lml.LmlError as error:
+                problems.append(f"{relative}: the input does not parse as LML: {error}")
+                continue
+            if rendered != expected_text:
+                problems.append(
+                    f"{relative}: canonical form does not match {expected_file.name}"
+                )
+            if canonical_lml.canonicalize(expected_text) != expected_text:
+                problems.append(
+                    f"{expected_relative}: the canonical expected fixture is not a fixed point"
+                )
+        inputs = {file.name for file in canonical_dir.glob("*.input.lml")}
+        for expected_file in sorted(canonical_dir.glob("*.canonical.lml")):
+            expected_input = expected_file.name[: -len(".canonical.lml")] + ".input.lml"
+            if expected_input not in inputs:
+                problems.append(
+                    f"{expected_file.relative_to(ROOT)}: no input fixture {expected_input}"
+                )
+
+    models_dir = ROOT / "models"
+    for name, reserved in canonical_lml.RESERVED_PROFILES.items():
+        manifest_file = interchange / "profiles" / name / "1.0" / "manifest.lml"
+        mirror_file = models_dir / name / "1.0" / "manifest.lml"
+        relative = manifest_file.relative_to(ROOT).as_posix()
+        if not manifest_file.is_file():
+            problems.append(f"{relative}: the {name} profile manifest is missing")
+            continue
+        if relative not in profile_refs:
+            problems.append(f"{relative}: the profile manifest is unused by a case")
+        if not mirror_file.is_file():
+            problems.append(
+                f"{mirror_file.relative_to(ROOT)}: the mirrored {name} manifest is missing"
+            )
+        elif manifest_file.read_bytes() != mirror_file.read_bytes():
+            problems.append(
+                f"{relative}: does not match the mirrored manifest {mirror_file.relative_to(ROOT)}"
+            )
+        try:
+            text = manifest_file.read_text()
+            info = canonical_lml.parse_profile_manifest(text)
+            model = canonical_lml.inspect_model(
+                (models_dir / name / "1.0" / "model.selm").read_text()
+            )
+        except (OSError, canonical_lml.LmlError) as error:
+            problems.append(f"{relative}: the profile manifest or model does not parse: {error}")
+            continue
+        if not canonical_lml.is_canonical(text):
+            problems.append(f"{relative}: the profile manifest is not canonical LML")
+        for field in ("name", "version", "namespace", "uri", "evaluator"):
+            if getattr(info, field) != reserved[field]:
+                problems.append(
+                    f"{relative}: {field} {getattr(info, field)!r} is not the reserved {reserved[field]!r}"
+                )
+        for code, message in canonical_lml.reserved_profile_errors(
+            info, model, expected_version=reserved["version"]
+        ):
+            problems.append(f"{relative}: {code}: {message}")
+
+    for kind, expected_code in (
+        ("malformed", "SG-Profile-001"),
+        ("mismatched", "SG-Profile-002"),
+    ):
+        directory = interchange / "profiles" / kind
+        if not directory.is_dir():
+            problems.append(f"fixtures/interchange/profiles/{kind}: missing")
+            continue
+        for manifest_file in sorted(directory.glob("*.lml")):
+            relative = manifest_file.relative_to(ROOT).as_posix()
+            if relative not in profile_refs:
+                problems.append(f"{relative}: the manifest fixture is unused by a case")
+            text = manifest_file.read_text()
+            name = "primmel" if manifest_file.name.startswith("primmel") else "selm"
+            try:
+                if not canonical_lml.is_canonical(text):
+                    problems.append(f"{relative}: the manifest fixture is not canonical LML")
+                model = canonical_lml.inspect_model(
+                    (models_dir / name / "1.0" / "model.selm").read_text()
+                )
+                codes = [
+                    code
+                    for code, _ in canonical_lml.diagnose_manifest(
+                        text, model, required=f"{name}/1.0"
+                    )
+                ]
+            except (OSError, canonical_lml.LmlError) as error:
+                problems.append(f"{relative}: the manifest fixture does not parse: {error}")
+                continue
+            if expected_code not in codes:
+                problems.append(
+                    f"{relative}: expected {expected_code}, the gate diagnoses {codes}"
+                )
+    return pairs
+
+
 def main() -> int:
     problems = []
     manifest = yaml.safe_load((ROOT / "manifest.yaml").read_text()) or {}
@@ -145,6 +395,8 @@ def main() -> int:
     validator = Draft202012Validator(schema)
     ids = set()
     covered = set()
+    referenced = set()
+    profile_refs = set()
 
     for file in sorted((ROOT / "cases").rglob("*.yaml")):
         relative = file.relative_to(ROOT)
@@ -178,11 +430,31 @@ def main() -> int:
             for fixture in FIXTURE_PATH.findall(str(case.get("input", ""))):
                 if not (ROOT / fixture).is_file():
                     problems.append(f"{relative}: fixture {fixture} does not exist")
-            kind = case.get("kind")
+            input_file = case.get("input_file")
+            if input_file is not None:
+                recorded = fixture_path(input_file, relative, problems, "input_file")
+                if recorded:
+                    referenced.add(recorded)
             expect = case.get("expect", {})
+            if isinstance(expect, dict):
+                expected_file = expect.get("file")
+                if expected_file is not None:
+                    recorded = fixture_path(
+                        expected_file, relative, problems, "expect.file"
+                    )
+                    if recorded:
+                        referenced.add(recorded)
+            for profile_file in case.get("profiles", []):
+                recorded = fixture_path(profile_file, relative, problems, "profile")
+                if recorded:
+                    referenced.add(recorded)
+                    profile_refs.add(recorded)
+            kind = case.get("kind")
             if not isinstance(expect, dict):
                 continue
             # Every kind states its expectation exactly.
+            if kind in ("read", "diagnose", "evaluate", "project") and "input" not in case:
+                problems.append(f"{relative}: {kind} case {case_id} has no input")
             if kind == "diagnose":
                 if "codes" not in expect:
                     problems.append(f"{relative}: diagnose case {case_id} has no codes")
@@ -225,6 +497,51 @@ def main() -> int:
                     problems.append(
                         f"{relative}: evaluate case {case_id} has no expr, values, node or inlines"
                     )
+            elif kind == "canonical":
+                if ("input" in case) == ("input_file" in case):
+                    problems.append(
+                        f"{relative}: canonical case {case_id} needs exactly one of input and input_file"
+                    )
+                if ("text" in expect) == ("file" in expect):
+                    problems.append(
+                        f"{relative}: canonical case {case_id} needs exactly one of expect.text and expect.file"
+                    )
+                if expect.get("fixed_point") is not True:
+                    problems.append(
+                        f"{relative}: canonical case {case_id} does not require a fixed point"
+                    )
+                if "input_file" in case and input_file:
+                    input_text = (ROOT / input_file).read_text()
+                else:
+                    input_text = case.get("input", "")
+                if "file" in expect and expect.get("file"):
+                    expected_text = (ROOT / expect["file"]).read_text()
+                else:
+                    expected_text = expect.get("text", "")
+                try:
+                    rendered = canonical_lml.canonicalize(input_text)
+                    if rendered != expected_text:
+                        problems.append(
+                            f"{relative}: canonical case {case_id} canonical output does not match expect"
+                        )
+                    if canonical_lml.canonicalize(expected_text) != expected_text:
+                        problems.append(
+                            f"{relative}: canonical case {case_id} expect is not a fixed point"
+                        )
+                except canonical_lml.LmlError as error:
+                    problems.append(
+                        f"{relative}: canonical case {case_id} input does not parse as LML: {error}"
+                    )
+                capabilities = expect.get("capabilities")
+                if isinstance(capabilities, dict):
+                    required_profiles = {
+                        path.split("/")[0] for path in REQUIRE_PROFILE.findall(input_text)
+                    }
+                    unknown = set(capabilities) - required_profiles
+                    if unknown:
+                        problems.append(
+                            f"{relative}: canonical case {case_id} names capabilities for profiles it does not require: {sorted(unknown)}"
+                        )
 
     missing = [document for document in documents if document not in covered]
     for document in missing:
@@ -233,10 +550,14 @@ def main() -> int:
     validate_models(problems)
     validate_fixtures(problems)
     sample_count = validate_samples(problems)
+    interchange_count = validate_interchange(problems, referenced, profile_refs)
 
     for problem in problems:
         print("FAIL", problem)
-    print(f"{len(ids)} cases, {sample_count} samples, {len(problems)} problems")
+    print(
+        f"{len(ids)} cases, {sample_count} samples, "
+        f"{interchange_count} interchange fixtures, {len(problems)} problems"
+    )
     return 1 if problems else 0
 
 

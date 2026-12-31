@@ -1,0 +1,222 @@
+lml "1.0"
+
+models Selm version "1.0" {
+  namespace selm {
+    uri "https://www.selagraph.org/ns/selm#"
+    prefix selm
+  }
+
+  class Profile {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute version {
+      type String
+      cardinality 1
+    }
+
+    attribute namespace {
+      type String
+      cardinality 1
+    }
+
+    attribute uri {
+      type String
+      cardinality 1
+    }
+
+    attribute evaluator {
+      type String
+      cardinality 1
+    }
+
+    attribute constructs {
+      type ConstructKind
+      cardinality 0..n
+    }
+  }
+
+  class Node {
+    attribute type {
+      type String
+      cardinality 1
+    }
+
+    attribute id, String
+
+    attribute title, String
+
+    attribute locale, String
+
+    attribute role, Role
+
+    attribute slots {
+      type Slot
+      cardinality 0..n
+    }
+
+    attribute parent, Node
+  }
+
+  class Slot {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute value, String
+  }
+
+  class Region {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute title, String
+
+    attribute locale, String
+  }
+
+  class Template {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute target, String
+
+    attribute slots {
+      type String
+      cardinality 0..n
+    }
+  }
+
+  class View {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute show, String
+  }
+
+  class Rule {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute expression {
+      type String
+      cardinality 1
+    }
+  }
+
+  class Assertion {
+    attribute expression {
+      type String
+      cardinality 1
+    }
+
+    attribute message, String
+  }
+
+  class Surface {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute parse, String
+
+    attribute render, String
+  }
+
+  class Projection {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute target {
+      type String
+      cardinality 1
+    }
+  }
+
+  class Data {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute format, String
+
+    attribute schema, String
+
+    attribute source, String
+  }
+
+  class Security {
+    attribute classification, String
+
+    attribute algorithm, String
+  }
+
+  class Evaluation {
+    attribute mode, String
+
+    attribute budget, String
+  }
+
+  class Annotation {
+    attribute target, String
+
+    attribute kind, String
+
+    attribute text, String
+  }
+
+  enum ConstructKind {
+    value document
+
+    value node
+
+    value slot
+
+    value region
+
+    value profile
+
+    value template
+
+    value view
+
+    value rule
+
+    value assertion
+
+    value surface
+
+    value projection
+
+    value data
+
+    value security
+
+    value evaluation
+
+    value annotation
+  }
+
+  enum Role {
+    value section
+
+    value block
+
+    value inline
+  }
+}

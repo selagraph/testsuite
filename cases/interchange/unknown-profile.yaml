@@ -1,0 +1,34 @@
+# An unknown (foreign) profile has no manifest this processor owns: the
+# document is parsed and its data preserved losslessly in canonical LML, while
+# execution of its semantics is refused with SG-Profile-003.
+cases:
+  - id: interchange/unknown-profile/001
+    clause: interchange#unknown-profile
+    kind: canonical
+    input_file: fixtures/interchange/canonical/unknown-profile.input.lml
+    expect:
+      file: fixtures/interchange/canonical/unknown-profile.canonical.lml
+      fixed_point: true
+      codes: []
+      capabilities:
+        acme: refused
+  - id: interchange/unknown-profile/002
+    clause: interchange#unknown-profile
+    kind: diagnose
+    input: |
+      lml "1.0"
+
+      require "acme/1.0"
+
+      namespace acme {
+        uri "https://example.org/ns/acme#"
+        prefix acme
+      }
+
+      acme::Widget "widget-1" {
+        code = "W-1"
+      }
+    expect:
+      codes: [SG-Profile-003]
+      capabilities:
+        acme: refused

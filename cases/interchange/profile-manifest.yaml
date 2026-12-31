@@ -1,0 +1,83 @@
+# Profile manifests: a canonical LML instance of <prefix>::Profile with
+# name, version, namespace, uri, evaluator and constructs. A malformed
+# manifest (missing field, unknown construct, wrong namespace URI or wrong
+# instance type) is SG-Profile-001; a manifest whose version conflicts with
+# the version the document requires is SG-Profile-002.
+cases:
+  - id: interchange/profile-manifest/001
+    clause: interchange#profile-manifest
+    kind: diagnose
+    profiles:
+      - fixtures/interchange/profiles/malformed/selm-missing-version.manifest.lml
+    input: |
+      lml "1.0"
+
+      require "selm/1.0"
+    expect:
+      codes: [SG-Profile-001]
+  - id: interchange/profile-manifest/002
+    clause: interchange#profile-manifest
+    kind: diagnose
+    profiles:
+      - fixtures/interchange/profiles/malformed/selm-unknown-construct.manifest.lml
+    input: |
+      lml "1.0"
+
+      require "selm/1.0"
+    expect:
+      codes: [SG-Profile-001]
+  - id: interchange/profile-manifest/003
+    clause: interchange#profile-manifest
+    kind: diagnose
+    profiles:
+      - fixtures/interchange/profiles/malformed/selm-wrong-uri.manifest.lml
+    input: |
+      lml "1.0"
+
+      require "selm/1.0"
+    expect:
+      codes: [SG-Profile-001]
+  - id: interchange/profile-manifest/004
+    clause: interchange#profile-manifest
+    kind: diagnose
+    profiles:
+      - fixtures/interchange/profiles/malformed/selm-wrong-type.manifest.lml
+    input: |
+      lml "1.0"
+
+      require "selm/1.0"
+    expect:
+      codes: [SG-Profile-001]
+  - id: interchange/profile-manifest/005
+    clause: interchange#profile-manifest
+    kind: diagnose
+    profiles:
+      - fixtures/interchange/profiles/malformed/primmel-missing-evaluator.manifest.lml
+    input: |
+      lml "1.0"
+
+      require "primmel/1.0"
+    expect:
+      codes: [SG-Profile-001]
+  - id: interchange/profile-manifest/006
+    clause: interchange#profile-manifest
+    kind: diagnose
+    profiles:
+      - fixtures/interchange/profiles/mismatched/selm-2.0.manifest.lml
+    input: |
+      lml "1.0"
+
+      require "selm/1.0"
+    expect:
+      codes: [SG-Profile-002]
+  - id: interchange/profile-manifest/007
+    clause: interchange#profile-manifest
+    kind: diagnose
+    profiles:
+      - fixtures/interchange/profiles/selm/1.0/manifest.lml
+    input: |
+      lml "1.0"
+
+      require "selm/2.0"
+    expect:
+      codes: [SG-Profile-002]

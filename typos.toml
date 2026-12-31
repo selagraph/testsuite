@@ -3,6 +3,10 @@
 extend-exclude = ["schemas/"]
 
 [default.extend-words]
+primmel = "primmel"
+Primmel = "Primmel"
+selm = "selm"
+Selm = "Selm"
 selagraph = "selagraph"
 Selagraph = "Selagraph"
 LutaML = "LutaML"

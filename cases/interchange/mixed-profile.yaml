@@ -1,0 +1,51 @@
+# A mixed-profile document declares and requires both profiles; every foreign
+# profile is preserved losslessly and its semantics are delegated or native.
+cases:
+  - id: interchange/mixed-profile/001
+    clause: interchange#mixed-profile
+    kind: canonical
+    profiles:
+      - fixtures/interchange/profiles/selm/1.0/manifest.lml
+      - fixtures/interchange/profiles/primmel/1.0/manifest.lml
+    input_file: fixtures/interchange/canonical/mixed-profile.input.lml
+    expect:
+      file: fixtures/interchange/canonical/mixed-profile.canonical.lml
+      fixed_point: true
+      codes: []
+      capabilities:
+        selm: native
+        primmel: delegated
+  - id: interchange/mixed-profile/002
+    clause: interchange#mixed-profile
+    kind: diagnose
+    profiles:
+      - fixtures/interchange/profiles/selm/1.0/manifest.lml
+      - fixtures/interchange/profiles/primmel/1.0/manifest.lml
+    input: |
+      lml "1.0"
+
+      require "selm/1.0"
+      require "primmel/1.0"
+
+      namespace selm {
+        uri "https://www.selagraph.org/ns/selm#"
+        prefix selm
+      }
+
+      namespace primmel {
+        uri "urn:primmel:vocab:"
+        prefix primmel
+      }
+
+      primmel::Requirement "REQ-001" {
+        id = "REQ-001"
+
+        statement = "The mass fraction of moisture shall not exceed 15 %."
+
+        obligation = "shall"
+      }
+    expect:
+      codes: []
+      capabilities:
+        selm: native
+        primmel: delegated

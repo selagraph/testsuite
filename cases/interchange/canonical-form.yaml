@@ -1,0 +1,11 @@
+# Canonical form is a fixed point: an already canonical LML document renders
+# to itself. The fixture is the RS 3001 canonical ceramics example.
+cases:
+  - id: interchange/canonical-form/001
+    clause: interchange#canonical-form
+    kind: canonical
+    input_file: fixtures/interchange/canonical/canonical-form.input.lml
+    expect:
+      file: fixtures/interchange/canonical/canonical-form.canonical.lml
+      fixed_point: true
+      codes: []
