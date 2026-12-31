@@ -65,7 +65,7 @@ models:
     description: The document-profile fixture — roles, content models, functions, templates, views, assertions, surfaces, configuration, metadata and shorthands.
   - module: selm
     version: "1.0"
-    checksum: sha3-256:94ae4bc9db8c555b5428ece79814ed2ee1cc71b8b241b1b75ffcc1df009bc387
+    checksum: sha3-256:4294a48d68c7adf4707907d9b5a3ba1a7ccb83e20b8f75ff87431a1144437788
     path: models/selm/1.0/model.selm
     namespace: https://www.selagraph.org/ns/selm#
     description: The Selagraph LML profile model — the Profile manifest, the Selagraph authoring-lens classes (ProfileBlock, Class, ContentModel, Param, Function, Config, Meta, Shorthand, SurfaceMember, ConfigOption, MetaSlot) and the shared extension classes (node, slot, region, template, view, rule, assertion, surface, projection, data, security, evaluation, annotation).

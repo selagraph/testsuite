@@ -59,7 +59,7 @@ models Selm version "1.0" {
       cardinality 0..n
     }
 
-    attribute template {
+    attribute template_decl {
       type Template
       cardinality 0..n
     }
