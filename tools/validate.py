@@ -14,8 +14,9 @@ fixtures a case names (every fixture named in a case exists under fixtures/,
 and every YAML, JSON and XML fixture parses), the canonical LML interchange
 fixtures (every input/canonical pair canonicalizes to the expected bytes and
 is a fixed point; every valid profile manifest matches the mirrored profile
-model; every malformed or mismatched manifest is diagnosed with its expected
-code), and the sample corpus recursively (every sample is non-empty and every
+model; every instance typed with a mirrored profile class names a class and
+attributes the model declares; every malformed or mismatched manifest is
+diagnosed with its expected code), and the sample corpus recursively (every sample is non-empty and every
 YAML, JSON and XML sample parses).
 
 Exit status is 0 when the suite is well-formed and 1 otherwise.
@@ -247,6 +248,60 @@ def validate_samples(problems):
     return len(samples)
 
 
+def validate_profile_instances(text, relative, problems):
+    """Every instance typed with a mirrored profile class names a class the
+    mirrored profile model declares and only attributes it declares, and
+    carries its required attributes."""
+    try:
+        doc = canonical_lml.parse_document(text)
+    except canonical_lml.LmlError as error:
+        problems.append(f"{relative}: profile instances do not parse: {error}")
+        return
+    required_profiles = {path.split("/")[0] for path in doc.requires}
+    instances = list(doc.instances.instances if doc.instances else [])
+    if doc.instance is not None:
+        instances.append(doc.instance)
+    models = {}
+    for instance in instances:
+        if not instance.type or "::" not in instance.type:
+            continue
+        prefix, _, class_name = instance.type.partition("::")
+        if prefix not in canonical_lml.RESERVED_PROFILES:
+            continue
+        if prefix not in required_profiles:
+            problems.append(
+                f"{relative}: instance {instance.name!r} type {instance.type!r} is not in a required profile"
+            )
+            continue
+        if prefix not in models:
+            model_file = ROOT / "models" / prefix / "1.0" / "model.selm"
+            try:
+                models[prefix] = canonical_lml.inspect_model(model_file.read_text())
+            except (OSError, canonical_lml.LmlError) as error:
+                problems.append(f"{relative}: profile {prefix} model does not parse: {error}")
+                models[prefix] = None
+        model = models[prefix]
+        if model is None:
+            continue
+        if class_name not in model.classes:
+            problems.append(
+                f"{relative}: instance {instance.name!r} type {instance.type!r} names no class of profile {prefix}"
+            )
+            continue
+        declared = model.classes[class_name]["attributes"]
+        used = {attribute.name for attribute in instance.attributes if attribute.name}
+        for name in used:
+            if name not in declared:
+                problems.append(
+                    f"{relative}: instance {instance.name!r} sets {name!r}, which is not an attribute of {prefix}::{class_name}"
+                )
+        for name, attribute in declared.items():
+            if attribute.cardinality == "1" and name not in used:
+                problems.append(
+                    f"{relative}: instance {instance.name!r} of {prefix}::{class_name} omits required attribute {name!r}"
+                )
+
+
 def validate_interchange(problems, referenced, profile_refs):
     """Validate the canonical LML and profile interchange fixtures: every
     input/canonical pair (canonicalizes to the expected bytes and is a fixed
@@ -298,6 +353,7 @@ def validate_interchange(problems, referenced, profile_refs):
                 problems.append(
                     f"{expected_relative}: the canonical expected fixture is not a fixed point"
                 )
+            validate_profile_instances(rendered, relative, problems)
         inputs = {file.name for file in canonical_dir.glob("*.input.lml")}
         for expected_file in sorted(canonical_dir.glob("*.canonical.lml")):
             expected_input = expected_file.name[: -len(".canonical.lml")] + ".input.lml"

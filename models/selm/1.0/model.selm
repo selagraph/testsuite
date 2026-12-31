@@ -38,6 +38,155 @@ models Selm version "1.0" {
     }
   }
 
+  class ProfileBlock {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute projection {
+      type Projection
+      cardinality 0..n
+    }
+
+    attribute class {
+      type Class
+      cardinality 0..n
+    }
+
+    attribute function {
+      type Function
+      cardinality 0..n
+    }
+
+    attribute template {
+      type Template
+      cardinality 0..n
+    }
+
+    attribute view {
+      type View
+      cardinality 0..n
+    }
+
+    attribute assertion {
+      type Assertion
+      cardinality 0..n
+    }
+
+    attribute surface {
+      type Surface
+      cardinality 0..n
+    }
+
+    attribute config, Config
+
+    attribute meta, Meta
+
+    attribute shorthand {
+      type Shorthand
+      cardinality 0..n
+    }
+
+    attribute description, String
+
+    attribute since, String
+
+    attribute deprecated_version, String
+
+    attribute deprecated_replacement, String
+  }
+
+  class Class {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute parent, String
+
+    attribute role, Role
+
+    attribute content, ContentModel
+
+    attribute kind {
+      type String
+      cardinality 0..n
+    }
+
+    attribute nature {
+      type String
+      cardinality 0..n
+    }
+
+    attribute layer {
+      type String
+      cardinality 0..n
+    }
+
+    attribute attributes, String
+
+    attribute description, String
+
+    attribute since, String
+
+    attribute deprecated_version, String
+
+    attribute deprecated_replacement, String
+  }
+
+  class ContentModel {
+    attribute requires {
+      type String
+      cardinality 0..n
+    }
+
+    attribute allows {
+      type String
+      cardinality 0..n
+    }
+
+    attribute title, String
+  }
+
+  class Param {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute type_name, String
+
+    attribute default, String
+  }
+
+  class Function {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute body {
+      type String
+      cardinality 1
+    }
+
+    attribute returns, String
+
+    attribute param {
+      type Param
+      cardinality 0..n
+    }
+
+    attribute description, String
+
+    attribute since, String
+
+    attribute deprecated_version, String
+
+    attribute deprecated_replacement, String
+  }
+
   class Node {
     attribute type {
       type String
@@ -78,6 +227,16 @@ models Selm version "1.0" {
     attribute title, String
 
     attribute locale, String
+
+    attribute titles, String
+
+    attribute description, String
+
+    attribute since, String
+
+    attribute deprecated_version, String
+
+    attribute deprecated_replacement, String
   }
 
   class Template {
@@ -92,6 +251,23 @@ models Selm version "1.0" {
       type String
       cardinality 0..n
     }
+
+    attribute body, String
+
+    attribute returns, String
+
+    attribute param {
+      type Param
+      cardinality 0..n
+    }
+
+    attribute description, String
+
+    attribute since, String
+
+    attribute deprecated_version, String
+
+    attribute deprecated_replacement, String
   }
 
   class View {
@@ -101,6 +277,14 @@ models Selm version "1.0" {
     }
 
     attribute show, String
+
+    attribute description, String
+
+    attribute since, String
+
+    attribute deprecated_version, String
+
+    attribute deprecated_replacement, String
   }
 
   class Rule {
@@ -122,6 +306,14 @@ models Selm version "1.0" {
     }
 
     attribute message, String
+
+    attribute description, String
+
+    attribute since, String
+
+    attribute deprecated_version, String
+
+    attribute deprecated_replacement, String
   }
 
   class Surface {
@@ -133,6 +325,28 @@ models Selm version "1.0" {
     attribute parse, String
 
     attribute render, String
+
+    attribute member {
+      type SurfaceMember
+      cardinality 0..n
+    }
+
+    attribute description, String
+
+    attribute since, String
+
+    attribute deprecated_version, String
+
+    attribute deprecated_replacement, String
+  }
+
+  class SurfaceMember {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute value, String
   }
 
   class Projection {
@@ -145,6 +359,14 @@ models Selm version "1.0" {
       type String
       cardinality 1
     }
+
+    attribute description, String
+
+    attribute since, String
+
+    attribute deprecated_version, String
+
+    attribute deprecated_replacement, String
   }
 
   class Data {
@@ -178,6 +400,73 @@ models Selm version "1.0" {
     attribute kind, String
 
     attribute text, String
+  }
+
+  class Config {
+    attribute option {
+      type ConfigOption
+      cardinality 0..n
+    }
+
+    attribute description, String
+
+    attribute since, String
+
+    attribute deprecated_version, String
+
+    attribute deprecated_replacement, String
+  }
+
+  class ConfigOption {
+    attribute key {
+      type String
+      cardinality 1
+    }
+
+    attribute value, String
+
+    attribute default, String
+  }
+
+  class Meta {
+    attribute slot {
+      type MetaSlot
+      cardinality 0..n
+    }
+
+    attribute description, String
+
+    attribute since, String
+
+    attribute deprecated_version, String
+
+    attribute deprecated_replacement, String
+  }
+
+  class MetaSlot {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute type_name, String
+  }
+
+  class Shorthand {
+    attribute name {
+      type String
+      cardinality 1
+    }
+
+    attribute value, String
+
+    attribute description, String
+
+    attribute since, String
+
+    attribute deprecated_version, String
+
+    attribute deprecated_replacement, String
   }
 
   enum ConstructKind {
@@ -218,5 +507,13 @@ models Selm version "1.0" {
     value block
 
     value inline
+
+    value list
+
+    value table
+
+    value row
+
+    value cell
   }
 }
