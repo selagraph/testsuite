@@ -1,0 +1,62 @@
+# Selagraph Extension 6 — Value types: numbers and quantities; conversions;
+# formulas.
+cases:
+  - id: ext-types/types/001
+    clause: ext-types#numbers-and-quantities
+    kind: evaluate
+    input: |
+      let a = 2.5 µg
+      let b = 1.5 µg
+    expr: a + b
+    expect:
+      value: 4 µg
+  - id: ext-types/types/002
+    clause: ext-types#numbers-and-quantities
+    kind: diagnose
+    input: |
+      let a = 2.5 µg + 1.4 mm
+    expect:
+      codes: [SG-Eval-005]
+  - id: ext-types/types/003
+    clause: ext-types#conversions
+    kind: evaluate
+    input: |
+      let a = 2500 µg
+    expr: 'convert(a, to: "g")'
+    expect:
+      value: 0.0025 g
+  - id: ext-types/types/004
+    clause: ext-types#formulas
+    kind: read
+    input: |
+      use math
+
+      {
+      type: math.formula
+      surface: asciimath
+
+      t_90 = (0.5 (x - mu)^2) / sigma
+      }
+    expect:
+      node: math.formula
+      slots:
+        surface: asciimath
+  - id: ext-types/types/005
+    clause: ext-types#formulas
+    kind: read
+    input: |
+      use math
+
+      The time is { type: math.formula, surface: asciimath | t_90 }.
+    expect:
+      inlines:
+        - type: math.formula
+          content: t_90
+  - id: ext-types/types/006
+    clause: ext-types#equality
+    kind: evaluate
+    input: |
+      let a = 2.5 µg
+    expr: a == 2.5 µg
+    expect:
+      value: true

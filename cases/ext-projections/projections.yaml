@@ -1,0 +1,236 @@
+# Selagraph Extension 3 — The projection contract; Wire formats; Escaping;
+# Unknown targets; Views.
+cases:
+  - id: ext-projections/projections/001
+    clause: ext-projections#wire-formats
+    kind: project
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      The scope.
+    target: json
+    expect:
+      text: |-
+        {"type":"document","slots":{},"content":[{"type":"iso-standard.section.scope","slots":{"depth":2.0,"title":"Scope"},"content":["The scope."]}]}
+  - id: ext-projections/projections/002
+    clause: ext-projections#wire-formats
+    kind: project
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      The scope.
+    target: yaml
+    expect:
+      text: |
+        type: document
+        slots: {}
+        content:
+        - type: iso-standard.section.scope
+          slots:
+            depth: 2.0
+            title: Scope
+          content:
+          - The scope.
+  - id: ext-projections/projections/003
+    clause: ext-projections#wire-formats
+    kind: project
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      The scope.
+    target: xml
+    expect:
+      text: |
+        <?xml version="1.0" encoding="UTF-8"?>
+        <node type="document">
+          <content>
+            <node type="iso-standard.section.scope">
+              <slots>
+                <slot name="depth">
+                  <number>2.0</number>
+                </slot>
+                <slot name="title">
+                  <text>Scope</text>
+                </slot>
+              </slots>
+              <content>
+                <text>The scope.</text>
+              </content>
+            </node>
+          </content>
+        </node>
+  - id: ext-projections/projections/004
+    clause: ext-projections#wire-formats
+    kind: project
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      The scope.
+    target: csv
+    expect:
+      text: |
+        type,id,locale,depth,title
+        document,,,,
+        iso-standard.section.scope,,,2.0,Scope
+  - id: ext-projections/projections/005
+    clause: ext-projections#wire-formats
+    kind: project
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      The scope.
+    target: text
+    expect:
+      text: |
+        node document
+          content:
+            node iso-standard.section.scope
+              slots:
+                depth: 2.0
+                title: Scope
+              content:
+                text: The scope.
+  - id: ext-projections/projections/006
+    clause: ext-projections#wire-formats
+    kind: project
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      The scope.
+    target: html
+    expect:
+      text: |
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+        <meta charset="utf-8">
+        <title>Scope</title>
+        </head>
+        <body>
+        <main aria-label="Scope" lang="en">
+          <article data-type="document" lang="en">
+            <section data-type="iso-standard.section.scope" lang="en">
+              <h1 lang="en">Scope</h1>
+              <p lang="en">The scope.</p>
+            </section>
+          </article>
+        </main>
+        </body>
+        </html>
+  - id: ext-projections/projections/007
+    clause: ext-projections#wire-formats
+    kind: project
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      The scope.
+    target: svg
+    expect:
+      text: |
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="92" viewBox="0 0 800 92">
+        <rect width="800" height="92" fill="#ffffff"/>
+        <text x="24" y="40" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#000000">Scope</text>
+        <text x="24" y="62" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#000000">The scope.</text>
+        </svg>
+  - id: ext-projections/projections/008
+    clause: ext-projections#the-projection-escapes-its-syntax
+    kind: project
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      The value is <b> & "quoted" and 'single'.
+    target: html
+    expect:
+      text: |
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+        <meta charset="utf-8">
+        <title>Scope</title>
+        </head>
+        <body>
+        <main aria-label="Scope" lang="en">
+          <article data-type="document" lang="en">
+            <section data-type="iso-standard.section.scope" lang="en">
+              <h1 lang="en">Scope</h1>
+              <p lang="en">The value is &lt;b&gt; &amp; &quot;quoted&quot; and 'single'.</p>
+            </section>
+          </article>
+        </main>
+        </body>
+        </html>
+  - id: ext-projections/projections/009
+    clause: ext-projections#unknown-targets
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+    expr: 'project(model.describe("profile.scope"), target: "rxl")'
+    expect:
+      codes: [SG-Unresolved-006]
+  - id: ext-projections/projections/010
+    clause: ext-projections#the-view-is-the-default-projection
+    kind: project
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      {
+      type: profile.sample
+      id: s1
+      mass: 2.5 µg
+      }
+    target: html
+    expect:
+      text: |
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+        <meta charset="utf-8">
+        <title>Selagraph document</title>
+        </head>
+        <body>
+        <main aria-label="Selagraph document" lang="en">
+          <article data-type="document" lang="en">
+            <div data-type="use" lang="en">
+              <p lang="en">profile from &quot;models/profile/1.0.0/model.selm&quot;</p>
+            </div>
+            <div data-type="profile.sample" id="s1" lang="en">
+              <dl class="slots" lang="en">
+                <dt lang="en">mass</dt>
+                <dd lang="en">2.5 µg</dd>
+              </dl>
+            </div>
+          </article>
+        </main>
+        </body>
+        </html>
+  - id: ext-projections/projections/011
+    clause: ext-projections#accessible-projections
+    kind: diagnose
+    input: |
+      {
+      type: figure
+      id: fig-1
+      }
+    expect:
+      codes: [SG-IO-005]
+  - id: ext-projections/projections/012
+    clause: ext-projections#accessible-projections
+    kind: diagnose
+    input: |
+      {
+      type: figure
+      id: fig-1
+      alt: "Moisture loss in hulling"
+
+      ! grain.png
+      }
+    expect:
+      codes: []

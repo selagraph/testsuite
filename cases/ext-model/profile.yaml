@@ -1,0 +1,309 @@
+# Selagraph Extension 1 — The document profile: role, content model, region,
+# function declarations, surface and projection declarations, configuration,
+# metadata and shorthand. The fixture model `models/profile/1.0.0/model.selm`
+# declares the profile these cases exercise.
+cases:
+  - id: ext-model/profile/001
+    clause: ext-model#role
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      ~~
+      type: profile.sample
+
+      Body.
+    expect:
+      codes: [SG-Type-008]
+      path: document.profile.sample
+  - id: ext-model/profile/002
+    clause: ext-model#role
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      The { type: profile.sample | word } remains.
+    expect:
+      codes: [SG-Type-008]
+  - id: ext-model/profile/003
+    clause: ext-model#content-model
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      ~~
+      type: profile.scope
+    expect:
+      codes: [SG-Type-007]
+      path: document.profile.scope
+  - id: ext-model/profile/004
+    clause: ext-model#content-model
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      ~~
+      type: profile.scope
+
+      A statement.
+
+      {
+      type: profile.other
+
+      Other.
+      }
+    expect:
+      codes: [SG-Type-006]
+      path: document.profile.scope.profile.other
+  - id: ext-model/profile/005
+    clause: ext-model#content-model
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      The { type: profile.underline | word } remains.
+    expect:
+      codes: []
+  - id: ext-model/profile/006
+    clause: ext-model#region
+    kind: read
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      ~~
+      type: profile.scope
+
+      A statement.
+    expect:
+      node: profile.scope
+      title: Scope
+  - id: ext-model/profile/007
+    clause: ext-model#region
+    kind: read
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      ~~
+      type: profile.scope
+      locale: "fr"
+
+      Une déclaration.
+    expect:
+      node: profile.scope
+      locale: fr
+      title: Domaine d'application
+  - id: ext-model/profile/008
+    clause: ext-model#function-declarations
+    kind: evaluate
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+    expr: profile.fn.percent(15 %)
+    expect:
+      value: 1500 %
+  - id: ext-model/profile/009
+    clause: ext-model#function-declarations
+    kind: evaluate
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+    expr: profile.fn.twice(4)
+    expect:
+      value: 8
+  - id: ext-model/profile/010
+    clause: ext-model#function-declarations
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+    expr: 'profile.fn.twice("x")'
+    expect:
+      codes: [SG-Type-011]
+  - id: ext-model/profile/011
+    clause: ext-model#function-declarations
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+    expr: profile.fn.twice()
+    expect:
+      codes: [SG-Type-011]
+  - id: ext-model/profile/012
+    clause: ext-model#function-declarations
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+    expr: profile.fn.nosuch(1)
+    expect:
+      codes: [SG-Unresolved-010]
+  - id: ext-model/profile/013
+    clause: ext-model#function-declarations
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/impure.selm"
+    expr: profile.fn.twice(2)
+    expect:
+      codes: [SG-Eval-005]
+  - id: ext-model/profile/014
+    clause: ext-model#the-model-file
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/malformed.selm"
+    expect:
+      codes: [SG-Model-004]
+  - id: ext-model/profile/015
+    clause: ext-model#surface-and-projection-declarations
+    kind: read
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      {
+      type: profile.formula
+      surface: asciimath
+
+      x = 1
+      }
+    expect:
+      node: profile.formula
+      slots:
+        surface: asciimath
+  - id: ext-model/profile/016
+    clause: ext-model#surface-and-projection-declarations
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      {
+      type: profile.formula
+      surface: latex
+
+      x = 1
+      }
+    expect:
+      codes: [SG-Unresolved-008]
+      path: document.profile.formula.surface
+  - id: ext-model/profile/017
+    clause: ext-model#surface-and-projection-declarations
+    kind: project
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      {
+      type: profile.sample
+      id: s1
+      mass: 2.5 µg
+      }
+    target: text
+    expect:
+      text: |+
+        node document
+          content:
+            node use
+              content:
+                text: profile from "models/profile/1.0.0/model.selm"
+            text: <!DOCTYPE html>
+        <html lang="en">
+        <head>
+        <meta charset="utf-8">
+        <title>Selagraph document</title>
+        </head>
+        <body>
+        <main aria-label="Selagraph document" lang="en">
+          <div data-type="profile.sample" id="s1" lang="en">
+            <dl class="slots" lang="en">
+              <dt lang="en">mass</dt>
+              <dd lang="en">2.5 µg</dd>
+            </dl>
+          </div>
+        </main>
+        </body>
+        </html>
+
+  - id: ext-model/profile/018
+    clause: ext-model#configuration-metadata-and-shorthand
+    kind: read
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      profile {
+        section.refsig: Clause
+      }
+
+      ~~
+      type: profile.scope
+
+      A statement.
+    expect:
+      node: profile.scope
+      title: Scope
+  - id: ext-model/profile/019
+    clause: ext-model#configuration-metadata-and-shorthand
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      profile {
+        bogus.option: x
+      }
+    expect:
+      codes: [SG-Unresolved-012]
+      path: document.profile.bogus.option
+  - id: ext-model/profile/020
+    clause: ext-model#configuration-metadata-and-shorthand
+    kind: read
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      meta {
+        language: en
+        revdate: 2026-12-27
+      }
+
+      ~~
+      type: profile.scope
+
+      A statement.
+    expect:
+      node: profile.scope
+      title: Scope
+  - id: ext-model/profile/021
+    clause: ext-model#configuration-metadata-and-shorthand
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      meta {
+        language: 42
+      }
+    expect:
+      codes: [SG-Type-001]
+  - id: ext-model/profile/022
+    clause: ext-model#configuration-metadata-and-shorthand
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      meta {
+        nosuch: value
+      }
+    expect:
+      codes: [SG-Unresolved-002]
+  - id: ext-model/profile/023
+    clause: ext-model#configuration-metadata-and-shorthand
+    kind: read
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      This is **strong**, ^^marked^^ and _emphasised_.
+    expect:
+      inlines:
+        - type: strong
+          content: strong
+        - type: mark
+          content: marked
+        - type: emphasis
+          content: emphasised
+  - id: ext-model/profile/024
+    clause: ext-model#the-document-profile
+    kind: evaluate
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+    expr: '[model.describe("profile.scope").role, model.describe("profile.scope").content.requires[1], model.describe("profile.scope").content.allows[0], model.describe("profile.scope").content.title]'
+    expect:
+      value: ["section", "statement", "note", "profile.scope.title"]

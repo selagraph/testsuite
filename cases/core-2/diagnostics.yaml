@@ -1,0 +1,22 @@
+# Selagraph Core II — Diagnostics.
+cases:
+  - id: core-2/diagnostics/001
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+    expect:
+      codes: []
+  - id: core-2/diagnostics/002
+    clause: core-2#diagnostics
+    kind: diagnose
+    modules: [rice]
+    input: |
+      {
+      type: rice.sample
+      id: sample-1
+      }
+    expect:
+      codes: [SG-Type-002]
+      path: document.#sample-1

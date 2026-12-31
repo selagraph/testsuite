@@ -1,0 +1,9 @@
+# Selagraph Core I — References.
+cases:
+  - id: core-1/references/001
+    clause: core-1#references
+    kind: diagnose
+    input: |
+      See { xref(#no-such-anchor) }.
+    expect:
+      codes: [SG-Ref-001]

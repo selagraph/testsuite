@@ -13,14 +13,22 @@ it — as a git submodule at `testsuite/`, read by its runner.
 ## Layout
 
 - `manifest.yaml` — the suite: its name, the edition of the series it tracks,
-  and the documents it covers.
+  and the documents it covers (all 15 documents of the series have cases).
 - `cases/<document>/<clause>.yaml` — one directory per document, one file per
   clause; each file is a `cases:` list.
 - `samples/` — the syntax-v2 sample corpus (G4), one document per feature,
-  mirrored from `selagraph/docs` `samples/`. Every runtime parses every sample
-  green. `samples/models/rice.selm` is the rice model the `fill-in` and
-  `nesting` samples import (`use rice from "models/rice.selm"`), read relative
-  to the sample's directory.
+  mirrored from `selagraph/docs` `samples/`: the 21 syntax-v2 samples, the
+  `change/` samples (`diff`, `merge`, `review`), `samples/limits.yaml` (the
+  data file `data.sel` and `data-structures.sel` declare with
+  `data limits from "limits.yaml" as limit-set`), and the sample fixtures the
+  samples import (`samples/models/rice.selm`, `samples/schemas/`,
+  `samples/sources/`). Every runtime parses every sample green; the samples are
+  read relative to their own directory, and `samples/models/rice.selm` is the
+  rice model the `fill-in` and `nesting` samples import
+  (`use rice from "models/rice.selm"`). The edition-4 reference document
+  `rice.sel` is deliberately not in `samples/` yet: it is being rewritten as a
+  model fill-in (selagraph/selagraph#22) and does not parse green on the
+  current engine; it joins the corpus when the rewrite lands.
 - `models/` — the standard model library, mirrored from
   [selagraph/selagraph-models](https://github.com/selagraph/selagraph-models)
   `registry/` in the registry layout `<module>/<version>/model.selm`:
@@ -29,10 +37,23 @@ it — as a git submodule at `testsuite/`, read by its runner.
   version, SHA3-256 checksum, description). The model library cases import the
   models by path relative to the suite root (`use relaton from
   "models/relaton/1.0.0/model.selm"`).
-- `schema/case.schema.json` — the shape of a case.
+- `models/profile/1.0.0/model.selm` — the document-profile fixture model
+  (`profile`): roles, a content model with a title region, `fn` declarations,
+  templates, a view, an assertion, a surface, configuration options, metadata
+  and shorthands. `models/profile/1.0.0/impure.selm`, `failing.selm` and
+  `malformed.selm` are its variants for the purity (`SG-Eval-005`), model
+  assertion (`SG-Eval-002`) and malformed surface (`SG-Model-004`) cases.
+- `schema/case.schema.json` — the shape of a case: the typed expectation of
+  every kind, `inputs` as a mapping and `base` as a string.
 - `schemas/` — the schemas the data cases validate against.
 - `tools/validate.py` — the gate: every case is well-formed before any runtime
-  runs it.
+  runs it. It checks the manifest and that every manifest document has cases,
+  every case against the schema, identifier uniqueness and prefix, the
+  expectation each kind requires (`codes` on diagnose, `text` or `value` on
+  project, `node` or `inlines` on read, `value`/`values`/a read expectation on
+  evaluate, `base` on a `diff` projection), the schemas a case names, the
+  model index checksums and coverage, and the sample corpus recursively (every
+  sample is non-empty and every YAML, JSON and XML sample parses).
 
 ## A case
 
@@ -52,11 +73,23 @@ it — as a git submodule at `testsuite/`, read by its runner.
 
 - `id` is `<document>/<clause-file>/<nnn>` and unique across the suite.
 - `clause` is the clause the case tests, `<document>#<clause>`.
-- `kind` is one of `read` (the graph), `diagnose` (the codes, in order), `evaluate`
-  (a value — `expr` over `input`, or the expressions the document writes), `project`
-  (the bytes of a target).
-- `modules` names the models a case loads; `schemas` names files under `schemas/`.
-- `expect` is what a conforming processor produces, compared exactly.
+- `kind` is one of `read` (the graph), `diagnose` (the codes, in order, with
+  the path), `evaluate` (a value — `expr` over `input`, or the expressions the
+  document writes) or `project` (the bytes of a target).
+- `modules` names the models a case loads; `schemas` names files under
+  `schemas/`.
+- `inputs` binds values for an evaluation (a mapping of names to core values);
+  `base` is the graph a diff or a merge compares against.
+- `expect` is what a conforming processor produces, compared exactly. A
+  `diagnose` case may name `path` — the first diagnostic's path, or the path of
+  every diagnostic in order. A `project` case with `target: diff` and a `base`
+  expects the canonical semantic diff (Extension 10) of the base graph to the
+  input graph.
+- A `diagnose` case reports the diagnostics of the full pipeline: the reader's
+  diagnostics, then the static check, then the evaluation (rules, assertions
+  and expressions), then the security declarations and the review annotations,
+  stopping at the first stage that reports. `codes: []` states that a
+  conforming processor reports no diagnostic.
 
 ## The gate
 
@@ -80,15 +113,33 @@ testsuite/`, Selagraph G5). A malformed case never reaches an engine.
 
 ## Status
 
-58 cases across Core I (headings and title delegation, the value forms, inline
-constructs and interpolation, predicates, indexes and `match`, locale), Core II
-(validation, static checking), R7 (error recovery), Extension 2 (data with a
-schema, in JSON and in XML), Extension 8 (CHAM annotations), Extension 9 (the
+175 cases across all 15 documents of the manifest: Core 0 (the model graph,
+expressions, rules and derivation, projection and model-to-text programming),
+Core I (headings and title delegation, the value forms, inline constructs and
+interpolation, predicates, indexes and `match`, locale, references), Core II
+(the evaluator, contexts and scoping, `let` and inputs, iteration,
+introspection, purity and budgets, limits, static checking, templates, type
+checking of calls, recursion, diagnostics and machine-readable model
+descriptions), R7 (error recovery), Extension 1 (the document profile — roles,
+content model, region, functions, surfaces and projections, model views,
+configuration, metadata, shorthand and model assertions — and the model
+library), Extension 2 (data with a schema, in JSON, YAML and XML), Extension 3
+(projections to JSON, YAML, XML, CSV, text, HTML and SVG, escaping, unknown
+targets, views and accessible projections), Extension 4 (template declarations,
+parameters, named slots, block parameters, calls as expressions, argument
+types, arity, recursion and model templates), Extension 5 (rules, selection and
+splice, order and recursion, assertions and model assertions, validation
+constraints), Extension 6 (numbers and quantities, dimension mismatches,
+conversions, formulas and equality), Extension 7 (classification, effective
+classification, algorithms, escrow and rotation, stored content, deterministic
+encryption and muted content), Extension 8 (CHAM annotations), Extension 9 (the
 document model, requirements, terminology, bibliography, identifiers, units
-and quantities, governance and decisions) and Extension 11 (collection,
-cross-document references), including the model library cases that import the
-standard models of `selagraph/selagraph-models`, fill samples of each domain,
-report their constraint violations, and report their declarations through
+and quantities, governance and decisions), Extension 10 (the diff, the
+canonical diff with `base`, the merge conflict, the change set and review
+annotations), Extension 11 (collection members, cross-document references and
+their positive resolution) and the model library cases that import the standard
+models of `selagraph/selagraph-models`, fill samples of each domain, report
+their constraint violations, and report their declarations through
 `model.describe` and JSON-LD. The generator from the identified examples of the
 specifications is tracked in selagraph/docs#12; the runner in
 selagraph/selagraph#21.

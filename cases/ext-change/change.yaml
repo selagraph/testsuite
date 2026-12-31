@@ -1,0 +1,203 @@
+# Selagraph Extension 10 — Semantic diff; The canonical diff; Three-way merge;
+# Change set and review.
+cases:
+  - id: ext-change/change/001
+    clause: ext-change#the-change-set
+    kind: read
+    input: |
+      use iso-standard
+
+      ~~ Clause 7
+      type: iso-standard.section.clause
+      id: clause-7
+      obligation: recommended
+      tags: [moisture, method]
+
+      The moisture content shall be determined as specified in ISO 712.
+
+      {
+      type: change-set
+      id: cs-1
+      title: Tighten the moisture obligation
+      author: ISO
+      date: 2026-12-27
+      changes: [#change-1, #change-2]
+      }
+
+      {
+      type: change
+      id: change-1
+      kind: slot-changed
+      target: #clause-7
+      slot: obligation
+      from: recommended
+      to: normative
+      }
+
+      {
+      type: change
+      id: change-2
+      kind: content-changed
+      target: #clause-7
+      }
+    expect:
+      node: change-set
+      id: cs-1
+      slots:
+        title: Tighten the moisture obligation
+        author: ISO
+        date: 2026-12-27
+  - id: ext-change/change/002
+    clause: ext-change#the-diff
+    kind: read
+    input: |
+      use iso-standard
+
+      ~~ Clause 7
+      type: iso-standard.section.clause
+      id: clause-7
+      obligation: recommended
+
+      The moisture content shall be determined as specified in ISO 712.
+
+      {
+      type: change
+      id: change-1
+      kind: slot-changed
+      target: #clause-7
+      slot: obligation
+      from: recommended
+      to: normative
+      }
+    expect:
+      node: change
+      id: change-1
+      slots:
+        kind: slot-changed
+        slot: obligation
+        from: recommended
+        to: normative
+  - id: ext-change/change/003
+    clause: ext-change#the-merge
+    kind: read
+    input: |
+      use iso-standard
+
+      ~~ Moisture content
+      type: iso-standard.section.clause
+      id: clause-7
+      obligation: recommended
+      method: ISO 712
+
+      The moisture content shall be determined as specified in ISO 712.
+
+      {
+      type: conflict
+      id: conflict-1
+      target: document.#clause-7
+      slot: obligation
+      ours: normative
+      theirs: may
+      }
+    expect:
+      node: conflict
+      id: conflict-1
+      slots:
+        slot: obligation
+        ours: normative
+        theirs: may
+  - id: ext-change/change/004
+    clause: ext-change#the-merge
+    kind: read
+    input: |
+      use iso-standard
+
+      ~~ Moisture content
+      type: iso-standard.section.clause
+      id: clause-7
+      obligation: recommended
+      method: ISO 712
+
+      The moisture content shall be determined as specified in ISO 712.
+    expect:
+      node: iso-standard.section.clause
+      id: clause-7
+      slots:
+        obligation: recommended
+        method: ISO 712
+  - id: ext-change/change/005
+    clause: ext-change#review-annotation
+    kind: read
+    input: |
+      use iso-standard
+
+      ~~ Moisture content
+      type: iso-standard.section.clause
+      id: clause-7
+      obligation: normative
+
+      The moisture content shall be determined as specified in ISO 712.
+
+      {
+      type: review
+      id: review-1
+      target: #clause-7
+      state: open
+      text: The obligation should stay recommended.
+      }
+
+      review(name: ISO, date: 20170101) {
+        id: review-2
+        target: #clause-7
+        state: accepted
+        text: The revised obligation is accepted.
+      }
+    expect:
+      node: review
+      id: review-1
+      slots:
+        state: open
+        text: The obligation should stay recommended.
+  - id: ext-change/change/006
+    clause: ext-change#the-canonical-diff
+    kind: project
+    base: |
+      ~~ Scope
+      type: iso-standard.section.scope
+      id: scope-1
+      label: one
+
+      Body.
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+      id: scope-1
+      label: two
+
+      Body.
+    target: diff
+    expect:
+      text: '{"diff":[{"kind":"slot-changed","target":"document.#scope-1","slot":"label","from":"one","to":"two"}]}'
+  - id: ext-change/change/007
+    clause: ext-change#review-annotation
+    kind: diagnose
+    input: |
+      use iso-standard
+
+      ~~ Moisture content
+      type: iso-standard.section.clause
+      id: clause-7
+      obligation: normative
+
+      The moisture content shall be determined as specified in ISO 712.
+
+      {
+      type: review
+      id: review-1
+      target: #clause-7
+      state: pending
+      text: The obligation should stay recommended.
+      }
+    expect:
+      codes: [SG-Diff-003]
+      path: document.#clause-7.#review-1

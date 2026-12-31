@@ -1,0 +1,18 @@
+lml "1.0"
+
+namespace profile {
+  prefix profile
+  uri "https://example.org/ns/profile#"
+}
+
+models Profile {
+  class Sample {
+    attribute mass, Quantity
+  }
+}
+
+profile profile {
+  fn profile.fn.twice(n: number) -> number {
+    count(sections) * n
+  }
+}
