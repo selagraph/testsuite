@@ -1,0 +1,12 @@
+lml "1.0"
+
+models M {
+  class Row {
+    attribute term, String
+    attribute definition, String
+    mapping table {
+      map termText to: term
+      map definitionText to: definition
+    }
+  }
+}

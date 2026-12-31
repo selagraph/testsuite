@@ -1,0 +1,175 @@
+# Selagraph Extension 8 — Typed annotations, overrides, references and a
+# domain profile that declares its own kinds.
+cases:
+  - id: ext-annotation/typed-annotations/001
+    clause: ext-annotation#layers-sections-and-natures
+    kind: read
+    input: |
+      use cham
+
+      {1}學{/1}
+
+      {
+      type: cham.annotation
+      id: annotation-1
+      target: #m1
+      kind: meaning
+      layer: commentator
+      }
+    expect:
+      node: cham.annotation
+      id: annotation-1
+      slots:
+        kind: meaning
+        layer: commentator
+  - id: ext-annotation/typed-annotations/002
+    clause: ext-annotation#markers-and-targets
+    kind: diagnose
+    input: |
+      use cham
+
+      {
+      type: cham.annotation
+      target: #missing
+      kind: meaning
+      }
+    expect:
+      codes: [SG-Ref-001]
+  - id: ext-annotation/typed-annotations/003
+    clause: ext-annotation#markers-and-targets
+    kind: diagnose
+    input: |
+      use cham
+
+      {1}學{/1}
+
+      {
+      type: cham.annotation
+      target: #m1
+      kind: meaning
+      }
+    expect:
+      codes: []
+  - id: ext-annotation/typed-annotations/004
+    clause: ext-annotation#layers-sections-and-natures
+    kind: diagnose
+    input: |
+      use cham
+
+      {1}學{/1}
+
+      {1|meaning|學習}
+
+      {
+      type: cham.annotation
+      id: annotation-1
+      target: #m1
+      kind: meaning
+      layer: commentator
+      }
+
+      {
+      type: cham.annotation
+      target: #m1
+      kind: meaning
+      layer: editor
+      overrides: #annotation-1
+      }
+    expect:
+      codes: []
+  - id: ext-annotation/typed-annotations/005
+    clause: ext-annotation#layers-sections-and-natures
+    kind: diagnose
+    input: |
+      use cham
+
+      {1}學{/1}
+
+      {
+      type: cham.annotation
+      target: #m1
+      kind: meaning
+      overrides: #annotation-404
+      }
+    expect:
+      codes: [SG-Ref-001]
+  - id: ext-annotation/typed-annotations/006
+    clause: ext-annotation#registries-and-textual-criticism
+    kind: diagnose
+    input: |
+      use cham
+
+      ~~ 學而
+      type: cham.piece
+      id: xue-er
+
+      子曰{1}學{/1}而時習之
+
+      {
+      type: cham.reference
+      target: "xue-er#1"
+      kind: see-also
+      }
+    expect:
+      codes: []
+  - id: ext-annotation/typed-annotations/007
+    clause: ext-annotation#registries-and-textual-criticism
+    kind: diagnose
+    input: |
+      use cham
+
+      ~~ 學而
+      type: cham.piece
+      id: xue-er
+
+      {
+      type: cham.reference
+      target: "xue-er#2"
+      kind: see-also
+      }
+    expect:
+      codes: [SG-Ref-001]
+  - id: ext-annotation/typed-annotations/008
+    clause: ext-annotation#entries-and-kinds
+    kind: evaluate
+    input: |
+      use annotation
+      use cham
+    expr: model.describe("annotation.entry").slots |> count
+    expect:
+      value: 7
+  - id: ext-annotation/typed-annotations/009
+    clause: ext-annotation#markers-and-targets
+    kind: evaluate
+    input: |
+      use annotation
+      use cham
+    expr: model.describe("cham.marker").slots
+    expect:
+      value: [target, text]
+  - id: ext-annotation/typed-annotations/010
+    clause: ext-annotation#kinds-an-open-enumeration
+    kind: read
+    input: |
+      use legal-annotation from "fixtures/models/legal-annotation.selm"
+
+      {
+      type: legal-annotation.annotation
+      kind: holding
+      }
+    expect:
+      node: legal-annotation.annotation
+      slots:
+        kind: holding
+  - id: ext-annotation/typed-annotations/011
+    clause: ext-annotation#kinds-an-open-enumeration
+    kind: diagnose
+    input: |
+      use legal-annotation from "fixtures/models/legal-annotation.selm"
+
+      {
+      type: legal-annotation.annotation
+      kind: nosuchkind
+      }
+    expect:
+      codes: [SG-Unresolved-008]

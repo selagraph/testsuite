@@ -1,0 +1,236 @@
+# Selagraph Core II — Diagnostics: the R3 codes of the lexical, reference,
+# unresolved-name and surface families.
+cases:
+  - id: core-2/diagnostics-r3/001
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      {
+      type: rice.note
+      id: note-1
+      }
+
+      {
+      type: rice.note
+      id: note-1
+      }
+    expect:
+      codes: [SG-Ref-003]
+      path: document.#note-1
+  - id: core-2/diagnostics-r3/002
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      {
+      type: rice.note
+      id: note-1
+      }
+
+      {
+      type: rice.note
+      id: note-2
+      }
+    expect:
+      codes: []
+  - id: core-2/diagnostics-r3/003
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/requirements.selm"
+
+      {
+      type: m.holder
+      target: #other
+      }
+
+      {
+      type: m.concept
+      id: other
+      }
+    expect:
+      codes: [SG-Ref-005]
+  - id: core-2/diagnostics-r3/004
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/requirements.selm"
+
+      {
+      type: m.holder
+      target: #other
+      }
+
+      {
+      type: m.target
+      id: other
+      }
+    expect:
+      codes: []
+  - id: core-2/diagnostics-r3/005
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      {
+      type: rice.note
+      alignment: skos:prefLabel
+      }
+    expect:
+      codes: [SG-Unresolved-007]
+  - id: core-2/diagnostics-r3/006
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      prefixes {
+        skos: "http://www.w3.org/2004/02/skos/core#"
+      }
+
+      {
+      type: rice.note
+      alignment: skos:prefLabel
+      }
+    expect:
+      codes: []
+  - id: core-2/diagnostics-r3/007
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      {
+      type: rice.note
+      language: zz
+      }
+    expect:
+      codes: [SG-Unresolved-009]
+  - id: core-2/diagnostics-r3/008
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      {
+      type: rice.ruby
+      locale: "ja-Hirx"
+      text: 東京
+      }
+    expect:
+      codes: [SG-Unresolved-009]
+  - id: core-2/diagnostics-r3/009
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      {
+      type: rice.note
+      script: Cyrlx
+      }
+    expect:
+      codes: [SG-Unresolved-009]
+  - id: core-2/diagnostics-r3/010
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      {
+      type: rice.ruby
+      locale: "ja-Hira"
+      language: en
+      script: Latn
+      }
+    expect:
+      codes: []
+  - id: core-2/diagnostics-r3/011
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      {
+      type: code
+
+      puts{{{x
+      }
+    expect:
+      codes: [SG-Lex-007]
+  - id: core-2/diagnostics-r3/012
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      {
+      type: code
+
+      {{{ term: paddy | paddy }}}
+      }
+    expect:
+      codes: []
+  - id: core-2/diagnostics-r3/013
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      {
+      type: table
+      header-rows: 1
+
+      | Defect | in husked rice | in milled rice |
+      | Extraneous matter | 1,0 |
+      }
+    expect:
+      codes: [SG-Lex-009]
+  - id: core-2/diagnostics-r3/014
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      {
+      type: table
+      header-rows: 1
+
+      | Defect | Limit |
+      | Extraneous { type: footnote | Organic matter. } | 1,0 |
+      }
+    expect:
+      codes: []
+  - id: core-2/diagnostics-r3/015
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      {
+      type: table
+      header-rows: 2
+
+      | Defect | Maximum permissible mass fraction | | |
+      | Extraneous matter: organic | 1,0 | 0,5 | 1,0 |
+      }
+    expect:
+      codes: []
+  - id: core-2/diagnostics-r3/016
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      The mass{ type: footnote, bad | determined as in ISO 712 }.
+    expect:
+      codes: [SG-Lex-005]
+  - id: core-2/diagnostics-r3/017
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      {
+      type: rice.sample
+      1st: value
+      }
+    expect:
+      codes: [SG-Lex-005]
+  - id: core-2/diagnostics-r3/018
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      { type: rice.sample, bad | text }
+    expect:
+      codes: [SG-Lex-005]
+  - id: core-2/diagnostics-r3/019
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      data sample from "fixtures/data/sample.json"
+    expr: sample[0]
+    expect:
+      codes: [SG-Eval-004]
+  - id: core-2/diagnostics-r3/020
+    clause: core-2#diagnostics
+    kind: diagnose
+    input: |
+      data sample from "fixtures/data/sample.json"
+    expr: sample.mass.nosuch
+    expect:
+      codes: [SG-Eval-004]

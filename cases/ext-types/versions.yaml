@@ -1,0 +1,107 @@
+# Selagraph Extension 6 — Versions.
+cases:
+  - id: ext-types/versions/001
+    clause: ext-types#versions
+    kind: evaluate
+    input: ""
+    expr: version("1.2.3") < version("1.3.0")
+    expect:
+      value: true
+  - id: ext-types/versions/002
+    clause: ext-types#versions
+    kind: evaluate
+    input: ""
+    expr: version("1.2.3") == version("1.2.3")
+    expect:
+      value: true
+  - id: ext-types/versions/003
+    clause: ext-types#versions
+    kind: evaluate
+    input: ""
+    expr: version("1.0.0-alpha") < version("1.0.0")
+    expect:
+      value: true
+  - id: ext-types/versions/004
+    clause: ext-types#versions
+    kind: evaluate
+    input: ""
+    expr: version("1.0.0-alpha") < version("1.0.0-alpha.1")
+    expect:
+      value: true
+  - id: ext-types/versions/005
+    clause: ext-types#versions
+    kind: evaluate
+    input: ""
+    expr: version("1.0.0+build.5") == version("1.0.0")
+    expect:
+      value: false
+  - id: ext-types/versions/006
+    clause: ext-types#versions
+    kind: evaluate
+    input: ""
+    expr: version("1.2.3")
+    expect:
+      value: 1.2.3
+  - id: ext-types/versions/007
+    clause: ext-types#versions
+    kind: diagnose
+    input: ""
+    expr: version("one.two.three")
+    expect:
+      codes: [SG-Type-005]
+  - id: ext-types/versions/008
+    clause: ext-types#versions
+    kind: diagnose
+    input: ""
+    expr: 'version("1.2.3", scheme: "nosuch")'
+    expect:
+      codes: [SG-Unresolved-005]
+  - id: ext-types/versions/009
+    clause: ext-types#versions
+    kind: read
+    input: |
+      {
+      type: version
+      scheme: semver
+      value: "1.2.3"
+      }
+    expect:
+      node: version
+      slots:
+        scheme: semver
+        value: 1.2.3
+  - id: ext-types/versions/010
+    clause: ext-types#versions
+    kind: diagnose
+    input: |
+      {
+      type: version
+      scheme: nosuch
+      value: "1.2.3"
+      }
+    expect:
+      codes: [SG-Unresolved-005]
+      path: document.version.scheme
+  - id: ext-types/versions/011
+    clause: ext-types#versions
+    kind: diagnose
+    input: |
+      {
+      type: version
+      scheme: semver
+      value: "one.two.three"
+      }
+    expect:
+      codes: [SG-Type-005]
+      path: document.version.value
+  - id: ext-types/versions/012
+    clause: ext-types#versions
+    kind: diagnose
+    input: |
+      {
+      type: version
+      scheme: semver
+      value: "1.2.3"
+      }
+    expect:
+      codes: []

@@ -1,0 +1,16 @@
+lml "1.0"
+
+namespace m {
+  prefix m
+  uri "https://example.org/ns/m#"
+}
+
+models M {
+  class Grain {
+    attribute length, Number
+    attribute width, Number
+    attribute aspect, Number derive: "length / width"
+    attribute doubled, Number derive: "count(sections)"
+    attribute read, Number
+  }
+}

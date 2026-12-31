@@ -1,0 +1,14 @@
+lml "1.0"
+
+namespace m {
+  prefix m
+  uri "https://example.org/ns/m#"
+}
+
+models M {
+  class Loop {
+    attribute a, Number derive: "b"
+    attribute b, Number derive: "a"
+    attribute read, Number
+  }
+}

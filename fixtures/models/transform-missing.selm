@@ -1,0 +1,22 @@
+lml "1.0"
+
+namespace m {
+  prefix m
+  uri "https://example.org/ns/m#"
+}
+
+models M {
+  class Item {
+    attribute title, String
+  }
+  class Record {
+    attribute title, String
+    attribute total, Number { cardinality 1 }
+  }
+}
+
+transform item-to-record {
+  from: m.item
+  to: m.record
+  title: title
+}

@@ -12,3 +12,10 @@ cases:
       }
     expect:
       codes: [SG-Unresolved-001]
+  - id: ext-model/validation/002
+    clause: ext-model#the-model-file
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/unknown-member.selm"
+    expect:
+      codes: [SG-Model-005]

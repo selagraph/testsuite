@@ -1,0 +1,16 @@
+lml "1.0"
+
+namespace m {
+  prefix m
+  uri "https://example.org/ns/m#"
+}
+
+models M {
+  class Variety {
+    attribute name, String
+    attribute rank, Number derive: "1 + 1"
+
+    instance indica { name: "indica" }
+    instance japonica: { name: "japonica" }
+  }
+}

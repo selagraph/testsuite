@@ -1,0 +1,25 @@
+lml "1.0"
+
+models M {
+  class Requirement {
+    attribute obligation, Obligation { cardinality 1 }
+    attribute statement, String
+  }
+  class Target {
+    attribute name, String
+  }
+  class Holder {
+    attribute target, Target
+  }
+  class Concept {
+    attribute designation, String
+  }
+  class Term {
+    attribute term, String
+  }
+}
+
+enum Obligation {
+  value normative
+  value informative
+}

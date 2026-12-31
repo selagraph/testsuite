@@ -1,0 +1,117 @@
+# Selagraph Extension 3 — Wire formats: the targets toml, lml, urn, rdf,
+# mathml and latex.
+cases:
+  - id: ext-projections/targets/001
+    clause: ext-projections#wire-formats
+    kind: project
+    target: toml
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+      id: scope
+
+      The scope.
+    expect:
+      text: |
+        type = "document"
+        slots = {}
+        content = [{ type = "iso-standard.section.scope", id = "scope", slots = { depth = 2.0, title = "Scope" }, content = ["The scope."] }]
+  - id: ext-projections/targets/002
+    clause: ext-projections#wire-formats
+    kind: project
+    target: lml
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+      id: scope
+
+      The scope.
+    expect:
+      text: |
+        instance document {
+          content = instance "iso-standard.section.scope" {
+            id = "scope"
+            depth = 2.0
+            title = "Scope"
+            content = "The scope."
+          }
+        }
+  - id: ext-projections/targets/003
+    clause: ext-projections#wire-formats
+    kind: project
+    target: rdf
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+      id: scope
+
+      The scope.
+    expect:
+      text: |
+        @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        @prefix iso-standard: <https://www.selagraph.org/ns/iso-standard#> .
+
+        <urn:selagraph:document> a <https://www.selagraph.org/ns/document#document> ;
+            <https://www.selagraph.org/ns/document#content> <#scope> .
+        <#scope> a <https://www.selagraph.org/ns/iso-standard#section.scope> ;
+            <https://www.selagraph.org/ns/iso-standard#depth> 2.0 ;
+            <https://www.selagraph.org/ns/iso-standard#title> "Scope" ;
+            <https://www.selagraph.org/ns/iso-standard#content> "The scope." .
+  - id: ext-projections/targets/004
+    clause: ext-projections#wire-formats
+    kind: project
+    target: urn
+    input: |
+      {
+      type: pubid.iso
+      docnumber: 17301
+      partnumber: 1
+      edition: 2
+      typed-stage: stage-30
+      }
+    expect:
+      text: |-
+        urn:iso:std:iso:17301:-1:stage-30:ed-2
+  - id: ext-projections/targets/005
+    clause: ext-projections#wire-formats
+    kind: project
+    target: mathml
+    input: |
+      {
+      type: math.formula
+      surface: asciimath
+
+      a / b
+      }
+    expect:
+      text: |-
+        <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mi>a</mi><mi>b</mi></mfrac></mrow></math>
+  - id: ext-projections/targets/006
+    clause: ext-projections#wire-formats
+    kind: project
+    target: latex
+    input: |
+      {
+      type: math.formula
+      surface: asciimath
+
+      a / b
+      }
+    expect:
+      text: |-
+        \frac{a}{b}
+  - id: ext-projections/targets/007
+    clause: ext-projections#wire-formats
+    kind: project
+    target: mathml
+    input: |
+      {
+      type: math.formula
+      surface: latexmath
+
+      \frac{a}{b}
+      }
+    expect:
+      text: |-
+        <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mi>a</mi><mi>b</mi></mfrac></mrow></math>

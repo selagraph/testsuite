@@ -1,0 +1,59 @@
+# Selagraph Extension 9 — Dates and calendars.
+cases:
+  - id: ext-domains/dates/001
+    clause: ext-domains#dates-and-calendars
+    kind: read
+    input: |
+      {
+      type: era.era
+      id: heisei
+      name: Heisei
+      start: 1989-01-08
+      end: 2019-04-30
+      }
+    expect:
+      node: era.era
+      id: heisei
+      slots:
+        name: Heisei
+        start: "1989-01-08"
+        end: "2019-04-30"
+  - id: ext-domains/dates/002
+    clause: ext-domains#dates-and-calendars
+    kind: evaluate
+    input: |
+      {
+      type: era.era
+      id: heisei
+      name: Heisei
+      start: 1989-01-08
+      end: 2019-04-30
+      }
+
+      {
+      type: date.han
+      id: date-1
+      era: "Heisei"
+      year: 1
+      month: 1
+      day: 8
+      }
+    expect:
+      node: date.han
+      id: date-1
+      slots:
+        date: "1989-01-08"
+  - id: ext-domains/dates/003
+    clause: ext-domains#dates-and-calendars
+    kind: evaluate
+    input: ""
+    expr: '2016-05-01 in 2016-01-01/2017-01-01'
+    expect:
+      value: true
+  - id: ext-domains/dates/004
+    clause: ext-domains#dates-and-calendars
+    kind: evaluate
+    input: ""
+    expr: '2016-05-01 + P1Y'
+    expect:
+      value: "2017-05-01"

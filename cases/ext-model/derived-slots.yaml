@@ -1,0 +1,78 @@
+# Selagraph Extension 1 — Instances, mappings and transforms: derived slots.
+cases:
+  - id: ext-model/derived-slots/001
+    clause: ext-model#instances-mappings-and-transforms
+    kind: evaluate
+    input: |
+      use m from "fixtures/models/derived.selm"
+    expr: model.describe("m.grain").slot-details.aspect.derive
+    expect:
+      value: length / width
+  - id: ext-model/derived-slots/002
+    clause: ext-model#instances-mappings-and-transforms
+    kind: evaluate
+    input: |
+      use m from "fixtures/models/derived.selm"
+    expr: model.describe("m.grain").slot-details.doubled.derive
+    expect:
+      value: aspect * 2
+  - id: ext-model/derived-slots/003
+    clause: ext-model#instances-mappings-and-transforms
+    kind: evaluate
+    input: |
+      use m from "fixtures/models/derived.selm"
+    expr: model.describe("m.grain").slots |> count
+    expect:
+      value: 5
+  - id: ext-model/derived-slots/004
+    clause: ext-model#instances-mappings-and-transforms
+    kind: evaluate
+    input: |
+      use m from "fixtures/models/derived.selm"
+    expr: model.describe("m.grain").slot-details.aspect.type
+    expect:
+      value: Number
+  - id: ext-model/derived-slots/005
+    clause: ext-model#instances-mappings-and-transforms
+    kind: evaluate
+    input: |
+      use m from "fixtures/models/derived.selm"
+    expr: model.describe("m.grain").slot-details.doubled.type
+    expect:
+      value: Number
+  - id: ext-model/derived-slots/006
+    clause: ext-model#instances-mappings-and-transforms
+    kind: evaluate
+    input: |
+      use m from "fixtures/models/derived.selm"
+
+      {
+      type: m.grain
+      id: g1
+      length: 4
+      width: 2
+      read: = this.aspect
+      }
+    expect:
+      node: m.grain
+      id: g1
+      slots:
+        read: 2
+  - id: ext-model/derived-slots/007
+    clause: ext-model#instances-mappings-and-transforms
+    kind: evaluate
+    input: |
+      use m from "fixtures/models/derived.selm"
+
+      {
+      type: m.grain
+      id: g1
+      length: 4
+      width: 2
+      read: = this.doubled
+      }
+    expect:
+      node: m.grain
+      id: g1
+      slots:
+        read: 4

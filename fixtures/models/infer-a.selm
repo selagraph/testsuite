@@ -1,0 +1,9 @@
+lml "1.0"
+
+models A {
+  class One {
+    attribute name, String
+  }
+}
+
+transform a-to-b

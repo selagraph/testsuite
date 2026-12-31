@@ -1,0 +1,97 @@
+# Selagraph Extension 8 — Markers and targets; Entries and kinds.
+cases:
+  - id: ext-annotation/markers/001
+    clause: ext-annotation#markers-and-targets
+    kind: read
+    input: |
+      use cham
+
+      {1}學{/1}
+    expect:
+      node: cham.marker
+      id: m1
+      slots:
+        target: "1"
+        text: 學
+  - id: ext-annotation/markers/002
+    clause: ext-annotation#entries-and-kinds
+    kind: read
+    input: |
+      use cham
+
+      {1}學{/1}
+
+      {1|pron|學而|xué ér}
+    expect:
+      node: cham.annotation
+      id: annotation-1
+      slots:
+        kind: pron
+        target: "1"
+        parameters: [學而, xué ér]
+        text: 學而 xué ér
+  - id: ext-annotation/markers/003
+    clause: ext-annotation#markers-and-targets
+    kind: evaluate
+    input: |
+      use cham
+
+      The count is {1 + 1}.
+    expect:
+      values: ["2"]
+  - id: ext-annotation/markers/004
+    clause: ext-annotation#markers-and-targets
+    kind: diagnose
+    input: |
+      use cham
+
+      子曰{1}學而時習之
+    expect:
+      codes: [SG-Lex-006]
+  - id: ext-annotation/markers/005
+    clause: ext-annotation#entries-and-kinds
+    kind: diagnose
+    input: |
+      use cham
+
+      {1}學{/1}
+
+      {1|nosuchkind|學而}
+    expect:
+      codes: [SG-Unresolved-008]
+  - id: ext-annotation/markers/006
+    clause: ext-annotation#entries-and-kinds
+    kind: diagnose
+    input: |
+      use cham
+
+      {1}學{/1}
+
+      {2|meaning|學習}
+    expect:
+      codes: [SG-Ref-001]
+  - id: ext-annotation/markers/007
+    clause: ext-annotation#entries-and-kinds
+    kind: diagnose
+    input: |
+      use cham
+
+      {1}學{/1}
+
+      {1|pron|學而|xué ér}
+    expect:
+      codes: []
+  - id: ext-annotation/markers/008
+    clause: ext-annotation#markers-and-targets
+    kind: read
+    input: |
+      use annotation
+
+      {
+      type: annotation.hierarchy
+      levels: [book, piece, part]
+      }
+    expect:
+      node: annotation.hierarchy
+      slots:
+        levels: [book, piece, part]

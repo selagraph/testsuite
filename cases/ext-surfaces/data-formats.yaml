@@ -1,0 +1,271 @@
+# Selagraph Extension 2 — Data blocks and formats: the data block, the table
+# format, wire mappings, data with a schema.
+cases:
+  - id: ext-surfaces/data-formats/001
+    clause: ext-surfaces#a-data-block
+    kind: read
+    modules: [rice]
+    input: |
+      {
+      type: rice.sample
+      format: toml
+
+      mass = "2.5 µg"
+      moisture = "15 %"
+      }
+    expect:
+      node: rice.sample
+      slots:
+        mass: 2.5 µg
+        moisture: 15 %
+  - id: ext-surfaces/data-formats/002
+    clause: ext-surfaces#a-data-block
+    kind: read
+    modules: [rice]
+    input: |
+      {
+      type: rice.sample
+      format: lml
+
+      instance Sample {
+        mass = "2.5 µg"
+        moisture = "15 %"
+      }
+      }
+    expect:
+      node: rice.sample
+      slots:
+        mass: 2.5 µg
+        moisture: 15 %
+  - id: ext-surfaces/data-formats/003
+    clause: ext-surfaces#a-data-block
+    kind: read
+    modules: [rice]
+    input: |
+      {
+      type: rice.sample
+      format: lml
+
+      mass = "2.5 µg"
+      moisture = "15 %"
+      }
+    expect:
+      node: rice.sample
+      slots:
+        mass: 2.5 µg
+  - id: ext-surfaces/data-formats/004
+    clause: ext-surfaces#a-data-block
+    kind: project
+    modules: [rice]
+    target: json
+    input: |
+      {
+      type: rice.sample
+      format: lml
+
+      instances {
+        instance Sample {
+          mass = "2.5 µg"
+          moisture = "15 %"
+        }
+        instance Sample {
+          mass = "3.1 µg"
+          moisture = "14 %"
+        }
+      }
+      }
+    expect:
+      text: |-
+        {"type":"document","slots":{},"content":[{"type":"rice.sample","slots":{"format":"lml"},"content":[{"type":"rice.sample","slots":{"mass":"2.5 µg","moisture":"15 %"},"content":[]},{"type":"rice.sample","slots":{"mass":"3.1 µg","moisture":"14 %"},"content":[]}]}]}
+  - id: ext-surfaces/data-formats/005
+    clause: ext-surfaces#the-table-format
+    kind: project
+    modules: [rice]
+    target: json
+    input: |
+      {
+      type: rice.definition
+      format: table
+
+      | term | definition | source |
+      | paddy | rice in the husk | ISO 7301 |
+      | husked rice | rice after removal of the husk | ISO 7301 |
+      }
+    expect:
+      text: |-
+        {"type":"document","slots":{},"content":[{"type":"rice.definition","slots":{"format":"table"},"content":[{"type":"rice.definition","slots":{"definition":"rice in the husk","source":"ISO 7301","term":"paddy"},"content":[]},{"type":"rice.definition","slots":{"definition":"rice after removal of the husk","source":"ISO 7301","term":"husked rice"},"content":[]}]}]}
+  - id: ext-surfaces/data-formats/006
+    clause: ext-surfaces#the-table-format
+    kind: diagnose
+    modules: [rice]
+    input: |
+      {
+      type: rice.definition
+      format: table
+
+      | term | description | source |
+      | paddy | rice in the husk | ISO 7301 |
+      }
+    expect:
+      codes: [SG-Surface-003]
+  - id: ext-surfaces/data-formats/007
+    clause: ext-surfaces#the-table-format
+    kind: diagnose
+    modules: [rice]
+    input: |
+      {
+      type: rice.definition
+      format: table
+
+      | term | definition | source |
+      | paddy | rice in the husk |
+      }
+    expect:
+      codes: [SG-Eval-006]
+  - id: ext-surfaces/data-formats/008
+    clause: ext-surfaces#the-table-format
+    kind: diagnose
+    modules: [rice]
+    input: |
+      {
+      type: rice.sample
+      format: table
+
+      | moisture |
+      | 15 % |
+      }
+    expect:
+      codes: [SG-Eval-006]
+  - id: ext-surfaces/data-formats/009
+    clause: ext-surfaces#a-data-block
+    kind: diagnose
+    modules: [rice]
+    input: |
+      {
+      type: rice.sample
+      format: ini
+
+      id = sample-3
+      }
+    expect:
+      codes: [SG-Surface-002]
+  - id: ext-surfaces/data-formats/010
+    clause: ext-surfaces#a-data-block
+    kind: diagnose
+    modules: [rice]
+    input: |
+      {
+      type: rice.sample
+      format: json
+
+      { "mass": "2.5 µg", "weight": "2.5 µg" }
+      }
+    expect:
+      codes: [SG-Surface-003]
+  - id: ext-surfaces/data-formats/011
+    clause: ext-surfaces#a-data-block
+    kind: diagnose
+    input: |
+      {
+      type: rice.sample
+      format: json
+
+      { "mass": }
+      }
+    expect:
+      codes: [SG-Surface-001]
+  - id: ext-surfaces/data-formats/012
+    clause: ext-surfaces#the-mapping
+    kind: read
+    input: |
+      use m from "fixtures/models/mapping-json.selm"
+
+      {
+      type: m.sample
+      format: json
+
+      { "weight": "2.5 µg" }
+      }
+    expect:
+      node: m.sample
+      slots:
+        mass: 2.5 µg
+  - id: ext-surfaces/data-formats/013
+    clause: ext-surfaces#the-mapping
+    kind: project
+    target: json
+    input: |
+      use m from "fixtures/models/mapping-table.selm"
+
+      {
+      type: m.row
+      format: table
+
+      | termText | definitionText |
+      | paddy | rice in the husk |
+      }
+    expect:
+      text: |-
+        {"type":"document","slots":{},"content":[{"type":"use","slots":{},"content":["m from \"fixtures/models/mapping-table.selm\""]},{"type":"m.row","slots":{"format":"table"},"content":[{"type":"m.row","slots":{"definition":"rice in the husk","term":"paddy"},"content":[]}]}]}
+  - id: ext-surfaces/data-formats/014
+    clause: ext-surfaces#data-with-a-schema
+    kind: diagnose
+    modules: [rice]
+    schemas:
+      - sample.schema.json
+    input: |
+      {
+      type: rice.sample
+      format: json
+      schema: "schemas/sample.schema.json"
+
+      { "mass": "2.5 µg", "moisture": "15 %" }
+      }
+    expect:
+      codes: []
+  - id: ext-surfaces/data-formats/015
+    clause: ext-surfaces#data-with-a-schema
+    kind: diagnose
+    modules: [rice]
+    input: |
+      {
+      type: rice.sample
+      format: json
+      schema: "schemas/sample.schema.json"
+
+      { "mass": "2.5 µg", "moisture": "15 %" }
+      }
+    expect:
+      codes: [SG-Schema-003]
+  - id: ext-surfaces/data-formats/016
+    clause: ext-surfaces#data-with-a-schema
+    kind: diagnose
+    modules: [rice]
+    schemas:
+      - bad.schema.json
+    input: |
+      {
+      type: rice.sample
+      format: json
+      schema: "schemas/bad.schema.json"
+
+      { "mass": "2.5 µg", "moisture": "15 %" }
+      }
+    expect:
+      codes: [SG-Schema-002]
+  - id: ext-surfaces/data-formats/017
+    clause: ext-surfaces#data-with-a-schema
+    kind: diagnose
+    modules: [rice]
+    schemas:
+      - unsupported.rng
+    input: |
+      {
+      type: rice.sample
+      format: json
+      schema: "schemas/unsupported.rng"
+
+      { "mass": "2.5 µg", "moisture": "15 %" }
+      }
+    expect:
+      codes: [SG-Schema-002]

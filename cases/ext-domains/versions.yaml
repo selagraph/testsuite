@@ -1,0 +1,37 @@
+# Selagraph Extension 9 — Versions.
+cases:
+  - id: ext-domains/versions/001
+    clause: ext-domains#versions
+    kind: read
+    input: |
+      {
+      type: version
+      scheme: semver
+      value: "1.2.3"
+      }
+    expect:
+      node: version
+      slots:
+        scheme: semver
+        value: 1.2.3
+  - id: ext-domains/versions/002
+    clause: ext-domains#versions
+    kind: evaluate
+    input: ""
+    expr: version("1.2.3") < version("1.3.0")
+    expect:
+      value: true
+  - id: ext-domains/versions/003
+    clause: ext-domains#versions
+    kind: evaluate
+    input: ""
+    expr: version("1.0.0-alpha") < version("1.0.0")
+    expect:
+      value: true
+  - id: ext-domains/versions/004
+    clause: ext-domains#versions
+    kind: diagnose
+    input: ""
+    expr: 'version("1.2.3", scheme: "nosuch")'
+    expect:
+      codes: [SG-Unresolved-005]

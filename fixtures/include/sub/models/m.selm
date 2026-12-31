@@ -1,0 +1,7 @@
+lml "1.0"
+
+models M {
+  class Sample {
+    attribute mass, String { cardinality 1 }
+  }
+}

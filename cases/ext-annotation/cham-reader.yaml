@@ -1,0 +1,139 @@
+# Selagraph Extension 8 — CHAM: a CHAM file read through its surface, the
+# file structure, text blocks and markers, annotation entries, and the worked
+# example.
+cases:
+  - id: ext-annotation/cham-reader/001
+    clause: ext-annotation#text-blocks-and-markers
+    kind: read
+    input: |
+      include "fixtures/include/analects.cham"
+    expect:
+      node: cham.marker
+      id: m1
+      slots:
+        target: "1"
+        text: 學
+  - id: ext-annotation/cham-reader/002
+    clause: ext-annotation#annotation-entries
+    kind: read
+    input: |
+      include "fixtures/include/analects.cham"
+    expect:
+      node: cham.annotation
+      id: annotation-1
+      slots:
+        kind: pron
+        target: "1"
+        parameters: [學而, xué ér]
+        text: 學而 xué ér
+  - id: ext-annotation/cham-reader/003
+    clause: ext-annotation#the-file-structure
+    kind: read
+    input: |
+      include "fixtures/include/analects.cham"
+    expect:
+      node: cham.piece
+      id: xue-er
+      title: 論語
+  - id: ext-annotation/cham-reader/004
+    clause: ext-annotation#the-file-structure
+    kind: project
+    target: text
+    input: |
+      include "fixtures/include/analects.cham"
+    expect:
+      text: |
+        node document
+          content:
+            node use
+              content:
+                text: annotation
+            node use
+              content:
+                text: cham
+            node cham.piece
+              id: xue-er
+              slots:
+                depth: 2.0
+                title: 論語
+              content:
+                text: 子曰
+                marker 1: 學
+                text: 而時習之，不亦說乎。
+                annotation pron -> 1: 學而 xué ér
+  - id: ext-annotation/cham-reader/005
+    clause: ext-annotation#the-file-structure
+    kind: project
+    target: html
+    input: |
+      include "fixtures/include/analects.cham"
+    expect:
+      text: |
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+        <meta charset="utf-8">
+        <title>論語</title>
+        </head>
+        <body>
+        <main aria-label="論語" lang="en">
+          <article data-type="document" lang="en">
+            <div data-type="use" lang="en">
+              <p lang="en">annotation</p>
+            </div>
+            <div data-type="use" lang="en">
+              <p lang="en">cham</p>
+            </div>
+            <section data-type="cham.piece" id="xue-er" lang="en">
+              <h1 lang="en">論語</h1>
+              <p lang="en">子曰</p>
+              <span class="annotation-marker" data-target="1" lang="en">學</span>
+              <p lang="en">而時習之，不亦說乎。</p>
+              <aside class="annotation" data-kind="pron" data-target="1" lang="en">
+                <p lang="en">學而 xué ér</p>
+                <dl class="slots" lang="en">
+                  <dt lang="en">parameters</dt>
+                  <dd lang="en"><ul lang="en"><li lang="en">學而</li><li lang="en">xué ér</li></ul></dd>
+                </dl>
+              </aside>
+            </section>
+          </article>
+        </main>
+        </body>
+        </html>
+  - id: ext-annotation/cham-reader/006
+    clause: ext-annotation#the-file-structure
+    kind: project
+    target: json
+    input: |
+      include "fixtures/include/analects.cham"
+    expect:
+      text: |-
+        {"type":"document","slots":{},"content":[{"type":"use","slots":{},"content":["annotation"]},{"type":"use","slots":{},"content":["cham"]},{"type":"cham.piece","id":"xue-er","slots":{"depth":2.0,"title":"論語"},"content":["子曰",{"type":"cham.marker","id":"m1","slots":{"target":"1","text":"學"},"content":[]},"而時習之，不亦說乎。",{"type":"cham.annotation","id":"annotation-1","slots":{"kind":"pron","parameters":["學而","xué ér"],"target":"1","text":"學而 xué ér"},"content":[]}]}]}
+  - id: ext-annotation/cham-reader/007
+    clause: ext-annotation#a-cham-text-with-a-profile
+    kind: diagnose
+    input: |
+      use annotation
+      use cham
+
+      ~~ 論語
+      type: cham.piece
+      id: xue-er
+
+      子曰{1}學{/1}而時習之，不亦說乎。
+
+      {1|pron|學而|xué ér}
+      {1|meaning|學習}
+
+      {
+      type: cham.annotation
+      target: #m1
+      kind: commentary
+      layer: commentator
+      overrides: #annotation-1
+      }
+
+      { type: cham.reference, target: "xue-er#1", kind: see-also | }
+    expect:
+      codes: []
