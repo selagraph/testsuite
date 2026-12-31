@@ -8,3 +8,5 @@ Selagraph = "Selagraph"
 LutaML = "LutaML"
 lutaml = "lutaml"
 Oryza = "Oryza"
+# AOCS Official Method Ba Ai 4-91, cited by the rice reference document
+Ba = "Ba"

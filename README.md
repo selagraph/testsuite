@@ -16,8 +16,9 @@ it — as a git submodule at `testsuite/`, read by its runner.
   and the documents it covers (all 15 documents of the series have cases).
 - `cases/<document>/<clause>.yaml` — one directory per document, one file per
   clause; each file is a `cases:` list.
-- `samples/` — the syntax-v2 sample corpus (G4), one document per feature,
-  mirrored from `selagraph/docs` `samples/`: the 21 syntax-v2 samples, the
+- `samples/` — the sample corpus (G4), mirrored from `selagraph/docs`
+  `samples/`: the 21 syntax-v2 samples, the reference document `rice.sel` (the
+  ISO rice standard, a model fill-in in the syntax of edition 5), the
   `change/` samples (`diff`, `merge`, `review`), `samples/limits.yaml` (the
   data file `data.sel` and `data-structures.sel` declare with
   `data limits from "limits.yaml" as limit-set`), and the sample fixtures the
@@ -25,10 +26,9 @@ it — as a git submodule at `testsuite/`, read by its runner.
   `samples/sources/`). Every runtime parses every sample green; the samples are
   read relative to their own directory, and `samples/models/rice.selm` is the
   rice model the `fill-in` and `nesting` samples import
-  (`use rice from "models/rice.selm"`). The edition-4 reference document
-  `rice.sel` is deliberately not in `samples/` yet: it is being rewritten as a
-  model fill-in (selagraph/selagraph#22) and does not parse green on the
-  current engine; it joins the corpus when the rewrite lands.
+  (`use rice from "models/rice.selm"`). The reference document checks clean on
+  the engine (the Rust engine's sample check asserts it), evaluates, and
+  projects to every target.
 - `models/` — the standard model library, mirrored from
   [selagraph/selagraph-models](https://github.com/selagraph/selagraph-models)
   `registry/` in the registry layout `<module>/<version>/model.selm`:
