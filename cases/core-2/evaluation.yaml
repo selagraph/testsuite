@@ -1,0 +1,149 @@
+# Selagraph Core II — The evaluator; Contexts and scoping; Bindings: let and
+# fn; Iteration; Introspection; Purity, determinism and budgets; Limits;
+# Static checking; Machine-readable model descriptions.
+cases:
+  - id: core-2/evaluation/001
+    clause: core-2#the-evaluator
+    kind: evaluate
+    input: |
+      {
+      type: note
+      value: = 2 + 2
+      }
+    expect:
+      node: note
+      slots:
+        value: 4
+  - id: core-2/evaluation/002
+    clause: core-2#contexts-and-scoping
+    kind: evaluate
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      ~~~ Inner
+      type: iso-standard.section.clause
+      parent-type: = parent.type
+    expect:
+      node: iso-standard.section.clause
+      slots:
+        parent-type: iso-standard.section.scope
+  - id: core-2/evaluation/003
+    clause: core-2#contexts-and-scoping
+    kind: evaluate
+    input: |
+      {
+      type: note
+      self-type: = this.type
+      }
+    expect:
+      node: note
+      slots:
+        self-type: note
+  - id: core-2/evaluation/004
+    clause: core-2#introspection
+    kind: evaluate
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+    expr: modules.loaded
+    expect:
+      value: ["profile"]
+  - id: core-2/evaluation/005
+    clause: core-2#bindings-let-and-fn
+    kind: evaluate
+    input: |
+      let base = 2
+    inputs:
+      offset: 40
+    expr: base * offset + 2
+    expect:
+      value: 82
+  - id: core-2/evaluation/006
+    clause: core-2#iteration
+    kind: evaluate
+    input: |
+      repeat 3 as i {
+        if i.index == 2 {
+          {
+          type: note
+          index: { i.index }
+          }
+        }
+      }
+    expect:
+      node: note
+      slots:
+        index: 2
+  - id: core-2/evaluation/007
+    clause: core-2#iteration
+    kind: evaluate
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      ~~ Terms
+      type: iso-standard.section.terms
+
+      for c in sections {
+        ~~ { c.title } clone
+        type: iso-standard.section.clause
+      }
+    expect:
+      node: iso-standard.section.clause
+      slots:
+        title: Scope clone
+  - id: core-2/evaluation/008
+    clause: core-2#purity-determinism-and-budgets
+    kind: diagnose
+    input: |
+      limits {
+        steps: 3
+      }
+    expr: 1 + 2 + 3
+    expect:
+      codes: [SG-Eval-001]
+  - id: core-2/evaluation/009
+    clause: core-2#limits
+    kind: diagnose
+    input: |
+      limits {
+        iterations: 2
+      }
+
+      repeat 5 {
+        {
+        type: note
+        }
+      }
+    expect:
+      codes: [SG-Eval-001]
+  - id: core-2/evaluation/010
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      template note(text: string) -> demo.note {
+        text: text
+      }
+
+      let x = note(42)
+    expect:
+      codes: [SG-Type-011]
+  - id: core-2/evaluation/011
+    clause: core-2#machine-readable-model-descriptions
+    kind: evaluate
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+    expr: model.describe("profile.scope").slots |> count
+    expect:
+      value: 1
+  - id: core-2/evaluation/012
+    clause: core-2#iteration
+    kind: diagnose
+    input: |
+      if 1 {
+        {
+        type: note
+        }
+      }
+    expect:
+      codes: [SG-Type-010]

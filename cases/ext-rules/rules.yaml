@@ -1,0 +1,71 @@
+# Selagraph Extension 5 — Rules: the rule declaration; Selection and splice;
+# Order and recursion.
+cases:
+  - id: ext-rules/rules/001
+    clause: ext-rules#the-rule-declaration
+    kind: evaluate
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      rule copy {
+        for s in sections {
+          {
+          type: outline.entry
+          title: { s.title }
+          }
+        }
+      }
+    expect:
+      node: outline.entry
+      slots:
+        title: Scope
+  - id: ext-rules/rules/002
+    clause: ext-rules#selection-and-splice
+    kind: evaluate
+    input: |
+      ~~ Normative
+      type: iso-standard.section.clause
+      id: c1
+      obligation: normative
+
+      ~~ Informative
+      type: iso-standard.section.clause
+      id: c2
+      obligation: informative
+
+      rule normative-notes {
+        for s in sections[? obligation == "normative"] {
+          {
+          type: note
+          subject: { s.id }
+          }
+        }
+      }
+    expect:
+      node: note
+      slots:
+        subject: c1
+  - id: ext-rules/rules/003
+    clause: ext-rules#order-and-recursion
+    kind: diagnose
+    input: |
+      limits {
+        depth: 3
+      }
+
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      rule outline {
+        for s in sections {
+          {
+          type: outline.entry
+          title: { s.title }
+          }
+
+          rule outline
+        }
+      }
+    expect:
+      codes: [SG-Eval-003]

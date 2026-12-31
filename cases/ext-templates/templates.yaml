@@ -1,0 +1,226 @@
+# Selagraph Extension 4 — Template declarations; Parameters; Named slots;
+# Template calls; Views; Type checking and errors; Recursion.
+cases:
+  - id: ext-templates/templates/001
+    clause: ext-templates#the-declaration
+    kind: evaluate
+    input: |
+      use glossarist from "models/glossarist/1.0.0/model.selm"
+      use iso-standard from "models/iso-standard/1.0.0/model.selm"
+
+      template term-entry(c: glossarist.concept) -> iso-standard.term {
+        term: c.designation
+        definition: c.definition
+      }
+
+      {
+      type: glossarist.concept
+      id: paddy
+      designation { text: paddy, locale: "en", status: preferred }
+      definition {
+        text: rice in the husk
+        source: #iso7301
+      }
+      }
+    expr: term-entry(#paddy).term
+    expect:
+      value: paddy
+  - id: ext-templates/templates/002
+    clause: ext-templates#the-call
+    kind: evaluate
+    input: |
+      use glossarist from "models/glossarist/1.0.0/model.selm"
+      use iso-standard from "models/iso-standard/1.0.0/model.selm"
+
+      template term-entry(c: glossarist.concept) -> iso-standard.term {
+        term: c.designation
+        definition: c.definition
+      }
+
+      ~~ Terms
+      type: iso-standard.section.terms
+
+      { term-entry(#paddy) }
+
+      {
+      type: glossarist.concept
+      id: paddy
+      designation { text: paddy, locale: "en", status: preferred }
+      definition {
+        text: rice in the husk
+        source: #iso7301
+      }
+      }
+    expect:
+      node: iso-standard.term
+      slots:
+        term: paddy
+        definition: rice in the husk
+  - id: ext-templates/templates/003
+    clause: ext-templates#parameters
+    kind: evaluate
+    input: |
+      template note(text: string, kind: string = "note") -> demo.note {
+        text: text
+        kind: kind
+      }
+
+      { note("hello") }
+    expect:
+      node: demo.note
+      slots:
+        text: hello
+        kind: note
+  - id: ext-templates/templates/004
+    clause: ext-templates#named-slots
+    kind: evaluate
+    input: |
+      template note(text: string) -> demo.note {
+        text: text
+      }
+    expr: 'note(text: "hello").text'
+    expect:
+      value: hello
+  - id: ext-templates/templates/005
+    clause: ext-templates#a-call-is-an-expression
+    kind: evaluate
+    input: |
+      template note(text: string) -> demo.note {
+        text: text
+      }
+
+      {
+      type: demo.entry
+      subject: = note("hello")
+      }
+    expect:
+      node: demo.note
+      slots:
+        text: hello
+  - id: ext-templates/templates/006
+    clause: ext-templates#block-parameters
+    kind: evaluate
+    input: |
+      template callout(kind: string, body: content) -> demo.admonition {
+        kind: kind
+        body: body
+      }
+
+      { callout("warning") { Do not exceed the stated dose. } }
+    expect:
+      node: demo.admonition
+      slots:
+        kind: warning
+        body: Do not exceed the stated dose.
+  - id: ext-templates/templates/007
+    clause: ext-templates#argument-types
+    kind: diagnose
+    input: |
+      use glossarist from "models/glossarist/1.0.0/model.selm"
+      use iso-standard from "models/iso-standard/1.0.0/model.selm"
+
+      template term-entry(c: glossarist.concept) -> iso-standard.term {
+        term: c.designation
+      }
+
+      {
+      type: glossarist.concept
+      id: paddy
+      designation: paddy
+      }
+    expr: term-entry(42)
+    expect:
+      codes: [SG-Type-011]
+  - id: ext-templates/templates/008
+    clause: ext-templates#arity
+    kind: diagnose
+    input: |
+      use glossarist from "models/glossarist/1.0.0/model.selm"
+      use iso-standard from "models/iso-standard/1.0.0/model.selm"
+
+      template term-entry(c: glossarist.concept) -> iso-standard.term {
+        term: c.designation
+      }
+
+      {
+      type: glossarist.concept
+      id: paddy
+      designation: paddy
+      }
+    expr: term-entry()
+    expect:
+      codes: [SG-Type-011]
+  - id: ext-templates/templates/009
+    clause: ext-templates#arity
+    kind: diagnose
+    input: |
+      use glossarist from "models/glossarist/1.0.0/model.selm"
+      use iso-standard from "models/iso-standard/1.0.0/model.selm"
+
+      template term-entry(c: glossarist.concept) -> iso-standard.term {
+        term: c.designation
+      }
+
+      {
+      type: glossarist.concept
+      id: paddy
+      designation: paddy
+      }
+    expr: 'term-entry(#paddy, #paddy)'
+    expect:
+      codes: [SG-Type-011]
+  - id: ext-templates/templates/010
+    clause: ext-templates#the-call
+    kind: diagnose
+    input: |
+      template note(text: string) -> demo.note {
+        text: text
+      }
+    expr: nosuch(1)
+    expect:
+      codes: [SG-Unresolved-010]
+  - id: ext-templates/templates/011
+    clause: ext-templates#self-referential-templates
+    kind: diagnose
+    input: |
+      template loop(x) -> demo.node {
+        { loop(x) }
+      }
+    expr: loop(1)
+    expect:
+      codes: [SG-Eval-003]
+  - id: ext-templates/templates/012
+    clause: ext-templates#what-a-model-may-declare
+    kind: evaluate
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      {
+      type: profile.sample
+      id: s1
+      mass: 2.5 µg
+      }
+
+      { profile-note(#s1) }
+    expect:
+      node: profile.note
+      slots:
+        text: note
+  - id: ext-templates/templates/013
+    clause: ext-templates#content-and-slots
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      template profile-bad(s: profile.sample) -> profile.entry {
+        nosuch: s.mass
+      }
+
+      {
+      type: profile.sample
+      id: s1
+      mass: 2.5 µg
+      }
+    expr: profile-bad(#s1)
+    expect:
+      codes: [SG-Type-012]

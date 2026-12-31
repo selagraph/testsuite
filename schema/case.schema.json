@@ -21,12 +21,150 @@
       "description": "read expects the graph; diagnose the codes; evaluate a value; project the bytes."
     },
     "input": {"type": "string", "description": "The Selagraph document the case reads."},
-    "modules": {"type": "array", "items": {"type": "string"}, "description": "The models loaded for the case."},
-    "schemas": {"type": "array", "items": {"type": "string"}, "description": "Schema files under schemas/ the case loads."},
-    "inputs": {"description": "Values bound for an evaluation."},
-    "base": {"type": "string", "description": "The graph a diff or a merge compares against."},
+    "modules": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "The models loaded for the case."
+    },
+    "schemas": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Schema files under schemas/ the case loads."
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Values bound for an evaluation, by name: each value is a scalar, a list or a map."
+    },
+    "base": {
+      "type": "string",
+      "description": "The graph a diff or a merge compares against."
+    },
     "expr": {"type": "string", "description": "The expression an evaluate case computes over input."},
-    "target": {"type": "string", "description": "The target a project case projects to."},
-    "expect": {"type": "object", "description": "What a conforming processor produces."}
-  }
+    "target": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The target a project case projects to."
+    },
+    "expect": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "description": "What a conforming processor produces.",
+      "properties": {
+        "node": {"type": "string", "description": "The type value of the node a read case expects."},
+        "title": {"description": "The title slot of the expected node."},
+        "depth": {"description": "The depth slot of the expected node."},
+        "id": {"type": ["string", "null"], "description": "The identifier of the expected node."},
+        "locale": {"type": ["string", "null"], "description": "The locale of the expected node."},
+        "slots": {"type": "object", "description": "The slot values a read case expects."},
+        "inlines": {
+          "type": "array",
+          "description": "The inline constructs a read case expects, in document order.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {"type": "string"},
+              "content": {"type": "string"}
+            }
+          }
+        },
+        "value": {
+          "type": ["null", "boolean", "number", "string", "array", "object"],
+          "description": "The value an evaluate case expects."
+        },
+        "values": {
+          "type": "array",
+          "description": "The interpolation values an evaluate case expects, in document order."
+        },
+        "codes": {
+          "type": "array",
+          "description": "The diagnostic codes a diagnose case expects, in order.",
+          "items": {
+            "type": "string",
+            "pattern": "^SG-[A-Za-z]+-[0-9]{3}$"
+          }
+        },
+        "path": {
+          "description": "The diagnostic path a diagnose case expects: the first diagnostic's path, or every diagnostic's path in order.",
+          "oneOf": [
+            {"type": "string"},
+            {"type": "array", "items": {"type": "string"}}
+          ]
+        },
+        "nodes": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "The type values of nodes a recovering diagnose case preserves in the graph."
+        },
+        "preserved": {
+          "type": "string",
+          "description": "The text a recovering diagnose case preserves in the graph."
+        },
+        "text": {
+          "type": "string",
+          "description": "The projected bytes a project case expects, as text."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["kind"],
+        "properties": {"kind": {"const": "read"}}
+      },
+      "then": {
+        "properties": {
+          "expect": {
+            "anyOf": [{"required": ["node"]}, {"required": ["inlines"]}]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["kind"],
+        "properties": {"kind": {"const": "diagnose"}}
+      },
+      "then": {
+        "properties": {
+          "expect": {"required": ["codes"]}
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["kind"],
+        "properties": {"kind": {"const": "evaluate"}}
+      },
+      "then": {
+        "properties": {
+          "expect": {
+            "anyOf": [
+              {"required": ["value"]},
+              {"required": ["values"]},
+              {"required": ["node"]},
+              {"required": ["inlines"]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["kind"],
+        "properties": {"kind": {"const": "project"}}
+      },
+      "then": {
+        "required": ["target"],
+        "properties": {
+          "expect": {
+            "anyOf": [{"required": ["text"]}, {"required": ["value"]}]
+          }
+        }
+      }
+    }
+  ]
 }

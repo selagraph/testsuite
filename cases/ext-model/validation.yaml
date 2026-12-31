@@ -1,0 +1,14 @@
+# Selagraph Extension 1 — Classes and slots: a type value resolves to a
+# class of a loaded model.
+cases:
+  - id: ext-model/validation/001
+    clause: ext-model#classes-and-slots
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      {
+      type: profile.nope
+      }
+    expect:
+      codes: [SG-Unresolved-001]

@@ -1,0 +1,46 @@
+# Selagraph Core II — The template declaration; Template calls; Type checking
+# of calls; Recursion.
+cases:
+  - id: core-2/templates/001
+    clause: core-2#the-template-declaration
+    kind: evaluate
+    input: |
+      template note(text: string) -> demo.note {
+        text: text
+      }
+
+      { note("hello") }
+    expect:
+      node: demo.note
+      slots:
+        text: hello
+  - id: core-2/templates/002
+    clause: core-2#template-calls
+    kind: diagnose
+    input: |
+      template note(text: string) -> demo.note {
+        text: text
+      }
+    expr: note()
+    expect:
+      codes: [SG-Type-011]
+  - id: core-2/templates/003
+    clause: core-2#type-checking-of-calls
+    kind: diagnose
+    input: |
+      template note(text: string) -> demo.note {
+        text: text
+      }
+    expr: note(42)
+    expect:
+      codes: [SG-Type-011]
+  - id: core-2/templates/004
+    clause: core-2#recursion
+    kind: diagnose
+    input: |
+      template loop(x) -> demo.node {
+        { loop(x) }
+      }
+    expr: loop(1)
+    expect:
+      codes: [SG-Eval-003]

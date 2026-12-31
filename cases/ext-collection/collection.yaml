@@ -37,3 +37,59 @@ cases:
       See { xref(#007#clause-7) }.
     expect:
       codes: [SG-Collection-003]
+  - id: ext-collection/collection/003
+    clause: ext-collection#a-member
+    kind: diagnose
+    input: |
+      use collection
+
+      ~~ Specifications
+      type: collection.collection
+      id: specs
+
+      collection {
+        id: specs
+        title: { en: "Specifications" }
+        copyright-year: 2026
+        publisher: Selagraph
+        language: en
+      }
+
+      member {
+        id: 1
+        file: "samples/sources/001/document.adoc"
+        title: Concepts and design
+        role: main
+        level: 0
+      }
+    expect:
+      codes: []
+  - id: ext-collection/collection/004
+    clause: ext-collection#the-reference
+    kind: diagnose
+    input: |
+      use collection
+
+      ~~ Specifications
+      type: collection.collection
+      id: specs
+
+      collection {
+        id: specs
+        title: { en: "Specifications" }
+      }
+
+      member {
+        id: 007
+        file: "samples/sources/001/document.adoc"
+        title: Concepts and design
+        role: main
+        level: 0
+      }
+
+      {
+      type: note
+      ref: xref(#007#clause-7)
+      }
+    expect:
+      codes: []

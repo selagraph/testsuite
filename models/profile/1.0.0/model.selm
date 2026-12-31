@@ -1,0 +1,93 @@
+lml "1.0"
+
+namespace profile {
+  prefix profile
+  uri "https://example.org/ns/profile#"
+}
+
+models Profile {
+  class Scope {
+    attribute title, String
+  }
+  class Note {
+    attribute text, String
+  }
+  class Other {
+    attribute text, String
+  }
+  class Sample {
+    attribute mass, Quantity
+    attribute moisture, Quantity
+  }
+  class Entry {
+    attribute mass, Quantity
+  }
+  class Formula {
+    attribute surface, String
+  }
+  class Underline {
+    attribute text, String
+  }
+}
+
+region profile.scope.title {
+  title: {
+    en: "Scope"
+    fr: "Domaine d'application"
+  }
+}
+
+profile profile {
+  class Scope {
+    role: section
+    content: {
+      requires: [title, statement]
+      allows: [note]
+      title: region(profile.scope.title)
+    }
+  }
+  class Sample {
+    role: block
+  }
+  class Underline {
+    role: inline
+  }
+
+  fn profile.fn.percent(mass: quantity) -> quantity {
+    convert(mass * 100, to: "%")
+  }
+  fn profile.fn.twice(n: number) -> number {
+    n * 2
+  }
+
+  template profile-entry(s: Sample) -> Entry {
+    mass: s.mass
+  }
+  template profile-note(s: Sample, label: string = "note") -> Note {
+    text: label
+  }
+
+  view Sample {
+    show: html
+  }
+
+  assert: "count(modules.loaded) > 0"
+
+  surface asciimath {
+    parse: asciimath-parse
+    render: asciimath-render
+  }
+
+  config {
+    section.refsig: { default: "Clause" }
+    table.caption: { default: "Table" }
+  }
+
+  meta {
+    language: string
+    revdate: date
+  }
+
+  shorthand strong: "**"
+  shorthand mark: "^^"
+}

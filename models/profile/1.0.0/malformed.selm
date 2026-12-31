@@ -1,0 +1,12 @@
+lml "1.0"
+
+namespace profile {
+  prefix profile
+  uri "https://example.org/ns/profile#"
+}
+
+profile profile {
+  surface asciimath {
+    parse: asciimath-parse
+  }
+}

@@ -1,0 +1,164 @@
+# Selagraph Extension 7 — Classification; Effective classification; Stored
+# and immutable content; Algorithms, escrow and rotation; Deterministic
+# encryption; Content-addressed storage and muted content.
+cases:
+  - id: ext-security/security/001
+    clause: ext-security#levels-and-scoping
+    kind: diagnose
+    input: |
+      {
+      type: clause
+      id: clause-1
+      classification: top-secret
+      }
+    expect:
+      codes: [SG-Type-004]
+      path: document.#clause-1
+  - id: ext-security/security/002
+    clause: ext-security#effective-classification
+    kind: diagnose
+    input: |
+      security {
+        classification: internal
+        levels: [public, internal, confidential, secret]
+      }
+
+      ~~ Scope
+      type: demo.section
+
+      {
+      type: clause
+      id: clause-1
+      classification: confidential
+
+      {
+      type: note
+      classification: public
+
+      The note is still confidential.
+      }
+      }
+    expect:
+      codes: [SG-Type-009]
+      path: document.demo.section.#clause-1.note
+  - id: ext-security/security/003
+    clause: ext-security#effective-classification
+    kind: diagnose
+    input: |
+      security {
+        classification: internal
+        levels: [public, internal, confidential, secret]
+      }
+
+      security.cert {
+        name: alice
+        sha3-256: "…"
+      }
+
+      {
+      type: clause
+      id: clause-1
+      classification: confidential
+
+      The moisture content shall not exceed 15 %.
+      }
+    expect:
+      codes: []
+  - id: ext-security/security/004
+    clause: ext-security#escrow-and-rotation
+    kind: diagnose
+    input: |
+      security.escrow {
+        algorithm: ml-kem-768
+      }
+    expect:
+      codes: [SG-Security-009]
+      path: document.security.escrow
+  - id: ext-security/security/005
+    clause: ext-security#escrow-and-rotation
+    kind: diagnose
+    input: |
+      security.escrow {
+        holder: "escrow@example.org"
+        algorithm: ml-kem-768
+      }
+    expect:
+      codes: []
+  - id: ext-security/security/006
+    clause: ext-security#threshold-and-timed-declassification
+    kind: diagnose
+    input: |
+      security.declassify-at {
+        time: "yesterday"
+      }
+    expect:
+      codes: [SG-Security-009]
+  - id: ext-security/security/007
+    clause: ext-security#stored-and-immutable-content
+    kind: diagnose
+    input: |
+      {
+      type: clause
+      id: clause-1
+      security.stored {
+        algorithm: sha3-256
+        address: "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+      Stored content.
+      }
+    expect:
+      codes: [SG-Security-003]
+  - id: ext-security/security/008
+    clause: ext-security#the-admitted-algorithms
+    kind: diagnose
+    input: |
+      security.key {
+        name: alice
+      }
+
+      {
+      type: clause
+      id: clause-1
+      security.protected {
+        recipients: [alice]
+        algorithm: des
+      }
+
+      Body.
+      }
+    expect:
+      codes: [SG-Security-005]
+  - id: ext-security/security/009
+    clause: ext-security#deterministic-encryption
+    kind: diagnose
+    input: |
+      security.key {
+        name: alice
+      }
+
+      {
+      type: clause
+      id: clause-1
+      security.protected {
+        recipients: [alice]
+        algorithm: aes-256-gcm
+        deterministic: true
+      }
+
+      Body.
+      }
+    expect:
+      codes: [SG-Security-002]
+  - id: ext-security/security/010
+    clause: ext-security#content-addressed-storage-and-muted-content
+    kind: diagnose
+    input: |
+      {
+      type: draft-note
+      id: note-1
+      security.muted: true
+
+      The note is preserved and produces no output.
+      }
+    expect:
+      codes: []

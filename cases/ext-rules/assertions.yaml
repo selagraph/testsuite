@@ -1,0 +1,55 @@
+# Selagraph Extension 5 — Assertions; Assertions in a model.
+cases:
+  - id: ext-rules/assertions/001
+    clause: ext-rules#assertions
+    kind: evaluate
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      assert count(sections) == 1
+    expect:
+      node: iso-standard.section.scope
+      title: Scope
+  - id: ext-rules/assertions/002
+    clause: ext-rules#assertions
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      assert count(sections) == 99
+    expect:
+      codes: [SG-Eval-002]
+  - id: ext-rules/assertions/003
+    clause: ext-rules#assertions
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      assert sections
+    expect:
+      codes: [SG-Eval-002]
+  - id: ext-rules/assertions/004
+    clause: ext-rules#assertions-in-a-model
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/failing.selm"
+
+      ~~ Scope
+      type: demo.section
+    expect:
+      codes: [SG-Eval-002]
+  - id: ext-rules/assertions/005
+    clause: ext-rules#assertions-in-a-model
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      ~~
+      type: profile.scope
+
+      A statement.
+    expect:
+      codes: []

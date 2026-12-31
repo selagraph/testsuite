@@ -1,0 +1,145 @@
+# Selagraph Core 0 — The model graph; Expressions over the graph; Rules and
+# derivation; Projection; Text as output, model as source; Purity; Assertions
+# and validation; Imported models; Templates and views.
+cases:
+  - id: core-0/model-graph/001
+    clause: core-0#the-model-graph
+    kind: read
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      The scope.
+    expect:
+      node: iso-standard.section.scope
+      title: Scope
+      depth: 2
+  - id: core-0/model-graph/002
+    clause: core-0#expressions-over-the-graph
+    kind: evaluate
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      ~~ Terms
+      type: iso-standard.section.terms
+    expr: sections |> count
+    expect:
+      value: 2
+  - id: core-0/model-graph/003
+    clause: core-0#rules-and-derivation
+    kind: evaluate
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      rule copy {
+        for s in sections {
+          {
+          type: outline.entry
+          title: { s.title }
+          }
+        }
+      }
+    expect:
+      node: outline.entry
+      slots:
+        title: Scope
+  - id: core-0/model-graph/004
+    clause: core-0#projection
+    kind: project
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      The scope.
+    target: json
+    expect:
+      text: |-
+        {"type":"document","slots":{},"content":[{"type":"iso-standard.section.scope","slots":{"depth":2.0,"title":"Scope"},"content":["The scope."]}]}
+  - id: core-0/model-graph/005
+    clause: core-0#text-as-output-model-as-source
+    kind: project
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      The scope.
+    target: text
+    expect:
+      text: |
+        node document
+          content:
+            node iso-standard.section.scope
+              slots:
+                depth: 2.0
+                title: Scope
+              content:
+                text: The scope.
+  - id: core-0/model-graph/006
+    clause: core-0#purity
+    kind: evaluate
+    input: |
+      let factor = 2
+    expr: factor * 21
+    expect:
+      value: 42
+  - id: core-0/model-graph/007
+    clause: core-0#assertions-and-validation
+    kind: evaluate
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      assert count(sections) == 1
+    expect:
+      node: iso-standard.section.scope
+      title: Scope
+  - id: core-0/model-graph/008
+    clause: core-0#imported-models
+    kind: read
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      {
+      type: profile.sample
+      id: s1
+      mass: 2.5 µg
+      }
+    expect:
+      node: profile.sample
+      id: s1
+      slots:
+        mass: 2.5 µg
+  - id: core-0/model-graph/009
+    clause: core-0#templates-and-views
+    kind: evaluate
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      {
+      type: profile.sample
+      id: s1
+      mass: 2.5 µg
+      }
+
+      { profile-entry(#s1) }
+    expect:
+      node: profile.entry
+      slots:
+        mass: 2.5 µg
+  - id: core-0/model-graph/010
+    clause: core-0#edges-and-identity
+    kind: read
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+      id: scope
+
+      ~~ Terms
+      type: iso-standard.section.terms
+
+      See #scope.
+    expect:
+      node: iso-standard.section.scope
+      id: scope

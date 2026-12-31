@@ -57,3 +57,9 @@ models:
     path: models/cham/1.0.0/model.selm
     namespace: https://www.selagraph.org/ns/cham#
     description: The CHAM profile of the annotation model — books, pieces, parts, annotation sections, annotations, references and registries.
+  - module: profile
+    version: 1.0.0
+    checksum: sha3-256:2155e1c2533da7dd56db8f706d29bb8a992fb8d9f70c38b9249b447e28187b95
+    path: models/profile/1.0.0/model.selm
+    namespace: https://example.org/ns/profile#
+    description: The document-profile fixture — roles, content models, functions, templates, views, assertions, surfaces, configuration, metadata and shorthands.
