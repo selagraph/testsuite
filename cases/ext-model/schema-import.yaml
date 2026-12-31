@@ -138,7 +138,7 @@ cases:
     expr: model.describe("choice.choice").annotations
     expect:
       value:
-        - the property `either` uses `oneOf`, which has no LML equivalent
+        - the property `either` declares `oneOf` alternatives (string, number), which has no LML equivalent
   - id: ext-model/schema-import/018
     clause: ext-model#schema-import
     kind: evaluate
