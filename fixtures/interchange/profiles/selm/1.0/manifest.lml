@@ -13,5 +13,5 @@ selm::Profile "selm" {
 
   evaluator = "selagraph"
 
-  constructs = ["document", "node", "slot", "region", "profile", "template", "view", "rule", "assertion", "surface", "projection", "data", "security", "evaluation"]
+  constructs = ["document", "node", "slot", "region", "profile", "template", "view", "rule", "assertion", "surface", "projection", "data", "security", "evaluation", "annotation"]
 }
