@@ -1,0 +1,146 @@
+# Selagraph Extension 3 — Output directives: targets, fonts.
+cases:
+  - id: ext-projections/directives/001
+    clause: ext-projections#targets
+    kind: diagnose
+    input: |
+      document {
+        output {
+          paper {
+            size: a4
+          }
+        }
+      }
+
+      ~~ Scope
+
+      Body.
+    expect:
+      codes: [SG-Unresolved-006]
+      path: document.output
+  - id: ext-projections/directives/002
+    clause: ext-projections#targets
+    kind: diagnose
+    input: |
+      document {
+        output {
+          numbering { sections: true }
+          toc: false
+          pdf {
+            font {
+              family: "Source Serif"
+              role: body
+            }
+          }
+          html { theme: dark }
+          site {
+            font {
+              family: "Source Sans"
+              role: body
+            }
+          }
+        }
+      }
+
+      ~~ Scope
+
+      Body.
+    expect:
+      codes: []
+  - id: ext-projections/directives/003
+    clause: ext-projections#fonts
+    kind: diagnose
+    input: |
+      document {
+        output {
+          pdf {
+            font {
+              family: "No Such Font"
+              role: body
+            }
+          }
+        }
+      }
+
+      ~~ Scope
+
+      Body.
+    expect:
+      codes: [SG-IO-004]
+  - id: ext-projections/directives/004
+    clause: ext-projections#fonts
+    kind: diagnose
+    input: |
+      document {
+        output {
+          pdf {
+            font {
+              family: "Source Serif"
+              role: body
+            }
+            font {
+              family: "Source Sans"
+              role: headings
+            }
+            font {
+              family: "Noto Sans Mono"
+              role: code
+            }
+          }
+        }
+      }
+
+      ~~ Scope
+
+      Body.
+    expect:
+      codes: []
+  - id: ext-projections/directives/005
+    clause: ext-projections#fonts
+    kind: diagnose
+    input: |
+      document {
+        output {
+          pdf {
+            font {
+              family: "Noto Serif CJK JP"
+              role: body
+              script.jpne: true
+              locale.ja: true
+            }
+          }
+        }
+      }
+
+      ~~ Scope
+
+      Body.
+    expect:
+      codes: []
+  - id: ext-projections/directives/006
+    clause: ext-projections#fonts
+    kind: diagnose
+    input: |
+      document {
+        output {
+          site {
+            font {
+              family: "Source Sans"
+              role: body
+            }
+          }
+        }
+      }
+
+      ~~ Scope
+
+      Body.
+    expect:
+      codes: []
+  - id: ext-projections/directives/007
+    clause: ext-projections#unknown-targets
+    kind: diagnose
+    input: ""
+    expr: 'project(math("t_90"), target: "nosuch")'
+    expect:
+      codes: [SG-Unresolved-006]

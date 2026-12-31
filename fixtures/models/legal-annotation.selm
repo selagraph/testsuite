@@ -1,0 +1,18 @@
+lml "1.0"
+
+namespace legal_annotation {
+  prefix legal_annotation
+  uri "https://example.org/ns/legal#"
+}
+
+models Legal {
+  class Annotation {
+    attribute kind, String
+  }
+}
+
+profile legal-annotation {
+  class Annotation {
+    kind: enum(order, precedent, dissent, holding)
+  }
+}

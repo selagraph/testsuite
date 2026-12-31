@@ -1,0 +1,58 @@
+# Selagraph Extension 6 — Transliteration.
+cases:
+  - id: ext-types/transliteration/001
+    clause: ext-types#transliteration
+    kind: evaluate
+    input: ""
+    expr: 'transliterate("東京", to: "Latn", scheme: "US:ja-Jpan:ja-Latn:2010")'
+    expect:
+      value: Tōkyō
+  - id: ext-types/transliteration/002
+    clause: ext-types#transliteration
+    kind: evaluate
+    input: ""
+    expr: 'transliterate("東京", to: "Latn", scheme: "UN:ja-Jpan:Latn:2017")'
+    expect:
+      value: Tōkyō
+  - id: ext-types/transliteration/003
+    clause: ext-types#transliteration
+    kind: evaluate
+    input: ""
+    expr: 'transliterate("とうきょう", to: "Latn", scheme: "US:ja-Jpan:ja-Latn:2010")'
+    expect:
+      value: tōkyō
+  - id: ext-types/transliteration/004
+    clause: ext-types#transliteration
+    kind: evaluate
+    input: ""
+    expr: 'transliterate("がっこう", to: "Latn", scheme: "US:ja-Jpan:ja-Latn:2010")'
+    expect:
+      value: gakkō
+  - id: ext-types/transliteration/005
+    clause: ext-types#transliteration
+    kind: evaluate
+    input: ""
+    expr: 'transliterate("カタカナ", to: "Latn", scheme: "US:ja-Jpan:ja-Latn:2010")'
+    expect:
+      value: katakana
+  - id: ext-types/transliteration/006
+    clause: ext-types#transliteration
+    kind: diagnose
+    input: ""
+    expr: 'transliterate("東京", to: "Latn", scheme: "XX:ja-Jpan:Latn:2000")'
+    expect:
+      codes: [SG-Unresolved-005]
+  - id: ext-types/transliteration/007
+    clause: ext-types#transliteration
+    kind: diagnose
+    input: ""
+    expr: 'transliterate("東京", to: "Cyrl", scheme: "US:ja-Jpan:ja-Latn:2010")'
+    expect:
+      codes: [SG-Eval-005]
+  - id: ext-types/transliteration/008
+    clause: ext-types#transliteration
+    kind: evaluate
+    input: |
+      The city is { transliterate("東京", to: "Latn", scheme: "US:ja-Jpan:ja-Latn:2010") }.
+    expect:
+      values: [Tōkyō]

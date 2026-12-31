@@ -8,8 +8,10 @@ identifier, the expectations each kind of case requires (diagnose codes,
 project text or value, read node or inlines, evaluate value, values or a read
 expectation), the schemas a case names, the model library index (every listed
 model exists and its sha3-256 checksum matches its bytes, and every model file
-is listed), and the sample corpus recursively (every sample is non-empty and
-every YAML, JSON and XML sample parses).
+is listed), the fixtures a case names (every fixture named in a case exists
+under fixtures/, and every YAML, JSON and XML fixture parses), and the sample
+corpus recursively (every sample is non-empty and every YAML, JSON and XML
+sample parses).
 
 Exit status is 0 when the suite is well-formed and 1 otherwise.
 
@@ -19,6 +21,7 @@ reaches an engine. The case format is Selagraph R8, Conformance suite.
 
 import hashlib
 import json
+import re
 import sys
 import xml.etree.ElementTree as ElementTree
 from pathlib import Path
@@ -29,6 +32,8 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parent.parent
 
 READ_KEYS = ("node", "title", "depth", "id", "locale", "slots", "inlines")
+
+FIXTURE_PATH = re.compile(r'"(fixtures/[^"]+)"')
 
 
 def validate_models(problems):
@@ -69,6 +74,35 @@ def validate_models(problems):
         relative = file.relative_to(ROOT).as_posix()
         if relative not in listed:
             problems.append(f"{relative}: the model is not listed in models/index.yaml")
+
+
+def validate_fixtures(problems):
+    """Every fixture is non-empty; every YAML, JSON and XML fixture parses.
+    Returns the number of fixture files."""
+    fixtures = ROOT / "fixtures"
+    if not fixtures.is_dir():
+        return 0
+    count = 0
+    for file in sorted(fixtures.rglob("*")):
+        if not file.is_file():
+            continue
+        count += 1
+        relative = file.relative_to(ROOT)
+        text = file.read_text()
+        if not text.strip():
+            problems.append(f"{relative}: empty fixture")
+            continue
+        suffix = file.suffix.lower()
+        try:
+            if suffix in (".yaml", ".yml"):
+                yaml.safe_load(text)
+            elif suffix == ".json":
+                json.loads(text)
+            elif suffix in (".xsd", ".xml"):
+                ElementTree.fromstring(text)
+        except Exception as error:  # noqa: BLE001 — report every parse failure
+            problems.append(f"{relative}: the fixture does not parse: {error}")
+    return count
 
 
 def validate_samples(problems):
@@ -141,6 +175,9 @@ def main() -> int:
             for name in case.get("schemas", []):
                 if not (ROOT / "schemas" / name).exists():
                     problems.append(f"{relative}: schema {name} does not exist under schemas/")
+            for fixture in FIXTURE_PATH.findall(str(case.get("input", ""))):
+                if not (ROOT / fixture).is_file():
+                    problems.append(f"{relative}: fixture {fixture} does not exist")
             kind = case.get("kind")
             expect = case.get("expect", {})
             if not isinstance(expect, dict):
@@ -194,6 +231,7 @@ def main() -> int:
         problems.append(f"manifest document {document}: no cases")
 
     validate_models(problems)
+    validate_fixtures(problems)
     sample_count = validate_samples(problems)
 
     for problem in problems:

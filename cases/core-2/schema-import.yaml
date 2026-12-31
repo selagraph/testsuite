@@ -1,0 +1,105 @@
+# Selagraph Core II — Schema import: a JSON Schema or XML Schema imported as a
+# model validates and fills typed instances.
+cases:
+  - id: core-2/schema-import/001
+    clause: core-2#schema-import
+    kind: read
+    input: |
+      use paddy from "schemas/paddy.schema.json"
+
+      {
+      type: paddy.paddy
+      mass: 2 ug
+      moisture: 3 ug
+      }
+    expect:
+      node: paddy.paddy
+      slots:
+        mass: 2 ug
+        moisture: 3 ug
+  - id: core-2/schema-import/002
+    clause: core-2#schema-import
+    kind: diagnose
+    input: |
+      use paddy from "schemas/paddy.schema.json"
+
+      {
+      type: paddy.paddy
+      mass: 2 ug
+      }
+    expect:
+      codes: [SG-Type-002]
+  - id: core-2/schema-import/003
+    clause: core-2#schema-import
+    kind: read
+    input: |
+      use paddy from "schemas/paddy.xsd"
+
+      {
+      type: paddy.sample
+      id: s1
+      code: S1
+      mass: 2.5 µg
+      }
+    expect:
+      node: paddy.sample
+      id: s1
+      slots:
+        code: S1
+        mass: 2.5 µg
+  - id: core-2/schema-import/004
+    clause: core-2#schema-import
+    kind: diagnose
+    input: |
+      use paddy from "schemas/paddy.xsd"
+
+      {
+      type: paddy.sample
+      id: s1
+      mass: 2.5 µg
+      }
+    expect:
+      codes: [SG-Type-002]
+  - id: core-2/schema-import/005
+    clause: core-2#schema-import
+    kind: diagnose
+    input: |
+      use sample from "schemas/unsupported.rng"
+    expect:
+      codes: [SG-Schema-002]
+  - id: core-2/schema-import/006
+    clause: core-2#schema-import
+    kind: diagnose
+    input: |
+      use sample from "schemas/bad.schema.json"
+    expect:
+      codes: [SG-Schema-002]
+  - id: core-2/schema-import/007
+    clause: core-2#schema-import
+    kind: diagnose
+    input: |
+      use sample from "schemas/string.schema.json"
+    expect:
+      codes: [SG-Schema-002]
+  - id: core-2/schema-import/008
+    clause: core-2#schema-import
+    kind: read
+    input: |
+      use paddy from "schemas/paddy.schema.json"
+
+      {
+      type: paddy.paddy
+      id: p1
+      mass: 2 ug
+      moisture: 3 ug
+      grain { variety: IR64 }
+      tags: [paddy]
+      }
+    expect:
+      node: paddy.paddy
+      id: p1
+      slots:
+        mass: 2 ug
+        moisture: 3 ug
+        grain.variety: IR64
+        tags: [paddy]

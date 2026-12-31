@@ -1,0 +1,61 @@
+# Selagraph Extension 2 — Document surfaces and ASCII surfaces.
+cases:
+  - id: ext-surfaces/surfaces/001
+    clause: ext-surfaces#asciidoc-markdown-and-restructuredtext
+    kind: read
+    input: |
+      include "fixtures/include/chapter.adoc"
+    expect:
+      node: iso-standard.document
+      title: Chapter
+  - id: ext-surfaces/surfaces/002
+    clause: ext-surfaces#asciiunits
+    kind: project
+    target: text
+    input: |
+      {
+      type: units.quantity
+      surface: asciiunits
+      2.5 ± 0.1 µg
+      }
+    expect:
+      text: |
+        node document
+          content:
+            node units.quantity
+              slots:
+                surface: asciiunits
+              content:
+                text: 2.5 ± 0.1 µg
+  - id: ext-surfaces/surfaces/003
+    clause: ext-surfaces#asciichem
+    kind: project
+    target: text
+    input: |
+      {
+      type: chem.substance
+      surface: asciichem
+      H2O
+      }
+    expect:
+      text: |
+        node document
+          content:
+            node chem.substance
+              slots:
+                surface: asciichem
+              content:
+                text: H2O
+  - id: ext-surfaces/surfaces/004
+    clause: ext-surfaces#asciiunits
+    kind: project
+    target: json
+    input: |
+      {
+      type: units.quantity
+      surface: asciiunits
+      2.5 ± 0.1 µg
+      }
+    expect:
+      text: |-
+        {"type":"document","slots":{},"content":[{"type":"units.quantity","slots":{"surface":"asciiunits"},"content":["2.5 ± 0.1 µg"]}]}

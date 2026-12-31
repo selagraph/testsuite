@@ -1,0 +1,16 @@
+lml "1.0"
+
+models M {
+  /// A retired class.
+  @deprecated: "1.2", replacement: sample
+  class Legacy {
+    attribute note, String
+  }
+
+  class Sample {
+    attribute mass, String { cardinality 1 }
+    /// A retired slot.
+    @deprecated: "1.1", replacement: mass
+    attribute kind, String
+  }
+}

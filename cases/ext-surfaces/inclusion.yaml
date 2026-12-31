@@ -1,0 +1,118 @@
+# Selagraph Extension 2 — Inclusion and embedding: include, embedding,
+# resolution and diagnostics.
+cases:
+  - id: ext-surfaces/inclusion/001
+    clause: ext-surfaces#include
+    kind: read
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      include "fixtures/include/clause6.sel"
+    expect:
+      node: iso-standard.section.clause
+      id: clause-6
+      title: Clause 6
+  - id: ext-surfaces/inclusion/002
+    clause: ext-surfaces#include
+    kind: read
+    input: |
+      include "fixtures/include/annex-a.sel" as annex-a
+    expect:
+      node: iso-standard.section.clause
+      id: annex-a#clause-7
+  - id: ext-surfaces/inclusion/003
+    clause: ext-surfaces#resolution-and-diagnostics
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      include "nope.sel"
+    expect:
+      codes: [SG-IO-002]
+      preserved: nope.sel
+  - id: ext-surfaces/inclusion/004
+    clause: ext-surfaces#resolution-and-diagnostics
+    kind: diagnose
+    input: |
+      include "fixtures/include/cycle-a.sel"
+    expect:
+      codes: [SG-Surface-004]
+  - id: ext-surfaces/inclusion/005
+    clause: ext-surfaces#resolution-and-diagnostics
+    kind: diagnose
+    input: |
+      {
+      type: requirement
+      obligation: normative
+
+      include "fixtures/include/note.sel"
+      }
+    expect:
+      codes: [SG-Surface-005]
+      preserved: note.sel
+  - id: ext-surfaces/inclusion/006
+    clause: ext-surfaces#embedding
+    kind: read
+    input: |
+      {
+      type: iso-standard.embedded-document
+      include "fixtures/include/report.sel"
+      }
+    expect:
+      node: iso-standard.section.clause
+      id: report
+      title: Report
+  - id: ext-surfaces/inclusion/007
+    clause: ext-surfaces#embedding
+    kind: read
+    input: |
+      locale: "ja"
+
+      {
+      type: iso-standard.embedded-document
+      include "fixtures/include/report.sel"
+      inherit: [locale]
+      }
+    expect:
+      node: iso-standard.section.clause
+      id: report
+      locale: ja
+      title: Report
+  - id: ext-surfaces/inclusion/008
+    clause: ext-surfaces#embedding
+    kind: read
+    input: |
+      locale: "ja"
+
+      {
+      type: iso-standard.embedded-document
+      include "fixtures/include/report.sel"
+      }
+    expect:
+      node: iso-standard.section.clause
+      id: report
+      locale: null
+      title: Report
+  - id: ext-surfaces/inclusion/009
+    clause: ext-surfaces#include
+    kind: read
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      include "fixtures/include/sub/clause.sel"
+    expect:
+      node: m.sample
+      slots:
+        mass: 2.5 µg
+  - id: ext-surfaces/inclusion/010
+    clause: ext-surfaces#include
+    kind: diagnose
+    input: |
+      include "fixtures/include/annex-a.sel" as annex-a
+
+      See { xref(#annex-a#clause-7) }.
+    expect:
+      codes: []

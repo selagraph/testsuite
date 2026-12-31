@@ -1,0 +1,174 @@
+# Selagraph Extension 6 — Dates, intervals and eras.
+cases:
+  - id: ext-types/temporal/001
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: '2016-05-01'
+    expect:
+      value: "2016-05-01"
+  - id: ext-types/temporal/002
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: '2016-05'
+    expect:
+      value: "2016-05"
+  - id: ext-types/temporal/003
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: '2016-05-01T09:00:00Z'
+    expect:
+      value: "2016-05-01T09:00:00Z"
+  - id: ext-types/temporal/004
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: '2016-05-01T09:00:00+09:00'
+    expect:
+      value: "2016-05-01T09:00:00+09:00"
+  - id: ext-types/temporal/005
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: 'P30D'
+    expect:
+      value: P30D
+  - id: ext-types/temporal/006
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: 'PT2H30M'
+    expect:
+      value: PT2H30M
+  - id: ext-types/temporal/007
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: 'P1Y2M3DT4H5M6.5S'
+    expect:
+      value: P1Y2M3DT4H5M6.5S
+  - id: ext-types/temporal/008
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: 'P30D < P1Y'
+    expect:
+      value: true
+  - id: ext-types/temporal/009
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: '2016-05-01 < 2016-06-01'
+    expect:
+      value: true
+  - id: ext-types/temporal/010
+    clause: ext-types#equality
+    kind: evaluate
+    input: ""
+    expr: '2016-05-01 == 2016-05-01T00:00:00Z'
+    expect:
+      value: false
+  - id: ext-types/temporal/011
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: '2016-05-01 + P1Y'
+    expect:
+      value: "2017-05-01"
+  - id: ext-types/temporal/012
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: '2016-05-01T23:30:00Z + PT2H'
+    expect:
+      value: "2016-05-02T01:30:00Z"
+  - id: ext-types/temporal/013
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: '2016-05-01 in 2016-01-01/2017-01-01'
+    expect:
+      value: true
+  - id: ext-types/temporal/014
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: '2016-01-01/P1Y == 2016-01-01/2017-01-01'
+    expect:
+      value: true
+  - id: ext-types/temporal/015
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: 'count(2016-01-01..2016-01-03)'
+    expect:
+      value: 3
+  - id: ext-types/temporal/016
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: ""
+    expr: 'count(2016-01-01..<2016-01-03)'
+    expect:
+      value: 2
+  - id: ext-types/temporal/017
+    clause: ext-types#dates-intervals-and-eras
+    kind: diagnose
+    input: |
+      limits {
+        output: 2
+      }
+    expr: '2016-01-01..2016-01-03'
+    expect:
+      codes: [SG-Eval-001]
+  - id: ext-types/temporal/018
+    clause: ext-types#dates-intervals-and-eras
+    kind: diagnose
+    input: ""
+    expr: '2016-05-01 < 2016-05-01T00:00:00Z'
+    expect:
+      codes: [SG-Eval-005]
+  - id: ext-types/temporal/019
+    clause: ext-types#dates-intervals-and-eras
+    kind: evaluate
+    input: |
+      {
+      type: era.era
+      id: heisei
+      name: Heisei
+      start: 1989-01-08
+      end: 2019-04-30
+      }
+
+      {
+      type: date.han
+      id: date-1
+      era: "Heisei"
+      year: 1
+      month: 1
+      day: 8
+      }
+    expect:
+      node: date.han
+      id: date-1
+      slots:
+        date: 1989-01-08
+  - id: ext-types/temporal/020
+    clause: ext-types#dates-intervals-and-eras
+    kind: read
+    input: |
+      {
+      type: era.era
+      id: heisei
+      name: Heisei
+      start: 1989-01-08
+      end: 2019-04-30
+      }
+    expect:
+      node: era.era
+      id: heisei
+      slots:
+        name: Heisei
+        start: 1989-01-08
+        end: 2019-04-30

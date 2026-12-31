@@ -1,0 +1,116 @@
+# Selagraph Extension 2 — Data from a file: the data declaration, the formats
+# it reads, the table file and the diagnostics.
+cases:
+  - id: ext-surfaces/data-files/001
+    clause: ext-surfaces#data-from-a-file
+    kind: evaluate
+    input: |
+      data limits from "fixtures/data/limits.yaml" as limit-set
+    expr: limit-set.limits[0].defect
+    expect:
+      value: organic
+  - id: ext-surfaces/data-files/002
+    clause: ext-surfaces#data-from-a-file
+    kind: evaluate
+    input: |
+      data sample from "fixtures/data/sample.json"
+    expr: sample.mass
+    expect:
+      value: 2.5 µg
+  - id: ext-surfaces/data-files/003
+    clause: ext-surfaces#data-from-a-file
+    kind: evaluate
+    input: |
+      data limits from "fixtures/data/limits.toml" as limit-set
+    expr: limit-set.limits[0].defect
+    expect:
+      value: organic
+  - id: ext-surfaces/data-files/004
+    clause: ext-surfaces#data-from-a-file
+    kind: evaluate
+    input: |
+      data sample from "fixtures/data/sample.lml"
+    expr: sample.mass
+    expect:
+      value: 2.5 µg
+  - id: ext-surfaces/data-files/005
+    clause: ext-surfaces#data-from-a-file
+    kind: evaluate
+    input: |
+      data sample from "fixtures/data/sample.xml"
+    expr: sample.mass
+    expect:
+      value: 2.5 µg
+  - id: ext-surfaces/data-files/006
+    clause: ext-surfaces#data-from-a-file
+    kind: evaluate
+    input: |
+      data sample from "fixtures/data/sample.yaml"
+    expr: sample.mass
+    expect:
+      value: 2.5 µg
+  - id: ext-surfaces/data-files/007
+    clause: ext-surfaces#data-from-a-file
+    kind: evaluate
+    input: |
+      data rows from "fixtures/data/rows.table"
+    expr: rows[0].mass
+    expect:
+      value: 2.5 µg
+  - id: ext-surfaces/data-files/008
+    clause: ext-surfaces#data-from-a-file
+    kind: evaluate
+    input: |
+      data rows from "fixtures/data/rows.table"
+    expr: count(rows)
+    expect:
+      value: 2
+  - id: ext-surfaces/data-files/009
+    clause: ext-surfaces#data-from-a-file
+    kind: diagnose
+    input: |
+      data limits from "no-such-file.yaml"
+    expect:
+      codes: [SG-IO-001]
+      preserved: no-such-file.yaml
+  - id: ext-surfaces/data-files/010
+    clause: ext-surfaces#data-with-a-schema
+    kind: diagnose
+    schemas:
+      - sample.schema.json
+    input: |
+      data sample from "fixtures/data/invalid.json" schema: "schemas/sample.schema.json"
+    expect:
+      codes: [SG-Schema-001]
+  - id: ext-surfaces/data-files/011
+    clause: ext-surfaces#data-with-a-schema
+    kind: diagnose
+    schemas:
+      - sample.schema.json
+    input: |
+      data sample from "fixtures/data/sample.json" schema: "schemas/sample.schema.json"
+    expect:
+      codes: []
+  - id: ext-surfaces/data-files/012
+    clause: ext-surfaces#data-with-a-schema
+    kind: diagnose
+    input: |
+      data sample from "fixtures/data/sample.json" schema: "schemas/sample.schema.json"
+    expect:
+      codes: [SG-Schema-003]
+  - id: ext-surfaces/data-files/013
+    clause: ext-surfaces#data-from-a-file
+    kind: evaluate
+    input: |
+      data limits from "fixtures/data/limits.json" as limit-set
+    expr: limit-set.limits[0].defect
+    expect:
+      value: organic
+  - id: ext-surfaces/data-files/014
+    clause: ext-surfaces#data-from-a-file
+    kind: evaluate
+    input: |
+      data sample from "fixtures/data/sample.toml"
+    expr: sample.mass
+    expect:
+      value: 2.5 µg

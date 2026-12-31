@@ -1,0 +1,146 @@
+# Selagraph Extension 8 — Layers, sections and natures; Registries and
+# hierarchy; Frontmatter.
+cases:
+  - id: ext-annotation/sections-registries/001
+    clause: ext-annotation#layers-sections-and-natures
+    kind: read
+    input: |
+      use cham
+
+      {
+      type: cham.annotation-section
+      nature: commentary
+      }
+    expect:
+      node: cham.annotation-section
+      slots:
+        nature: commentary
+  - id: ext-annotation/sections-registries/002
+    clause: ext-annotation#layers-sections-and-natures
+    kind: diagnose
+    input: |
+      use cham
+
+      {
+      type: cham.annotation-section
+      nature: nosuchnature
+      }
+    expect:
+      codes: [SG-Unresolved-008]
+  - id: ext-annotation/sections-registries/003
+    clause: ext-annotation#registries-and-hierarchy
+    kind: read
+    input: |
+      use cham
+
+      {
+      type: cham.registry
+      kinds: [pron, meaning, person]
+      names: [孔子, 朱熹]
+      natures: [commentary]
+      }
+    expect:
+      node: cham.registry
+      slots:
+        kinds: [pron, meaning, person]
+        names: [孔子, 朱熹]
+        natures: [commentary]
+  - id: ext-annotation/sections-registries/004
+    clause: ext-annotation#registries-and-hierarchy
+    kind: diagnose
+    input: |
+      use cham
+
+      {
+      type: cham.registry
+      kinds: [pron, nosuchkind]
+      natures: [nosuchnature]
+      }
+    expect:
+      codes: [SG-Unresolved-008, SG-Unresolved-008]
+  - id: ext-annotation/sections-registries/005
+    clause: ext-annotation#registries-and-hierarchy
+    kind: diagnose
+    input: |
+      use cham
+
+      {
+      type: cham.registry
+      kinds: [pron]
+      names: [孔子]
+      }
+
+      {1}學{/1}
+
+      {1|meaning|學習}
+    expect:
+      codes: [SG-Unresolved-008]
+  - id: ext-annotation/sections-registries/006
+    clause: ext-annotation#registries-and-hierarchy
+    kind: diagnose
+    input: |
+      use cham
+
+      {
+      type: cham.registry
+      kinds: [pron, person]
+      names: [孔子]
+      }
+
+      {1}孔子{/1}
+
+      {1|person|孔子|Confucius}
+    expect:
+      codes: []
+  - id: ext-annotation/sections-registries/007
+    clause: ext-annotation#registries-and-hierarchy
+    kind: diagnose
+    input: |
+      use cham
+
+      {
+      type: cham.registry
+      kinds: [pron, person]
+      names: [孔子]
+      }
+
+      {1}孔子{/1}
+
+      {1|person|孟子|Mencius}
+    expect:
+      codes: [SG-Unresolved-008]
+  - id: ext-annotation/sections-registries/008
+    clause: ext-annotation#registries-and-hierarchy
+    kind: read
+    input: |
+      use cham
+
+      {
+      type: cham.frontmatter
+      id: analects
+      title: 論語
+      contributors: [孔子, 朱熹]
+      date: 前475
+      genre: classical
+      source: 四書章句集注
+      hierarchy: [book, piece, part]
+      }
+    expect:
+      node: cham.frontmatter
+      id: analects
+      slots:
+        title: 論語
+        contributors: [孔子, 朱熹]
+        hierarchy: [book, piece, part]
+  - id: ext-annotation/sections-registries/009
+    clause: ext-annotation#registries-and-hierarchy
+    kind: diagnose
+    input: |
+      use cham
+
+      {
+      type: cham.frontmatter
+      hierarchy: [book, chapter]
+      }
+    expect:
+      codes: [SG-Unresolved-008]

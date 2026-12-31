@@ -1,0 +1,4 @@
+instance Sample {
+  mass = "2.5 µg"
+  moisture = "15 %"
+}

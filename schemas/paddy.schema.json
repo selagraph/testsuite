@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/paddy.schema.json",
+  "title": "paddy",
+  "type": "object",
+  "properties": {
+    "mass": {"$ref": "#/$defs/quantity"},
+    "moisture": {"$ref": "#/$defs/quantity"},
+    "grain": {
+      "type": "object",
+      "description": "The grain of the sample.",
+      "properties": {"variety": {"type": "string"}},
+      "required": ["variety"]
+    },
+    "tags": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["mass", "moisture"],
+  "additionalProperties": false,
+  "$defs": {
+    "quantity": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)? [a-z]+$",
+      "description": "A number with a unit."
+    }
+  }
+}

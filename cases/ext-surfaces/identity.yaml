@@ -1,0 +1,97 @@
+# Selagraph Extension 2 — Identity: the identity of an instance and the
+# pubid string surface.
+cases:
+  - id: ext-surfaces/identity/001
+    clause: ext-surfaces#the-identity-of-an-instance
+    kind: diagnose
+    input: |
+      {
+      type: chem.substance
+      identity: "InChI=1S/H2O/h1H2"
+      }
+    expect:
+      codes: []
+  - id: ext-surfaces/identity/002
+    clause: ext-surfaces#the-identity-of-an-instance
+    kind: diagnose
+    input: |
+      {
+      type: relaton.bibliographic-item
+      identity: "10.1000/xyz123"
+      }
+    expect:
+      codes: []
+  - id: ext-surfaces/identity/003
+    clause: ext-surfaces#the-identity-of-an-instance
+    kind: diagnose
+    input: |
+      {
+      type: pubid.iso
+      identity: "ISO 17301-1:2016"
+      }
+    expect:
+      codes: []
+  - id: ext-surfaces/identity/004
+    clause: ext-surfaces#the-identity-of-an-instance
+    kind: diagnose
+    input: |
+      {
+      type: pubid.iso
+      identity: "not an identifier"
+      }
+    expect:
+      codes: [SG-Surface-006]
+      preserved: not an identifier
+  - id: ext-surfaces/identity/005
+    clause: ext-surfaces#the-identity-of-an-instance
+    kind: diagnose
+    input: |
+      {
+      type: relaton.bibliographic-item
+      identity: "not a doi"
+      }
+    expect:
+      codes: [SG-Surface-006]
+  - id: ext-surfaces/identity/006
+    clause: ext-surfaces#the-identity-of-an-instance
+    kind: read
+    input: |
+      {
+      type: pubid.iso
+      identity: "ISO 17301-1:2016"
+      }
+    expect:
+      node: pubid.iso
+      slots:
+        identity: ISO 17301-1:2016
+  - id: ext-surfaces/identity/007
+    clause: ext-surfaces#a-pubid-string
+    kind: read
+    input: |
+      {
+      type: pubid.iso
+      identifier: "ISO 17301-1:2016"
+      }
+    expect:
+      node: pubid.iso
+      slots:
+        identifier: ISO 17301-1:2016
+  - id: ext-surfaces/identity/008
+    clause: ext-surfaces#a-pubid-string
+    kind: read
+    input: |
+      identifier: "ISO 17301-1:2016"
+    expect:
+      node: document
+      slots:
+        identifier: ISO 17301-1:2016
+  - id: ext-surfaces/identity/009
+    clause: ext-surfaces#a-pubid-string
+    kind: diagnose
+    input: |
+      {
+      type: pubid.iso
+      identifier: "not an identifier"
+      }
+    expect:
+      codes: [SG-Surface-006]

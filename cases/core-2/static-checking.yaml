@@ -1,0 +1,212 @@
+# Selagraph Core II — Static checking: arithmetic, conditions, match, ranges,
+# temporal and formula values, template calls and deprecation.
+cases:
+  - id: core-2/static-checking/001
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      Value: = 1 + "a"
+    expect:
+      codes: [SG-Type-001]
+  - id: core-2/static-checking/002
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      Value: = -"a"
+    expect:
+      codes: [SG-Type-001]
+  - id: core-2/static-checking/003
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      Value: = 1 and true
+    expect:
+      codes: [SG-Type-010]
+  - id: core-2/static-checking/004
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/requirements.selm"
+
+      {
+      type: m.requirement
+      obligation: normative
+      statement: Rice.
+
+      verdict: = match obligation { "normative" -> 1 }
+      }
+    expect:
+      codes: [SG-Type-014]
+  - id: core-2/static-checking/005
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/requirements.selm"
+
+      {
+      type: m.requirement
+      obligation: normative
+      statement: Rice.
+
+      with-else: = match obligation { "normative" -> 1, else -> 2 }
+      every-member: = match obligation { "normative" -> 1, "informative" -> 2 }
+      }
+    expect:
+      codes: []
+  - id: core-2/static-checking/006
+    clause: core-2#static-checking
+    kind: evaluate
+    input: ""
+    expr: count(1..5)
+    expect:
+      value: 5
+  - id: core-2/static-checking/007
+    clause: core-2#static-checking
+    kind: evaluate
+    input: ""
+    expr: (1..10)[0]
+    expect:
+      value: 1
+  - id: core-2/static-checking/008
+    clause: core-2#static-checking
+    kind: evaluate
+    input: ""
+    expr: count((1..10)[? this > 8])
+    expect:
+      value: 2
+  - id: core-2/static-checking/009
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      Value: = "a"..5
+    expect:
+      codes: [SG-Type-001]
+  - id: core-2/static-checking/010
+    clause: core-2#static-checking
+    kind: diagnose
+    input: ""
+    expr: 1..1.5
+    expect:
+      codes: [SG-Eval-005]
+  - id: core-2/static-checking/011
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      limits {
+        output: 5
+      }
+    expr: 1..10
+    expect:
+      codes: [SG-Eval-001]
+  - id: core-2/static-checking/012
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      Date: = 2016-05-01
+      Order: = 2016-05-01 < 2016-06-01
+      Range: = 2016-01-01..2016-12-31
+      Interval: = 2016-01-01/2017-01-01
+      In: = 2016-05-01 in 2016-01-01/2017-01-01
+      Version: = version("1.2.3") < version("1.3.0")
+      Text: = transliterate("東京", to: "Latn", scheme: "US:ja-Jpan:ja-Latn:2010")
+      Formula: = math("x") == math("x")
+      Duration: = 2016-05-01 + P1Y
+    expect:
+      codes: []
+  - id: core-2/static-checking/013
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      Bad: = 2016-05-01 + 1
+      Mixed: = 2016-05-01 < 2016-05-01T00:00:00Z
+    expect:
+      codes: [SG-Type-001, SG-Type-001]
+  - id: core-2/static-checking/014
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/requirements.selm"
+
+      template entry(c: m.concept) -> m.term {
+        term: c.designation
+      }
+
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      { entry(42) }
+    expect:
+      codes: [SG-Type-011]
+  - id: core-2/static-checking/015
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/requirements.selm"
+
+      template entry(c: m.concept) -> m.term {
+        term: c.nosuch
+      }
+    expect:
+      codes: [SG-Unresolved-002]
+  - id: core-2/static-checking/016
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/deprecated.selm"
+
+      {
+      type: m.legacy
+      note: old
+      }
+
+      {
+      type: m.sample
+      mass: 2.5 µg
+      kind: general
+      }
+    expect:
+      codes: [SG-Type-013, SG-Type-013]
+  - id: core-2/static-checking/017
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/requirements.selm"
+
+      {
+      type: m.holder
+      target { type: m.target, name: X }
+      subject: = target.nosuch
+      }
+    expect:
+      codes: [SG-Unresolved-002]
+  - id: core-2/static-checking/018
+    clause: core-2#static-checking
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/requirements.selm"
+
+      {
+      type: m.holder
+      target { type: m.target, name: X }
+      subject: = target.name
+      }
+    expect:
+      codes: []

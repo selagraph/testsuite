@@ -1,0 +1,145 @@
+# Selagraph Extension 6 — Numbers and quantities; Conversions; Equality.
+cases:
+  - id: ext-types/quantities/001
+    clause: ext-types#numbers-and-quantities
+    kind: evaluate
+    input: ""
+    expr: 25 °C
+    expect:
+      value: 25 °C
+  - id: ext-types/quantities/002
+    clause: ext-types#numbers-and-quantities
+    kind: evaluate
+    input: ""
+    expr: 9.80665 m/s²
+    expect:
+      value: 9.80665 m/s²
+  - id: ext-types/quantities/003
+    clause: ext-types#numbers-and-quantities
+    kind: evaluate
+    input: ""
+    expr: 2.5 ± 0.1 µg
+    expect:
+      value: 2.5 ± 0.1 µg
+  - id: ext-types/quantities/004
+    clause: ext-types#numbers-and-quantities
+    kind: evaluate
+    input: ""
+    expr: 2.5 µg * 2
+    expect:
+      value: 5 µg
+  - id: ext-types/quantities/005
+    clause: ext-types#numbers-and-quantities
+    kind: evaluate
+    input: ""
+    expr: 1 m + 100 cm
+    expect:
+      value: 2 m
+  - id: ext-types/quantities/006
+    clause: ext-types#numbers-and-quantities
+    kind: evaluate
+    input: ""
+    expr: 1 kg - 500 g
+    expect:
+      value: 0.5 kg
+  - id: ext-types/quantities/007
+    clause: ext-types#numbers-and-quantities
+    kind: evaluate
+    input: ""
+    expr: 100 cm < 2 m
+    expect:
+      value: true
+  - id: ext-types/quantities/008
+    clause: ext-types#numbers-and-quantities
+    kind: evaluate
+    input: ""
+    expr: 1 m / 100 cm
+    expect:
+      value: 1
+  - id: ext-types/quantities/009
+    clause: ext-types#numbers-and-quantities
+    kind: diagnose
+    input: ""
+    expr: 1 m + 1 kg
+    expect:
+      codes: [SG-Eval-005]
+  - id: ext-types/quantities/010
+    clause: ext-types#conversions
+    kind: evaluate
+    input: ""
+    expr: 'convert(25 °C, to: "K")'
+    expect:
+      value: 298.15 K
+  - id: ext-types/quantities/011
+    clause: ext-types#conversions
+    kind: evaluate
+    input: ""
+    expr: 'convert(298.15 K, to: "°C")'
+    expect:
+      value: 25 °C
+  - id: ext-types/quantities/012
+    clause: ext-types#conversions
+    kind: evaluate
+    input: ""
+    expr: 'convert(9.80665 m/s², to: "cm/s²")'
+    expect:
+      value: 980.665 cm/s²
+  - id: ext-types/quantities/013
+    clause: ext-types#equality
+    kind: evaluate
+    input: ""
+    expr: 1 == 1 mm
+    expect:
+      value: false
+  - id: ext-types/quantities/014
+    clause: ext-types#equality
+    kind: evaluate
+    input: ""
+    expr: 2.5 µg == 2.5 µg
+    expect:
+      value: true
+  - id: ext-types/quantities/015
+    clause: ext-types#unresolved-values
+    kind: diagnose
+    input: ""
+    expr: 5 blorps
+    expect:
+      codes: [SG-Unresolved-004]
+  - id: ext-types/quantities/016
+    clause: ext-types#unresolved-values
+    kind: diagnose
+    modules: [rice]
+    input: |
+      {
+      type: rice.sample
+      mass: 5 blorps
+      }
+    expect:
+      codes: [SG-Unresolved-004]
+      path: document.rice.sample.mass
+  - id: ext-types/quantities/017
+    clause: ext-types#unresolved-values
+    kind: diagnose
+    modules: [rice]
+    input: |
+      {
+      type: rice.sample
+      mass: 25 °C
+      }
+    expect:
+      codes: []
+  - id: ext-types/quantities/018
+    clause: ext-types#numbers-and-quantities
+    kind: evaluate
+    input: |
+      {
+      type: units.unit
+      symbol: blorp
+      name: blorp
+      dimension: mass
+      }
+
+      let a = 5 blorp
+    expr: a
+    expect:
+      value: 5 blorp

@@ -45,15 +45,25 @@ it — as a git submodule at `testsuite/`, read by its runner.
   assertion (`SG-Eval-002`) and malformed surface (`SG-Model-004`) cases.
 - `schema/case.schema.json` — the shape of a case: the typed expectation of
   every kind, `inputs` as a mapping and `base` as a string.
-- `schemas/` — the schemas the data cases validate against.
+- `schemas/` — the schemas the data cases validate against, the schemas the
+  schema-import cases import as models (`paddy.schema.json`, `paddy.xsd`,
+  `oneof.schema.json`, and the malformed or unsupported schemas that report
+  `SG-Schema-002`).
+- `fixtures/` — the files cases name relative to the suite root: `include/`
+  (included documents, an include cycle, an included document with its own
+  model, a CHAM text and an AsciiDoc document), `data/` (data files in YAML,
+  JSON, TOML, LML, XML and table format), and `models/` (fixture models for
+  derived slots, named instances, transforms, deprecation, match
+  exhaustiveness, references and a domain annotation profile).
 - `tools/validate.py` — the gate: every case is well-formed before any runtime
   runs it. It checks the manifest and that every manifest document has cases,
   every case against the schema, identifier uniqueness and prefix, the
   expectation each kind requires (`codes` on diagnose, `text` or `value` on
   project, `node` or `inlines` on read, `value`/`values`/a read expectation on
   evaluate, `base` on a `diff` projection), the schemas a case names, the
-  model index checksums and coverage, and the sample corpus recursively (every
-  sample is non-empty and every YAML, JSON and XML sample parses).
+  fixtures a case names and every fixture's parse, the model index checksums
+  and coverage, and the sample corpus recursively (every sample is non-empty
+  and every YAML, JSON and XML sample parses).
 
 ## A case
 
@@ -77,7 +87,9 @@ it — as a git submodule at `testsuite/`, read by its runner.
   the path), `evaluate` (a value — `expr` over `input`, or the expressions the
   document writes) or `project` (the bytes of a target).
 - `modules` names the models a case loads; `schemas` names files under
-  `schemas/`.
+  `schemas/`. A case's input resolves relative paths — model imports, included
+  documents, data files, resources, attachments and fixtures — against the
+  suite root.
 - `inputs` binds values for an evaluation (a mapping of names to core values);
   `base` is the graph a diff or a merge compares against.
 - `expect` is what a conforming processor produces, compared exactly. A
@@ -113,33 +125,42 @@ testsuite/`, Selagraph G5). A malformed case never reaches an engine.
 
 ## Status
 
-175 cases across all 15 documents of the manifest: Core 0 (the model graph,
+485 cases across all 15 documents of the manifest: Core 0 (the model graph,
 expressions, rules and derivation, projection and model-to-text programming),
 Core I (headings and title delegation, the value forms, inline constructs and
-interpolation, predicates, indexes and `match`, locale, references), Core II
-(the evaluator, contexts and scoping, `let` and inputs, iteration,
+interpolation, predicates, indexes and `match`, locale, references and include),
+Core II (the evaluator, contexts and scoping, `let` and inputs, iteration,
 introspection, purity and budgets, limits, static checking, templates, type
-checking of calls, recursion, diagnostics and machine-readable model
-descriptions), R7 (error recovery), Extension 1 (the document profile — roles,
-content model, region, functions, surfaces and projections, model views,
-configuration, metadata, shorthand and model assertions — and the model
-library), Extension 2 (data with a schema, in JSON, YAML and XML), Extension 3
-(projections to JSON, YAML, XML, CSV, text, HTML and SVG, escaping, unknown
-targets, views and accessible projections), Extension 4 (template declarations,
-parameters, named slots, block parameters, calls as expressions, argument
-types, arity, recursion and model templates), Extension 5 (rules, selection and
-splice, order and recursion, assertions and model assertions, validation
-constraints), Extension 6 (numbers and quantities, dimension mismatches,
-conversions, formulas and equality), Extension 7 (classification, effective
-classification, algorithms, escrow and rotation, stored content, deterministic
-encryption and muted content), Extension 8 (CHAM annotations), Extension 9 (the
-document model, requirements, terminology, bibliography, identifiers, units
-and quantities, governance and decisions), Extension 10 (the diff, the
-canonical diff with `base`, the merge conflict, the change set and review
-annotations), Extension 11 (collection members, cross-document references and
-their positive resolution) and the model library cases that import the standard
-models of `selagraph/selagraph-models`, fill samples of each domain, report
-their constraint violations, and report their declarations through
-`model.describe` and JSON-LD. The generator from the identified examples of the
-specifications is tracked in selagraph/docs#12; the runner in
-selagraph/selagraph#21.
+checking of calls, recursion, derived slots and instances, schema import,
+diagnostics and machine-readable model descriptions), R7 (error recovery),
+Extension 1 (the document profile — roles, content model, region, functions,
+surfaces and projections, model views, configuration, metadata, shorthand and
+model assertions — and the model library: derived slots, named instances,
+transforms, and JSON Schema and XSD import as models), Extension 2 (data with a
+schema, data blocks in JSON, YAML, LML, TOML and table format, data from files,
+wire mappings, include and embedding, resources and attachments, identity,
+pubid strings and the document and ASCII surfaces), Extension 3 (projections to
+JSON, YAML, XML, CSV, text, HTML, SVG, TOML, LML, URN, RDF, MathML and LaTeX,
+escaping, unknown targets, output directives, font selectors, views and
+accessible projections), Extension 4 (template declarations, parameters, named
+slots, block parameters, calls as expressions, argument types, arity, recursion
+and model templates), Extension 5 (rules, selection and splice, order and
+recursion, assertions and model assertions, validation constraints), Extension
+6 (numbers, quantities, affine temperatures and dimension conversion,
+temporal values, durations, intervals, date ranges and eras, versions and
+schemes, formulas in ASCIIMath, LaTeX and MathML, transliteration and
+equality), Extension 7 (classification, effective classification, algorithms,
+escrow and rotation, stored content, deterministic encryption and muted
+content), Extension 8 (the base annotation model, markers and entries, kinds,
+natures, layers, registries, frontmatter, CHAM — typed annotations, overrides,
+references, the CHAM file surface and projections — and a domain annotation
+profile), Extension 9 (the document model, requirements, terminology,
+bibliography, identifiers, units and quantities, mathematics, dates and
+versions, governance and decisions), Extension 10 (the diff, the canonical
+diff with `base`, the merge conflict, the change set and review annotations),
+Extension 11 (collection members, cross-document references and their positive
+resolution) and the model library cases that import the standard models of
+`selagraph/selagraph-models`, fill samples of each domain, report their
+constraint violations, and report their declarations through `model.describe`
+and JSON-LD. The generator from the identified examples of the specifications
+is tracked in selagraph/docs#12; the runner in selagraph/selagraph#21.

@@ -1,0 +1,113 @@
+# Selagraph Core II — Derived slots and instances; Schema import.
+cases:
+  - id: core-2/derived-instances/001
+    clause: core-2#derived-slots-and-instances
+    kind: evaluate
+    input: |
+      use m from "fixtures/models/derived.selm"
+
+      {
+      type: m.grain
+      id: g1
+      length: 4
+      width: 2
+      read: = this.aspect
+      }
+    expect:
+      node: m.grain
+      id: g1
+      slots:
+        read: 2
+  - id: core-2/derived-instances/002
+    clause: core-2#derived-slots-and-instances
+    kind: evaluate
+    input: |
+      use m from "fixtures/models/derived.selm"
+
+      {
+      type: m.grain
+      id: g1
+      length: 4
+      width: 2
+      read: = this.doubled
+      }
+    expect:
+      node: m.grain
+      id: g1
+      slots:
+        read: 4
+  - id: core-2/derived-instances/003
+    clause: core-2#derived-slots-and-instances
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/derived-cycle.selm"
+
+      {
+      type: m.loop
+      id: l1
+      read: = this.a
+      }
+    expect:
+      codes: [SG-Type-015]
+  - id: core-2/derived-instances/004
+    clause: core-2#derived-slots-and-instances
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/derived-badtype.selm"
+
+      {
+      type: m.bad
+      read: = this.a
+      }
+    expect:
+      codes: [SG-Type-001]
+  - id: core-2/derived-instances/005
+    clause: core-2#derived-slots-and-instances
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/derived-impure.selm"
+
+      {
+      type: m.grain
+      id: g1
+      length: 4
+      width: 2
+      read: = this.doubled
+      }
+    expect:
+      codes: [SG-Eval-005]
+  - id: core-2/derived-instances/006
+    clause: core-2#derived-slots-and-instances
+    kind: diagnose
+    input: |
+      limits {
+        steps: 2
+      }
+
+      use m from "fixtures/models/derived.selm"
+
+      {
+      type: m.grain
+      id: g1
+      length: 4
+      width: 2
+      read: = this.doubled
+      }
+    expect:
+      codes: [SG-Eval-001]
+  - id: core-2/derived-instances/007
+    clause: core-2#derived-slots-and-instances
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/instances.selm"
+    expr: 'model.instance("m.variety", "basmati")'
+    expect:
+      codes: [SG-Unresolved-014]
+  - id: core-2/derived-instances/008
+    clause: core-2#derived-slots-and-instances
+    kind: evaluate
+    input: |
+      use m from "fixtures/models/instances.selm"
+    expr: 'model.instance("m.variety", "indica").name'
+    expect:
+      value: indica

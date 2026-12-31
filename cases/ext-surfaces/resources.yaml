@@ -1,0 +1,132 @@
+# Selagraph Extension 2 — Resources and attachments: a resource, an
+# attachment, and their paths and identifiers.
+cases:
+  - id: ext-surfaces/resources/001
+    clause: ext-surfaces#a-resource
+    kind: read
+    input: |
+      resource grain-png {
+        path: "fixtures/include/clause6.sel"
+        media-type: "image/png"
+        description: "Rice grain"
+      }
+    expect:
+      node: resource
+      id: grain-png
+      slots:
+        path: fixtures/include/clause6.sel
+        media-type: image/png
+  - id: ext-surfaces/resources/002
+    clause: ext-surfaces#a-resource
+    kind: diagnose
+    input: |
+      resource grain-png {
+        path: "fixtures/include/clause6.sel"
+        media-type: "image/png"
+      }
+    expect:
+      codes: []
+  - id: ext-surfaces/resources/003
+    clause: ext-surfaces#a-resource
+    kind: diagnose
+    input: |
+      resource grain-png {
+        path: "img/grain.png"
+        media-type: "image/png"
+      }
+    expect:
+      codes: [SG-IO-003]
+  - id: ext-surfaces/resources/004
+    clause: ext-surfaces#a-resource
+    kind: diagnose
+    input: |
+      resource grain-png {
+        media-type: "image/png"
+      }
+    expect:
+      codes: [SG-IO-003]
+  - id: ext-surfaces/resources/005
+    clause: ext-surfaces#an-attachment
+    kind: read
+    input: |
+      {
+      type: attachment
+      id: att-1
+      path: "fixtures/data/rows.table"
+      description: "Measured moisture samples"
+      relationship: source
+      }
+    expect:
+      node: attachment
+      id: att-1
+      slots:
+        path: fixtures/data/rows.table
+        description: Measured moisture samples
+        relationship: source
+  - id: ext-surfaces/resources/006
+    clause: ext-surfaces#an-attachment
+    kind: diagnose
+    input: |
+      {
+      type: attachment
+      id: att-1
+      path: "fixtures/data/rows.table"
+      description: "Measured moisture samples"
+      relationship: source
+      }
+    expect:
+      codes: []
+  - id: ext-surfaces/resources/007
+    clause: ext-surfaces#an-attachment
+    kind: diagnose
+    input: |
+      {
+      type: attachment
+      id: att-1
+      path: "data/samples.csv"
+      description: "Measured moisture samples"
+      relationship: source
+      }
+    expect:
+      codes: [SG-IO-003]
+  - id: ext-surfaces/resources/008
+    clause: ext-surfaces#an-attachment
+    kind: diagnose
+    input: |
+      {
+      type: attachment
+      id: att-1
+      description: "Measured moisture samples"
+      }
+    expect:
+      codes: [SG-IO-003]
+  - id: ext-surfaces/resources/009
+    clause: ext-surfaces#a-resource
+    kind: diagnose
+    input: |
+      resource grain-png {
+        path: "fixtures/include/clause6.sel"
+      }
+
+      resource grain-png {
+        path: "fixtures/include/report.sel"
+      }
+    expect:
+      codes: [SG-Ref-004]
+  - id: ext-surfaces/resources/010
+    clause: ext-surfaces#an-attachment
+    kind: diagnose
+    input: |
+      {
+      type: attachment
+      id: att-1
+      path: "fixtures/include/clause6.sel"
+      }
+
+      {
+      type: attachment
+      id: att-1
+      path: "fixtures/include/report.sel"
+      }
+    expect:
+      codes: [SG-Ref-004]

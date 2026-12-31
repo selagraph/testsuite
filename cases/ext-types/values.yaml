@@ -1,0 +1,62 @@
+# Selagraph Extension 6 — Strictness; Equality; Conversions; the worked example.
+cases:
+  - id: ext-types/values/001
+    clause: ext-types#strictness
+    kind: evaluate
+    input: ""
+    expr: '"" ?? "default"'
+    expect:
+      value: ""
+  - id: ext-types/values/002
+    clause: ext-types#strictness
+    kind: evaluate
+    input: ""
+    expr: 0 ?? 1
+    expect:
+      value: 0
+  - id: ext-types/values/003
+    clause: ext-types#strictness
+    kind: evaluate
+    input: ""
+    expr: "[] ?? [1]"
+    expect:
+      value: []
+  - id: ext-types/values/004
+    clause: ext-types#strictness
+    kind: diagnose
+    input: ""
+    expr: if 1 then 2 else 3
+    expect:
+      codes: [SG-Type-010]
+  - id: ext-types/values/005
+    clause: ext-types#equality
+    kind: evaluate
+    input: ""
+    expr: '"text" == "text"'
+    expect:
+      value: true
+  - id: ext-types/values/006
+    clause: ext-types#numbers-and-quantities
+    kind: evaluate
+    input: ""
+    expr: 2.5 µg == 2.5 µg
+    expect:
+      value: true
+  - id: ext-types/values/007
+    clause: ext-types#the-value-algebra
+    kind: read
+    input: |
+      {
+      type: rice.sample
+      id: sample-1
+      mass: 2.5 ± 0.1 µg
+      moisture: 15 %
+      revdate: 2016-05-01
+      }
+    expect:
+      node: rice.sample
+      id: sample-1
+      slots:
+        mass: 2.5 ± 0.1 µg
+        moisture: 15 %
+        revdate: "2016-05-01"

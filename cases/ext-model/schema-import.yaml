@@ -1,0 +1,149 @@
+# Selagraph Extension 1 — Schema import: a JSON Schema or XML Schema is
+# imported as a model and described.
+cases:
+  - id: ext-model/schema-import/001
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.schema.json"
+    expr: model.describe("paddy.paddy").slots
+    expect:
+      value: [grain, mass, moisture, tags]
+  - id: ext-model/schema-import/002
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.schema.json"
+    expr: model.describe("paddy.paddy").slots |> count
+    expect:
+      value: 4
+  - id: ext-model/schema-import/003
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.schema.json"
+    expr: model.describe("paddy.paddy").slot-details.mass.pattern
+    expect:
+      value: ^[0-9]+(\.[0-9]+)? [a-z]+$
+  - id: ext-model/schema-import/004
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.schema.json"
+    expr: model.describe("paddy.paddy").slot-details.mass.required
+    expect:
+      value: true
+  - id: ext-model/schema-import/005
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.schema.json"
+    expr: model.describe("paddy.paddy").slot-details.moisture.required
+    expect:
+      value: true
+  - id: ext-model/schema-import/006
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.schema.json"
+    expr: model.describe("paddy.paddy").slot-details.grain.collection
+    expect:
+      value: false
+  - id: ext-model/schema-import/007
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.schema.json"
+    expr: model.describe("paddy.paddy").slot-details.tags.collection
+    expect:
+      value: true
+  - id: ext-model/schema-import/008
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.schema.json"
+    expr: model.describe("paddy.paddy-grain").slot-details.variety.required
+    expect:
+      value: true
+  - id: ext-model/schema-import/009
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.schema.json"
+    expr: model.describe("paddy.paddy").annotations |> count
+    expect:
+      value: 1
+  - id: ext-model/schema-import/010
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.schema.json"
+    expr: model.describe("paddy.paddy").annotations
+    expect:
+      value:
+        - "`additionalProperties: false` has no LML equivalent"
+  - id: ext-model/schema-import/011
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.xsd"
+    expr: model.describe("paddy.sample").slots
+    expect:
+      value: [code, grain, mass, moisture]
+  - id: ext-model/schema-import/012
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.xsd"
+    expr: model.describe("paddy.sample").slot-details.grain.collection
+    expect:
+      value: true
+  - id: ext-model/schema-import/013
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.xsd"
+    expr: model.describe("paddy.sample").slot-details.code.required
+    expect:
+      value: true
+  - id: ext-model/schema-import/014
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.xsd"
+    expr: model.describe("paddy.sample").slot-details.moisture.required
+    expect:
+      value: false
+  - id: ext-model/schema-import/015
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.xsd"
+    expr: model.describe("paddy.grain").slot-details.variety.required
+    expect:
+      value: true
+  - id: ext-model/schema-import/016
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.xsd"
+    expr: model.describe("paddy.sample").slot-details.mass.pattern
+    expect:
+      value: "[0-9]+(\\.[0-9]+)?( ± [0-9]+(\\.[0-9]+)?)? [^ ]+"
+  - id: ext-model/schema-import/017
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use choice from "schemas/oneof.schema.json"
+    expr: model.describe("choice.choice").annotations
+    expect:
+      value:
+        - the property `either` uses `oneOf`, which has no LML equivalent
+  - id: ext-model/schema-import/018
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use choice from "schemas/oneof.schema.json"
+    expr: model.describe("choice.choice").slots |> count
+    expect:
+      value: 1

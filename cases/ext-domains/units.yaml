@@ -76,3 +76,39 @@ cases:
     expr: model.describe("units.quantity").slots |> count
     expect:
       value: 5
+  - id: ext-domains/units/006
+    clause: ext-domains#units-and-quantities
+    kind: evaluate
+    input: ""
+    expr: 'convert(25 °C, to: "K")'
+    expect:
+      value: 298.15 K
+  - id: ext-domains/units/007
+    clause: ext-domains#units-and-quantities
+    kind: evaluate
+    input: ""
+    expr: 'convert(9.80665 m/s², to: "cm/s²")'
+    expect:
+      value: 980.665 cm/s²
+  - id: ext-domains/units/008
+    clause: ext-domains#units-and-quantities
+    kind: diagnose
+    input: ""
+    expr: 5 blorps
+    expect:
+      codes: [SG-Unresolved-004]
+  - id: ext-domains/units/009
+    clause: ext-domains#units-and-quantities
+    kind: evaluate
+    input: |
+      {
+      type: units.unit
+      symbol: blorp
+      name: blorp
+      dimension: mass
+      }
+
+      let a = 5 blorp
+    expr: a
+    expect:
+      value: 5 blorp

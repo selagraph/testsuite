@@ -1,0 +1,7 @@
+{
+  "title": "choice",
+  "type": "object",
+  "properties": {
+    "either": {"oneOf": [{"type": "string"}, {"type": "number"}]}
+  }
+}

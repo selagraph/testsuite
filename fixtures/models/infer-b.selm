@@ -1,0 +1,7 @@
+lml "1.0"
+
+models B {
+  class One {
+    attribute name, String
+  }
+}

@@ -1,0 +1,65 @@
+# Selagraph Core I — Include: the include construct, cross-document references
+# through an include alias.
+cases:
+  - id: core-1/include/001
+    clause: core-1#the-include-construct
+    kind: read
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      include "fixtures/include/clause6.sel"
+    expect:
+      node: iso-standard.section.clause
+      id: clause-6
+      title: Clause 6
+  - id: core-1/include/002
+    clause: core-1#the-include-construct
+    kind: read
+    input: |
+      include "fixtures/include/annex-a.sel" as annex-a
+    expect:
+      node: iso-standard.section.clause
+      id: annex-a#clause-7
+      title: Annex A clause
+  - id: core-1/include/003
+    clause: core-1#the-include-construct
+    kind: diagnose
+    input: |
+      include "fixtures/include/annex-a.sel" as annex-a
+
+      See { xref(#annex-a#clause-7) }.
+    expect:
+      codes: []
+  - id: core-1/include/004
+    clause: core-1#the-include-construct
+    kind: diagnose
+    input: |
+      include "fixtures/include/annex-a.sel" as annex-a
+
+      See { xref(#annex-a#clause-404) }.
+    expect:
+      codes: [SG-Ref-001]
+  - id: core-1/include/005
+    clause: core-1#the-include-construct
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      include "no-such-file.sel"
+    expect:
+      codes: [SG-IO-002]
+      preserved: no-such-file.sel
+  - id: core-1/include/006
+    clause: core-1#the-include-construct
+    kind: read
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      include "fixtures/include/sub/clause.sel"
+    expect:
+      node: m.sample
+      slots:
+        mass: 2.5 µg

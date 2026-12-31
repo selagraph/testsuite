@@ -1,0 +1,4 @@
+use m from "models/m.selm"
+
+type: m.sample
+mass: 2.5 µg
