@@ -1,0 +1,89 @@
+# Coverage policy of the Selagraph conformance suite.
+#
+# `tools/coverage.py --check` enforces these per-document minimums against the
+# coverage report (`traceability/coverage.yaml`). The thresholds are the
+# current baseline floors: a change that lowers a document below its floor
+# fails CI, and raising coverage means raising the floor in the same pull
+# request. Coverage is defined as:
+#
+#   clause_coverage        clauses with at least one case / clauses
+#   shall_coverage         SHALL statements whose clause has a case / SHALL statements
+#   shall_clause_coverage  SHALL-bearing clauses with a case / SHALL-bearing clauses
+#
+# Document-level `#conformance` clauses state the conformance requirements of
+# the whole document: every case of the suite exercises them, so they are
+# excluded from the per-clause targets (they stay in the crosswalk and the
+# report lists them as excluded).
+policy: selagraph-conformance-coverage
+version: 1
+excluded:
+  - suffix: "#conformance"
+    reason: >-
+      Document-level conformance requirements govern the whole document and
+      are exercised collectively by every case of the suite; no single case
+      names the clause.
+documents:
+  core-0:
+    clause_coverage: 0.29
+    shall_coverage: 1.0
+    shall_clause_coverage: 1.0
+  core-1:
+    clause_coverage: 0.20
+    shall_coverage: 0.17
+    shall_clause_coverage: 0.19
+  core-2:
+    clause_coverage: 0.36
+    shall_coverage: 0.42
+    shall_clause_coverage: 0.44
+  ext-model:
+    clause_coverage: 0.30
+    shall_coverage: 0.34
+    shall_clause_coverage: 0.37
+  ext-surfaces:
+    clause_coverage: 0.38
+    shall_coverage: 0.55
+    shall_clause_coverage: 0.56
+  ext-projections:
+    clause_coverage: 0.25
+    shall_coverage: 0.36
+    shall_clause_coverage: 0.41
+  ext-templates:
+    clause_coverage: 0.42
+    shall_coverage: 0.70
+    shall_clause_coverage: 0.68
+  ext-rules:
+    clause_coverage: 0.40
+    shall_coverage: 0.72
+    shall_clause_coverage: 0.66
+  ext-types:
+    clause_coverage: 0.43
+    shall_coverage: 0.60
+    shall_clause_coverage: 0.60
+  ext-security:
+    clause_coverage: 0.21
+    shall_coverage: 0.38
+    shall_clause_coverage: 0.36
+  ext-annotation:
+    clause_coverage: 0.44
+    shall_coverage: 0.68
+    shall_clause_coverage: 0.64
+  ext-domains:
+    clause_coverage: 0.30
+    shall_coverage: 0.48
+    shall_clause_coverage: 0.42
+  ext-change:
+    clause_coverage: 0.45
+    shall_coverage: 1.0
+    shall_clause_coverage: 1.0
+  ext-collection:
+    clause_coverage: 0.25
+    shall_coverage: 0.55
+    shall_clause_coverage: 0.50
+  r7:
+    clause_coverage: 0.05
+    shall_coverage: 1.0
+    shall_clause_coverage: 1.0
+  interchange:
+    clause_coverage: 0.19
+    shall_coverage: 0.37
+    shall_clause_coverage: 0.31

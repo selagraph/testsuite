@@ -59,3 +59,19 @@ cases:
     expect:
       text: |-
         {"type":"document","slots":{},"content":[{"type":"units.quantity","slots":{"surface":"asciiunits"},"content":["2.5 ± 0.1 µg"]}]}
+  - id: ext-surfaces/surfaces/005
+    clause: ext-surfaces#asciidoc-markdown-and-restructuredtext
+    kind: read
+    input: |
+      include "fixtures/include/guide.rst"
+    expect:
+      node: iso-standard.document
+      title: Guide
+  - id: ext-surfaces/surfaces/006
+    clause: ext-surfaces#asciidoc-markdown-and-restructuredtext
+    kind: read
+    input: |
+      include "fixtures/include/readme.md"
+    expect:
+      node: iso-standard.document
+      title: Readme

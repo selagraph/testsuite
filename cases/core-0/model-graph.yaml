@@ -143,3 +143,18 @@ cases:
     expect:
       node: iso-standard.section.scope
       id: scope
+  - id: core-0/model-graph/011
+    clause: core-0#interoperability-rules
+    kind: project
+    input: |
+      use relaton from "models/relaton/1.0.0/model.selm"
+
+      ~~ Scope
+      type: iso-standard.section.scope
+      id: scope
+
+      The scope.
+    target: jsonld
+    expect:
+      text: |-
+        {"@context":{"iso-standard":"https://www.selagraph.org/ns/iso-standard#","relaton":"https://www.selagraph.org/ns/relaton#"},"@type":"document","slots":{},"content":[{"@type":"use","slots":{},"content":["relaton from \"models/relaton/1.0.0/model.selm\""]},{"@type":"iso-standard:section.scope","@id":"scope","slots":{"depth":2.0,"title":"Scope"},"content":["The scope."]}]}

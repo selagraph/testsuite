@@ -69,3 +69,65 @@ cases:
       }
     expect:
       codes: [SG-Eval-003]
+  - id: ext-rules/rules/004
+    clause: ext-rules#the-rule-declaration
+    kind: evaluate
+    input: |
+      ~~ Normative
+      type: iso-standard.section.clause
+      obligation: normative
+
+      rule notes {
+        for s in sections {
+          if s.obligation == "normative" {
+            {
+            type: note
+
+            This clause is normative.
+            }
+          }
+        }
+      }
+    expect:
+      node: note
+  - id: ext-rules/rules/005
+    clause: ext-rules#selection-and-splice
+    kind: evaluate
+    input: |
+      ~~ Normative
+      type: iso-standard.section.clause
+      obligation: normative
+
+      rule normative-clauses {
+        for s in sections[? type ~= "*.clause" and obligation == "normative"] {
+          { type: note | a normative clause }
+        }
+      }
+    expect:
+      node: note
+  - id: ext-rules/rules/006
+    clause: ext-rules#order-and-recursion
+    kind: evaluate
+    input: |
+      let current: nil
+
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      ~~~ Clause
+      type: iso-standard.section.clause
+
+      rule walk {
+        for current in (if current == nil then sections else current.sections) {
+          {
+          type: outline.entry
+          title: { current.title }
+          }
+
+          rule walk
+        }
+      }
+    expect:
+      node: outline.entry
+      slots:
+        title: Scope

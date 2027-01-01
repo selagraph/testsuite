@@ -44,3 +44,61 @@ cases:
     expr: loop(1)
     expect:
       codes: [SG-Eval-003]
+  - id: core-2/templates/005
+    clause: core-2#the-template-declaration
+    kind: evaluate
+    input: |
+      template note(text: string, kind: string = "note") -> demo.note {
+        text: text
+        kind: kind
+      }
+
+      { note("hello") }
+    expect:
+      node: demo.note
+      slots:
+        text: hello
+        kind: note
+  - id: core-2/templates/006
+    clause: core-2#template-calls
+    kind: evaluate
+    input: |
+      template callout(kind: string, body: content) -> demo.admonition {
+        kind: kind
+        body: body
+      }
+
+      { callout("warning") { Do not exceed the stated dose. } }
+    expect:
+      node: demo.admonition
+      slots:
+        kind: warning
+        body: Do not exceed the stated dose.
+  - id: core-2/templates/007
+    clause: core-2#type-checking-of-calls
+    kind: diagnose
+    input: |
+      template note(text: string) -> demo.note {
+        text: text
+      }
+    expr: 'note("hello", "extra")'
+    expect:
+      codes: [SG-Type-011]
+  - id: core-2/templates/008
+    clause: core-2#type-checking-of-calls
+    kind: diagnose
+    input: |
+      use profile from "models/profile/1.0.0/model.selm"
+
+      template profile-bad(s: profile.sample) -> profile.entry {
+        nosuch: s.mass
+      }
+
+      {
+      type: profile.sample
+      id: s1
+      mass: 2.5 µg
+      }
+    expr: profile-bad(#s1)
+    expect:
+      codes: [SG-Type-012]
