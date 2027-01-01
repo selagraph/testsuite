@@ -7,7 +7,7 @@ The per-runtime conformance matrix of the Selagraph conformance suite (R8). Gene
 - Suite: `selagraph-conformance` (edition 5)
 - Cases: 686
 - Class sizes: `reader` 25, `evaluator` 54, `validator` 131, `projector` 197, `engine` 686
-- Suite digest: `sha3-256:6024a01f42de3f4d5f90a42ec17484bc144b740b1fdbe8638a11d1eb1e281319`
+- Suite digest: `sha3-256:538b1cfd5fb58825b3fcb1b9ae6832814afa254cfe711b9e5bf79dbed9736845`
 - Updated: 2027-01-01
 
 | Runtime | Kind | Runtime version | Engine version | Recorded | `reader` | `evaluator` | `validator` | `projector` | `engine` | Status |

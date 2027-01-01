@@ -6,7 +6,7 @@ schema: 1
 suite:
   name: selagraph-conformance
   edition: 5
-  digest: sha3-256:6024a01f42de3f4d5f90a42ec17484bc144b740b1fdbe8638a11d1eb1e281319
+  digest: sha3-256:538b1cfd5fb58825b3fcb1b9ae6832814afa254cfe711b9e5bf79dbed9736845
   cases: 686
   classes:
     reader: 25
