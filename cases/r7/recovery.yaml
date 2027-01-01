@@ -30,3 +30,47 @@ cases:
       nodes:
         - iso-standard.section.scope
         - iso-standard.section.clause
+  - id: r7/recovery/003
+    clause: r7#recovery-boundaries
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      The span {{{ is never closed.
+
+      This line is fine.
+    expect:
+      codes: [SG-Lex-007]
+      nodes:
+        - iso-standard.section.scope
+  - id: r7/recovery/004
+    clause: r7#recovery-boundaries
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      1st: value
+      title: Scope
+
+      Body.
+    expect:
+      codes: [SG-Lex-005]
+      nodes:
+        - iso-standard.section.scope
+  - id: r7/recovery/005
+    clause: r7#recovery-boundaries
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+
+      The mass{ type: footnote, bad | determined as in ISO 712 }.
+
+      This line is fine.
+    expect:
+      codes: [SG-Lex-005]
+      nodes:
+        - iso-standard.section.scope
+      preserved: "{ type: footnote, bad | determined as in ISO 712 }"

@@ -16,7 +16,11 @@ fixtures (every input/canonical pair canonicalizes to the expected bytes and
 is a fixed point; every valid profile manifest matches the mirrored profile
 model; every instance typed with a mirrored profile class names a class and
 attributes the model declares; every malformed or mismatched manifest is
-diagnosed with its expected code), and the sample corpus recursively (every sample is non-empty and every
+diagnosed with its expected code), and the clause/SHALL traceability crosswalk
+(every case names a clause of the locked crosswalk `traceability/clauses.yaml`,
+every SHALL statement of `traceability/shall.yaml` belongs to a clause, every
+alias resolves, and with `--docs <path>` the crosswalk is fresh against the
+specification sources), and the sample corpus recursively (every sample is non-empty and every
 YAML, JSON and XML sample parses).
 
 Exit status is 0 when the suite is well-formed and 1 otherwise.
@@ -27,6 +31,7 @@ canonical LML and profile interchange class is the canonical LML interchange
 program (selagraph/selagraph#38, selagraph/testsuite#17).
 """
 
+import argparse
 import hashlib
 import json
 import re
@@ -39,8 +44,12 @@ from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import canonical_lml  # noqa: E402
+import clauses as clauses_tool  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+TRACEABILITY = ROOT / "traceability"
+CLAUSES_INDEX = TRACEABILITY / "clauses.yaml"
+SHALL_INDEX = TRACEABILITY / "shall.yaml"
 
 READ_KEYS = ("node", "title", "depth", "id", "locale", "slots", "inlines")
 
@@ -437,7 +446,153 @@ def validate_interchange(problems, referenced, profile_refs):
     return pairs
 
 
-def main() -> int:
+def validate_traceability(problems, manifest, docs=None):
+    """Validate the locked clause/SHALL crosswalk and return the clause ids.
+
+    Every case's clause must name a clause of `traceability/clauses.yaml`,
+    every SHALL statement must belong to one of those clauses, every alias
+    must resolve to a heading, and when `docs` (a selagraph/docs checkout) is
+    given the crosswalk must be fresh against its sources.
+    """
+    clause_ids: set[str] = set()
+    if not CLAUSES_INDEX.is_file():
+        problems.append("traceability/clauses.yaml: the clause crosswalk is missing")
+        return clause_ids
+    data = yaml.safe_load(CLAUSES_INDEX.read_text()) or {}
+    if data.get("suite") != manifest.get("suite"):
+        problems.append(
+            "traceability/clauses.yaml: suite name does not match manifest.yaml"
+        )
+    if data.get("edition") != manifest.get("edition"):
+        problems.append(
+            "traceability/clauses.yaml: edition does not match manifest.yaml"
+        )
+    index_documents = data.get("documents") or {}
+    for document in manifest.get("documents", []):
+        if document not in index_documents:
+            problems.append(
+                f"traceability/clauses.yaml: no clauses for manifest document {document}"
+            )
+    for document, meta in index_documents.items():
+        if document not in manifest.get("documents", []):
+            problems.append(
+                f"traceability/clauses.yaml: document {document} is not in manifest.yaml"
+            )
+        source = (meta or {}).get("source")
+        if not isinstance(source, str) or not source.startswith("sources/"):
+            problems.append(
+                f"traceability/clauses.yaml: {document} has no sources/ path"
+            )
+        for entry in (meta or {}).get("clauses", []):
+            clause = entry.get("id")
+            if not isinstance(clause, str) or not clause.startswith(f"{document}#"):
+                problems.append(
+                    f"traceability/clauses.yaml: clause id {clause!r} does not name {document}"
+                )
+                continue
+            if clause in clause_ids:
+                problems.append(f"traceability/clauses.yaml: duplicate clause {clause}")
+            clause_ids.add(clause)
+            if not isinstance(entry.get("title"), str) or not entry["title"]:
+                problems.append(
+                    f"traceability/clauses.yaml: clause {clause} has no title"
+                )
+            if not isinstance(entry.get("level"), int) or not 2 <= entry["level"] <= 7:
+                problems.append(
+                    f"traceability/clauses.yaml: clause {clause} has a bad level"
+                )
+            if not isinstance(entry.get("line"), int) or entry["line"] < 1:
+                problems.append(
+                    f"traceability/clauses.yaml: clause {clause} has a bad line"
+                )
+    if not SHALL_INDEX.is_file():
+        problems.append("traceability/shall.yaml: the SHALL crosswalk is missing")
+    else:
+        shall = yaml.safe_load(SHALL_INDEX.read_text()) or {}
+        if shall.get("suite") != manifest.get("suite"):
+            problems.append(
+                "traceability/shall.yaml: suite name does not match manifest.yaml"
+            )
+        if shall.get("edition") != manifest.get("edition"):
+            problems.append(
+                "traceability/shall.yaml: edition does not match manifest.yaml"
+            )
+        statements = shall.get("statements", [])
+        if shall.get("total") != len(statements):
+            problems.append(
+                "traceability/shall.yaml: `total` does not match the statement count"
+            )
+        statement_ids: set[str] = set()
+        for statement in statements:
+            statement_id = statement.get("id", "")
+            clause = statement.get("clause", "")
+            document = statement.get("document", "")
+            if statement_id in statement_ids:
+                problems.append(
+                    f"traceability/shall.yaml: duplicate statement id {statement_id}"
+                )
+            statement_ids.add(statement_id)
+            if not statement_id.startswith(f"{clause}#shall-"):
+                problems.append(
+                    f"traceability/shall.yaml: statement id {statement_id!r} does not name {clause}"
+                )
+            if clause not in clause_ids:
+                problems.append(
+                    f"traceability/shall.yaml: statement {statement_id} names unknown clause {clause}"
+                )
+            if clause.split("#", 1)[0] != document:
+                problems.append(
+                    f"traceability/shall.yaml: statement {statement_id} names document {document!r}"
+                )
+            text = statement.get("text", "")
+            if not isinstance(text, str) or not text.strip() or "SHALL" not in text:
+                problems.append(
+                    f"traceability/shall.yaml: statement {statement_id} has no SHALL text"
+                )
+            if not isinstance(statement.get("line"), int):
+                problems.append(
+                    f"traceability/shall.yaml: statement {statement_id} has no line"
+                )
+    try:
+        _, aliases = clauses_tool.load_aliases()
+    except clauses_tool.CrosswalkError as error:
+        problems.append(str(error))
+    else:
+        for (document, _), suffix in aliases.items():
+            clause = f"{document}#{suffix}"
+            if clause not in clause_ids:
+                problems.append(
+                    f"traceability/aliases.yaml: alias {clause} resolves to no heading"
+                )
+    if docs is not None:
+        try:
+            commit = clauses_tool.committed_commit(CLAUSES_INDEX)
+            expected_clauses, expected_shall = clauses_tool.build(Path(docs), commit)
+        except clauses_tool.CrosswalkError as error:
+            problems.append(f"traceability: {error}")
+        else:
+            for path, expected in (
+                (CLAUSES_INDEX, expected_clauses),
+                (SHALL_INDEX, expected_shall),
+            ):
+                if not path.is_file() or path.read_text() != expected:
+                    problems.append(
+                        f"{path.relative_to(ROOT)}: stale against the docs sources "
+                        f"({docs}); regenerate with "
+                        "`python3 tools/clauses.py generate --docs <path>`"
+                    )
+    return clause_ids
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--docs",
+        type=Path,
+        default=None,
+        help="the selagraph/docs checkout to verify the clause crosswalk against",
+    )
+    args = parser.parse_args(argv)
     problems = []
     manifest = yaml.safe_load((ROOT / "manifest.yaml").read_text()) or {}
     documents = manifest.get("documents", [])
@@ -447,6 +602,7 @@ def main() -> int:
         problems.append("manifest.yaml: no `edition`")
     if not documents:
         problems.append("manifest.yaml: no `documents`")
+    clause_ids = validate_traceability(problems, manifest, args.docs)
     schema = json.loads((ROOT / "schema" / "case.schema.json").read_text())
     validator = Draft202012Validator(schema)
     ids = set()
@@ -478,6 +634,11 @@ def main() -> int:
             if not str(case.get("clause", "")).startswith(f"{document}#"):
                 problems.append(
                     f"{relative}: clause {case.get('clause')} does not name {document}"
+                )
+            elif clause_ids and case.get("clause") not in clause_ids:
+                problems.append(
+                    f"{relative}: clause {case.get('clause')} is not a clause of the "
+                    "specification series (traceability/clauses.yaml)"
                 )
             covered.add(document)
             for name in case.get("schemas", []):

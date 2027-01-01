@@ -1,0 +1,66 @@
+# The per-runtime conformance matrix of the Selagraph conformance suite.
+# Source of matrix/matrix.md and matrix/matrix.json; generated and
+# validated by tools/matrix.py. See matrix/README.md for how a runtime
+# records a result against the current suite.
+schema: 1
+suite:
+  name: selagraph-conformance
+  edition: 5
+  digest: sha3-256:668d8e21bfd45bd7f65b2fac9d77deabb2c5edd87634ad61e74dceec78d27e93
+  cases: 527
+  classes:
+    reader: 25
+    evaluator: 49
+    validator: 114
+    projector: 151
+    engine: 527
+updated: '2027-01-01'
+runtimes:
+- name: selagraph-rs
+  repository: selagraph/selagraph-rs
+  kind: engine
+  runtime_version: 0.0.19
+  engine_version: 0.0.19
+  recorded: '2027-01-01'
+  source: local build of selagraph/selagraph-rs 0.0.19 (origin/main 26e3028); `selagraph test --conformance testsuite --class <class>` for every class
+  status: pass
+  classes:
+    reader:
+      passed: 25
+      failed: 0
+    evaluator:
+      passed: 49
+      failed: 0
+    validator:
+      passed: 114
+      failed: 0
+    projector:
+      passed: 151
+      failed: 0
+    engine:
+      passed: 527
+      failed: 0
+- name: selagraph-py
+  repository: selagraph/selagraph-py
+  kind: binding
+  runtime_version: 0.0.7
+  engine_version: 0.0.19
+  recorded: '2027-01-01'
+  status: pass
+  classes:
+    reader:
+      passed: 25
+      failed: 0
+    evaluator:
+      passed: 49
+      failed: 0
+    validator:
+      passed: 114
+      failed: 0
+    projector:
+      passed: 151
+      failed: 0
+    engine:
+      passed: 527
+      failed: 0
+  source: local run of selagraph-py 0.0.7 bound to selagraph-ffi 0.0.19; selagraph.test(testsuite) -> ok true, 527 passed, 0 failed

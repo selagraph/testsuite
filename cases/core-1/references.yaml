@@ -7,3 +7,79 @@ cases:
       See { xref(#no-such-anchor) }.
     expect:
       codes: [SG-Ref-001]
+  - id: core-1/references/002
+    clause: core-1#references
+    kind: evaluate
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+      id: clause-1
+      title: Scope
+    expr: '#clause-1.title'
+    expect:
+      value: Scope
+  - id: core-1/references/003
+    clause: core-1#references
+    kind: evaluate
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+      id: clause-7
+
+      ~~ Terms
+      type: iso-standard.section.terms
+      title: = #clause-7.title
+    expect:
+      node: iso-standard.section.terms
+      slots:
+        title: Scope
+  - id: core-1/references/004
+    clause: core-1#cross-references
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+      id: clause-7
+
+      See { xref(#clause-7) }.
+      See { xref(#clause-7, locality: "clause 4") }.
+      See { xref(#clause-7, style: short) }.
+    expect:
+      codes: []
+  - id: core-1/references/005
+    clause: core-1#identifiers
+    kind: diagnose
+    input: |
+      {
+      type: rice.note
+      id: note-1
+      }
+
+      {
+      type: rice.note
+      id: note-1
+      }
+    expect:
+      codes: [SG-Ref-003]
+  - id: core-1/references/006
+    clause: core-1#identifiers
+    kind: read
+    input: |
+      [[clause-7]]
+      ~~ Test report
+      type: iso-standard.section.clause
+
+      Body.
+    expect:
+      node: iso-standard.section.clause
+      id: clause-7
+      title: Test report
+  - id: core-1/references/007
+    clause: core-1#references
+    kind: diagnose
+    input: |
+      ~~ Scope
+      type: iso-standard.section.scope
+    expr: '#no-such-anchor'
+    expect:
+      codes: [SG-Ref-001]

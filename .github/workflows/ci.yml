@@ -1,6 +1,9 @@
 # The gate of the suite itself: every case is well-formed before any runtime
-# runs it. A runtime's CI runs tools/validate.py too, so this is the first
-# line, not the only one.
+# runs it, every case names a clause of the locked crosswalk, the coverage
+# report and the per-runtime conformance matrix are current and within their
+# targets, and the crosswalk is fresh against the specification sources.
+# A runtime's CI runs tools/validate.py too, so this is the first line, not
+# the only one.
 name: CI
 
 on:
@@ -30,3 +33,35 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml jsonschema
       - run: python3 tools/validate.py
+      - run: python3 tools/coverage.py --check
+      - run: python3 tools/matrix.py check
+      - run: python3 -m unittest discover -s tests -p "test_*.py"
+      - name: Upload the conformance matrix artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: conformance-matrix
+          path: |
+            matrix/matrix.yaml
+            matrix/matrix.md
+            matrix/matrix.json
+            matrix/matrix.schema.json
+          if-no-files-found: error
+
+  docs-crosswalk:
+    name: Clause crosswalk against the docs sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the specification sources
+        uses: actions/checkout@v4
+        with:
+          repository: selagraph/docs
+          path: docs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml jsonschema
+      - name: Check the clause crosswalk is fresh against docs
+        run: python3 tools/clauses.py check --docs docs
+      - name: Validate the suite against the docs crosswalk
+        run: python3 tools/validate.py --docs docs

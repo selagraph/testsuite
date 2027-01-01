@@ -1,0 +1,53 @@
+# Clause crosswalk aliases for the Selagraph conformance suite.
+#
+# Generated clause identifiers (`<document>#<heading-slug>`) are the slug of
+# the heading of the specification source. A few clauses are identified by a
+# shorter, stable test-clause name, and the `interchange` conformance class
+# (Extension 12) lives in the `ext-interchange` source document. This file is
+# the curated mapping between a case clause identifier and the specification
+# heading it tests; `tools/clauses.py` resolves each alias to the heading's
+# title, level, line and SHALL statements.
+#
+# `documents` maps a suite document name to its specification source relative
+# to the docs repository root (default: `sources/<document>/document.adoc`).
+# `aliases` maps `<document>#<clause>` to the heading slug (or title) of that
+# document. Every alias must resolve to an existing heading; the validator
+# fails otherwise.
+documents:
+  interchange:
+    source: sources/ext-interchange/document.adoc
+
+aliases:
+  # Core I: clauses whose case identifier is a stable short name.
+  - clause: core-1#heading
+    heading: headings
+  - clause: core-1#title-delegation
+    heading: title-delegation-to-a-region
+  - clause: core-1#expression-value
+    heading: expression-values
+  - clause: core-1#locale
+    heading: locale-and-localized-values
+  - clause: core-1#indexes
+    heading: paths-and-axes
+  - clause: core-1#nesting-style
+    heading: nesting-styles
+  - clause: core-1#text-block
+    heading: text-blocks
+
+  # Extension 12 (the `interchange` conformance class): the clause identifiers
+  # of the interchange cases name the contract's subjects, not the heading
+  # slugs of the source document.
+  - clause: interchange#core-lml
+    heading: the-constructs-of-canonical-lml
+  - clause: interchange#canonical-form
+    heading: the-fixed-point
+  - clause: interchange#selm-profile
+    heading: the-selagraph-profile-selm
+  - clause: interchange#primmel-profile
+    heading: the-primmel-profile
+  - clause: interchange#mixed-profile
+    heading: declaring-a-profile-in-a-document
+  - clause: interchange#unknown-profile
+    heading: preservation-of-a-foreign-profile
+  - clause: interchange#profile-manifest
+    heading: the-profile-class

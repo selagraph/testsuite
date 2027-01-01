@@ -58,29 +58,56 @@ it — as a git submodule at `testsuite/`, read by its runner.
   `SG-Schema-002`).
 - `fixtures/` — the files cases name relative to the suite root: `include/`
   (included documents, an include cycle, an included document with its own
-  model, a CHAM text and an AsciiDoc document), `data/` (data files in YAML,
-  JSON, TOML, LML, XML and table format), `models/` (fixture models for
+  model, a CHAM text, an AsciiDoc document, `guide.rst` and `readme.md` for
+  the reStructuredText and Markdown document surfaces), `data/` (data files in
+  YAML, JSON, TOML, LML, XML and table format), `models/` (fixture models for
   derived slots, named instances, transforms, deprecation, match
   exhaustiveness, references and a domain annotation profile), and
   `interchange/` (canonical LML core documents and their canonical expected
   forms, the `selm` and `primmel` profile manifests, malformed and mismatched
   manifests, and `PROVENANCE.md` recording sources and licensing).
+- `traceability/` — the clause/SHALL traceability lock and coverage:
+  `aliases.yaml` (curated clause-to-heading aliases and the `interchange`
+  source map), `clauses.yaml` (generated crosswalk: every clause of every
+  document with title, level and source line), `shall.yaml` (every SHALL
+  statement with its clause, line and text), `coverage-policy.yaml` (the
+  per-document coverage targets), and the generated `coverage.yaml` and
+  `coverage.md` report (clause/SHALL-to-case map, uncovered clauses and SHALL
+  statements).
+- `matrix/` — the per-runtime conformance matrix: `matrix.yaml` (source:
+  suite digest, class sizes, each runtime's engine version and pass/fail
+  counts per R8 class), `matrix.schema.json`, the generated `matrix.md` page
+  and `matrix.json` page data, and `README.md` documenting how runtimes
+  record a result.
 - `tools/validate.py` — the gate: every case is well-formed before any runtime
   runs it. It checks the manifest and that every manifest document has cases,
   every case against the schema, identifier uniqueness and prefix, the
-  expectation each kind requires (`codes` on diagnose, `text` or `value` on
-  project, `node` or `inlines` on read, `value`/`values`/a read expectation on
-  evaluate, `base` on a `diff` projection, `text` or `file` with `fixed_point`
-  on canonical), the schemas a case names, the fixtures a case names and every
-  fixture's parse, the model index checksums and coverage (and, for a profile
-  model, the canonical LML manifest, reserved namespace, licence and
-  provenance), the canonical LML interchange fixtures (canonicalizing each
-  input to its expected bytes and verifying the fixed point, the valid
-  manifests against the mirrored profile models, and the malformed and
-  mismatched manifests against their diagnostics), and the sample corpus
-  recursively (every sample is non-empty and every YAML, JSON and XML sample
-  parses). `tools/canonical_lml.py` implements the canonical LML parser,
-  renderer and profile manifest checks the gate uses.
+  clause/SHALL crosswalk (every case clause resolves in
+  `traceability/clauses.yaml`, every SHALL statement belongs to a clause,
+  every alias resolves, and with `--docs <path>` the crosswalk is fresh
+  against the specification sources), the expectation each kind requires
+  (`codes` on diagnose, `text` or `value` on project, `node` or `inlines` on
+  read, `value`/`values`/a read expectation on evaluate, `base` on a `diff`
+  projection, `text` or `file` with `fixed_point` on canonical), the schemas
+  a case names, the fixtures a case names and every fixture's parse, the
+  model index checksums and coverage (and, for a profile model, the canonical
+  LML manifest, reserved namespace, licence and provenance), the canonical
+  LML interchange fixtures (canonicalizing each input to its expected bytes
+  and verifying the fixed point, the valid manifests against the mirrored
+  profile models, and the malformed and mismatched manifests against their
+  diagnostics), and the sample corpus recursively (every sample is non-empty
+  and every YAML, JSON and XML sample parses). `tools/canonical_lml.py`
+  implements the canonical LML parser, renderer and profile manifest checks
+  the gate uses.
+- `tools/clauses.py` — generates and checks the clause/SHALL crosswalk from
+  a selagraph/docs checkout (`generate --docs <path>`, `check --docs <path>`).
+- `tools/coverage.py` — generates the coverage report and enforces the
+  per-document targets (`--check`).
+- `tools/matrix.py` — validates the conformance matrix, records a runtime
+  result (`record ... --result <file>`) and renders the page data
+  (`render`).
+- `tests/test_tools.py` — unit tests for the traceability, coverage and matrix
+  tools.
 
 ## A case
 
@@ -173,12 +200,67 @@ byte-for-byte the manifests of the profile model packages published by
 
 ```sh
 pip install pyyaml jsonschema
-python3 tools/validate.py
+python3 tools/validate.py                      # case schema, fixtures, models, crosswalk
+python3 tools/validate.py --docs ../docs       # also: crosswalk is fresh against docs
+python3 tools/coverage.py --check              # coverage report current and within targets
+python3 tools/matrix.py check                  # conformance matrix current
+python3 -m unittest discover -s tests -p "test_*.py"
+python3 tools/clauses.py check --docs ../docs  # crosswalk stale check
 ```
 
-The CI of this repository runs the validator and the spell check; a runtime's
-CI runs the validator again and then its runner (`selagraph test --conformance
-testsuite/`, Selagraph G5). A malformed case never reaches an engine.
+The CI of this repository runs the validator, the coverage gate, the matrix
+check and the tool tests, uploads the conformance matrix as the
+`conformance-matrix` artifact, and checks out `selagraph/docs` to check that
+the clause crosswalk is fresh (a renamed, added or removed clause or a
+changed SHALL statement fails CI until the crosswalk is regenerated). A
+runtime's CI runs `tools/validate.py` again and then its runner (`selagraph
+test --conformance testsuite/`, Selagraph G5). A malformed case never reaches
+an engine.
+
+## Traceability and coverage
+
+`traceability/clauses.yaml` is the clause crosswalk generated from the
+specification sources: every clause of every document with its title, heading
+level and source line. `traceability/shall.yaml` is the SHALL statement
+ledger: every SHALL statement with its clause, source line and text (a
+statement in a `Purpose`, `Syntax`, `Notes` or `Implementation notes`
+subsection belongs to its enclosing clause; front matter, terms, normative
+references and the bibliography are not clauses). `traceability/aliases.yaml`
+maps the stable short clause identifiers (`core-1#heading`,
+`core-1#title-delegation`, ...) and the Extension 12 `interchange` class to
+their headings.
+
+`tools/coverage.py` joins the crosswalk with the cases: it maps every clause
+to its cases and SHALL statements, lists the uncovered clauses, SHALL-bearing
+clauses and SHALL statements, and computes per-document clause coverage
+(clauses with a case / clauses), SHALL coverage (SHALL statements whose
+clause has a case / SHALL statements) and SHALL-clause coverage. The
+per-document minimums are in `traceability/coverage-policy.yaml`; document-level
+`#conformance` clauses are excluded because every case exercises them
+collectively. `tools/coverage.py --check` fails when a document falls below
+its target or the generated report is stale.
+
+## Conformance matrix
+
+`matrix/matrix.yaml` is the published per-runtime conformance matrix:
+`matrix/matrix.md` (the human-readable page) and `matrix/matrix.json` (page
+data) are generated from it. It records the suite digest and case/class
+counts (reader, evaluator, validator, projector, engine) and, for each
+runtime, its engine version, recorded date, status and pass/fail counts per
+class. Runtimes record a run from their repository after CI is green:
+
+```sh
+python3 tools/matrix.py record --name selagraph-py \
+  --repository selagraph/selagraph-py --kind binding \
+  --runtime-version 0.0.7 --engine-version 0.0.19 \
+  --source "CI run <url>" --result conformance-result.json
+```
+
+`--result` accepts JSON class counts, a binding's `{passed, failed}` result, or
+the text output of `selagraph test --conformance`. See `matrix/README.md` for
+the full procedure and the refresh triggers (a case change alters the suite
+digest and class sizes, so the check fails until the matrix is refreshed; a
+runtime release records a new row).
 
 ## Adding a case
 
@@ -191,7 +273,8 @@ testsuite/`, Selagraph G5). A malformed case never reaches an engine.
 
 ## Status
 
-508 cases across all 16 documents of the manifest: Core 0 (the model graph,
+527 cases across all 16 documents of the manifest (reader 25, evaluator 49,
+validator 114, projector 151, engine 527 cumulative class sizes): Core 0 (the model graph,
 expressions, rules and derivation, projection and model-to-text programming),
 Core I (headings and title delegation, the value forms, inline constructs and
 interpolation, predicates, indexes and `match`, locale, references and include),
@@ -231,6 +314,15 @@ constraint violations, and report their declarations through `model.describe`
 and JSON-LD, and the `interchange` class (23 cases: canonical LML core and
 fixed-point fixtures, the `selm` and `primmel` profile documents, the
 mixed-profile document, unknown-profile preservation and refusal, and
-malformed and mismatched profile manifests). The generator from the identified
-examples of the specifications is tracked in selagraph/docs#12; the runner in
-selagraph/selagraph#21.
+malformed and mismatched profile manifests). The suite also covers the sparse
+areas with new cases: Core I references and identifiers (cross-references,
+reference paths, duplicate identifiers, anchor lines), R7 recovery (triple
+braced spans, invalid declaration keys, malformed inline constructs, recovery
+after each), Extension 5 rules (guards, selection and splice, terminating
+recursion), Core II templates (defaults, block parameters, surplus arguments,
+undeclared named slots), Core 0 interoperability rules (JSON-LD projection)
+and the reStructuredText and Markdown document surfaces. The generator from
+the identified examples of the specifications is tracked in selagraph/docs#12;
+the runner in selagraph/selagraph#21. The clause/SHALL traceability lock,
+coverage gate, per-runtime conformance matrix and their tools are described
+above.
