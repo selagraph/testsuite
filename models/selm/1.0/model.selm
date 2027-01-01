@@ -126,6 +126,11 @@ models Selm version "1.0" {
 
     attribute attributes, String
 
+    attribute acyclic {
+      type String
+      cardinality 0..n
+    }
+
     attribute description, String
 
     attribute since, String
