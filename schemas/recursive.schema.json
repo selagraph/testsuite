@@ -1,0 +1,9 @@
+{
+  "title": "recursive",
+  "type": "object",
+  "$recursiveAnchor": true,
+  "properties": {
+    "child": {"$recursiveRef": "#"},
+    "label": {"type": "string"}
+  }
+}

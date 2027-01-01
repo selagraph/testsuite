@@ -1,0 +1,27 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rice: <https://example.org/rice#> .
+
+<https://example.org/rice> a owl:Ontology ;
+  rdfs:label "Rice ontology" .
+
+rice:Sample a owl:Class ;
+  rdfs:label "Sample" ;
+  rdfs:comment "A rice sample." ;
+  rdfs:subClassOf rice:Grain .
+rice:Grain a owl:Class ;
+  rdfs:label "Grain" .
+rice:Grade a owl:Class ;
+  rdfs:label "Grade" .
+rice:mass a owl:DatatypeProperty ;
+  rdfs:label "mass" ;
+  rdfs:domain rice:Sample ;
+  rdfs:range xsd:decimal .
+rice:hasGrade a owl:ObjectProperty ;
+  rdfs:label "has grade" ;
+  rdfs:domain rice:Sample ;
+  rdfs:range rice:Grade .
+rice:sample1 a owl:NamedIndividual, rice:Sample ;
+  rdfs:label "Sample 1" .

@@ -103,3 +103,235 @@ cases:
         moisture: 3 ug
         grain.variety: IR64
         tags: [paddy]
+  # RELAX NG, EXPRESS and UML/XMI imported models validate their instances.
+  - id: core-2/schema-import/009
+    clause: core-2#schema-import
+    kind: diagnose
+    input: |
+      use paddy from "schemas/paddy.rng"
+
+      {
+      type: paddy.paddy
+      mass: 2.5
+      moisture: 14
+      }
+    expect:
+      codes: [SG-Type-002]
+  - id: core-2/schema-import/010
+    clause: core-2#schema-import
+    kind: read
+    input: |
+      use paddy from "schemas/paddy.rng"
+
+      {
+      type: paddy.paddy
+      id: p1
+      code: P1
+      mass: 2.5
+      moisture: 14
+      grain { variety: IR64 }
+      note: ok
+      }
+    expect:
+      node: paddy.paddy
+      id: p1
+      slots:
+        code: P1
+        mass: 2.5
+        moisture: 14
+        grain.variety: IR64
+        note: ok
+  - id: core-2/schema-import/011
+    clause: core-2#schema-import
+    kind: read
+    input: |
+      use paddy from "schemas/paddy.rnc"
+
+      {
+      type: paddy.paddy
+      id: p1
+      code: P1
+      mass: 2.5
+      grain { variety: IR64 }
+      note: ok
+      }
+    expect:
+      node: paddy.paddy
+      id: p1
+      slots:
+        code: P1
+        mass: 2.5
+        grain.variety: IR64
+        note: ok
+  - id: core-2/schema-import/012
+    clause: core-2#schema-import
+    kind: diagnose
+    input: |
+      use paddy from "schemas/paddy.exp"
+
+      {
+      type: paddy.paddy
+      code: P1
+      mass: 2.5
+      pick: x
+      }
+    expect:
+      codes: [SG-Type-002]
+  - id: core-2/schema-import/013
+    clause: core-2#schema-import
+    kind: diagnose
+    input: |
+      use paddy from "schemas/paddy.exp"
+
+      {
+      type: paddy.paddy
+      code: P1
+      mass: 2.5
+      colour: blue
+      pick: x
+      }
+    expect:
+      codes: [SG-Type-004]
+  - id: core-2/schema-import/014
+    clause: core-2#schema-import
+    kind: read
+    input: |
+      use paddy from "schemas/paddy.exp"
+
+      {
+      type: paddy.paddy
+      id: p1
+      code: P1
+      mass: 2.5
+      colour: red
+      pick: x
+      tags: [a, b]
+      }
+    expect:
+      node: paddy.paddy
+      id: p1
+      slots:
+        code: P1
+        mass: 2.5
+        colour: red
+        pick: x
+        tags: [a, b]
+  - id: core-2/schema-import/015
+    clause: core-2#schema-import
+    kind: read
+    input: |
+      use paddy from "schemas/paddy.xmi"
+
+      {
+      type: paddy.paddy
+      id: p1
+      mass {
+        type: paddy.quantity
+        value: 2.5
+      }
+      tags: [a]
+      }
+    expect:
+      node: paddy.paddy
+      id: p1
+      slots:
+        mass.value: 2.5
+        tags: [a]
+  - id: core-2/schema-import/016
+    clause: core-2#schema-import
+    kind: diagnose
+    input: |
+      use paddy from "schemas/paddy.xmi"
+
+      {
+      type: paddy.paddy
+      id: p1
+      tags: [a]
+      }
+    expect:
+      codes: [SG-Type-002]
+  - id: core-2/schema-import/017
+    clause: core-2#schema-import
+    kind: diagnose
+    input: |
+      use closed from "schemas/closed.schema.json"
+
+      {
+      type: closed.closed
+      name: ok
+      extra: no
+      }
+    expect:
+      codes: [SG-Unresolved-002]
+  - id: core-2/schema-import/018
+    clause: core-2#schema-import
+    kind: read
+    input: |
+      use closed from "schemas/closed.schema.json"
+
+      {
+      type: closed.closed
+      id: c1
+      name: ok
+      }
+    expect:
+      node: closed.closed
+      id: c1
+      slots:
+        name: ok
+  - id: core-2/schema-import/019
+    clause: core-2#schema-import
+    kind: diagnose
+    input: |
+      use node from "schemas/node.schema.json"
+
+      {
+      type: node.node
+      kind: b
+      }
+    expect:
+      codes: [SG-Type-004]
+  - id: core-2/schema-import/020
+    clause: core-2#schema-import
+    kind: read
+    input: |
+      use node from "schemas/node.schema.json"
+
+      {
+      type: node.node
+      id: n1
+      kind: a
+      next {
+        type: node.node
+        id: n2
+        kind: c
+      }
+      }
+    expect:
+      node: node.node
+      id: n1
+      slots:
+        kind: a
+        next.kind: c
+  - id: core-2/schema-import/021
+    clause: core-2#schema-import
+    kind: read
+    input: |
+      use recursive from "schemas/recursive.schema.json"
+
+      {
+      type: recursive.recursive
+      id: r1
+      label: top
+      child {
+        type: recursive.recursive
+        id: r2
+        label: leaf
+      }
+      }
+    expect:
+      node: recursive.recursive
+      id: r1
+      slots:
+        label: top
+        child.label: leaf

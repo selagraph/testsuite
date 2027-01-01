@@ -1,0 +1,297 @@
+# Selagraph Extension 3 — Visual targets and the projection expression:
+# diagrams project to mermaid, plantuml, gml and svg; the R4 visual targets
+# cgm, emf, wmf, ps, png, apng, mng and jng are recognised and diagnosed as
+# SG-Unresolved-006; `project(<diagram>, target: ...)` renders the diagram
+# model back to its surfaces.
+cases:
+  - id: ext-projections/visual/001
+    clause: ext-projections#wire-formats
+    kind: project
+    target: mermaid
+    input: |
+      {
+      type: diagram
+      surface: mermaid
+      kind: sequence
+
+      sequenceDiagram
+        participant A as Author
+        participant M as Model
+        A->>M: declare
+        M-->>A: resolve
+      }
+    expect:
+      text: |
+        sequenceDiagram
+          participant A as Author
+          participant M as Model
+          A->>M: declare
+          M-->>A: resolve
+  - id: ext-projections/visual/002
+    clause: ext-projections#wire-formats
+    kind: project
+    target: plantuml
+    input: |
+      {
+      type: diagram
+      surface: plantuml
+      kind: class
+
+      @startuml
+      class Concept
+      class Designation
+      Concept "1" -- "*" Designation
+      @enduml
+      }
+    expect:
+      text: |
+        @startuml
+        class Concept
+        class Designation
+        Concept "1" -- "*" Designation
+        @enduml
+  - id: ext-projections/visual/003
+    clause: ext-projections#wire-formats
+    kind: project
+    target: mermaid
+    input: |
+      {
+      type: diagram
+      surface: plantuml
+      kind: class
+
+      @startuml
+      class Concept
+      class Designation
+      Concept "1" -- "*" Designation
+      @enduml
+      }
+    expect:
+      text: |
+        classDiagram
+          class Concept
+          class Designation
+          Concept "1" -- "*" Designation
+  - id: ext-projections/visual/004
+    clause: ext-projections#wire-formats
+    kind: project
+    target: plantuml
+    input: |
+      {
+      type: diagram
+      surface: mermaid
+      kind: sequence
+
+      sequenceDiagram
+        participant A as Author
+        participant M as Model
+        A->>M: declare
+        M-->>A: resolve
+      }
+    expect:
+      text: |
+        @startuml
+        participant "Author" as A
+        participant "Model" as M
+        A -> M: declare
+        M --> A: resolve
+        @enduml
+  - id: ext-projections/visual/005
+    clause: ext-projections#wire-formats
+    kind: project
+    target: mermaid
+    input: |
+      {
+      type: diagram
+      surface: mermaid
+      kind: state
+
+      stateDiagram-v2
+        [*] --> Draft
+        Draft --> Review: submit
+        Review --> [*]
+      }
+    expect:
+      text: |
+        stateDiagram-v2
+          state Draft
+          state Review
+          "[*]" --> Draft
+          Draft --> Review : submit
+          Review --> "[*]"
+  - id: ext-projections/visual/006
+    clause: ext-projections#wire-formats
+    kind: project
+    target: plantuml
+    input: |
+      {
+      type: diagram
+      surface: mermaid
+      kind: flow
+
+      flowchart LR
+        A[Start] -->|go| B[End]
+      }
+    expect:
+      text: |
+        @startuml
+        rectangle A
+        rectangle B
+        A --> B : go
+        @enduml
+  - id: ext-projections/visual/007
+    clause: ext-projections#wire-formats
+    kind: project
+    target: gml
+    input: |
+      use gml
+
+      {
+      type: gml.feature
+      id: feature-1
+      name: rice-field
+      geometry {
+        kind: point
+        coordinates: "2.5 4.5"
+      }
+      }
+    expect:
+      text: |
+        <?xml version="1.0" encoding="UTF-8"?>
+        <gml:FeatureCollection xmlns:gml="http://www.opengis.net/gml/3.2">
+          <gml:featureMember>
+            <gml:feature gml:id="feature-1">
+              <gml:name>rice-field</gml:name>
+              <gml:geometry>
+                <gml:coordinates>2.5 4.5</gml:coordinates>
+                <gml:kind>point</gml:kind>
+              </gml:geometry>
+            </gml:feature>
+          </gml:featureMember>
+        </gml:FeatureCollection>
+  - id: ext-projections/visual/008
+    clause: ext-projections#unknown-targets
+    kind: diagnose
+    input: |
+      ~~ Scope
+
+      Body.
+    expr: 'project("x", target: "cgm")'
+    expect:
+      codes:
+        - SG-Unresolved-006
+  - id: ext-projections/visual/009
+    clause: ext-projections#unknown-targets
+    kind: diagnose
+    input: |
+      ~~ Scope
+
+      Body.
+    expr: 'project("x", target: "emf")'
+    expect:
+      codes:
+        - SG-Unresolved-006
+  - id: ext-projections/visual/010
+    clause: ext-projections#unknown-targets
+    kind: diagnose
+    input: |
+      ~~ Scope
+
+      Body.
+    expr: 'project("x", target: "wmf")'
+    expect:
+      codes:
+        - SG-Unresolved-006
+  - id: ext-projections/visual/011
+    clause: ext-projections#unknown-targets
+    kind: diagnose
+    input: |
+      ~~ Scope
+
+      Body.
+    expr: 'project("x", target: "ps")'
+    expect:
+      codes:
+        - SG-Unresolved-006
+  - id: ext-projections/visual/012
+    clause: ext-projections#unknown-targets
+    kind: diagnose
+    input: |
+      ~~ Scope
+
+      Body.
+    expr: 'project("x", target: "png")'
+    expect:
+      codes:
+        - SG-Unresolved-006
+  - id: ext-projections/visual/013
+    clause: ext-projections#unknown-targets
+    kind: diagnose
+    input: |
+      ~~ Scope
+
+      Body.
+    expr: 'project("x", target: "apng")'
+    expect:
+      codes:
+        - SG-Unresolved-006
+  - id: ext-projections/visual/014
+    clause: ext-projections#unknown-targets
+    kind: diagnose
+    input: |
+      ~~ Scope
+
+      Body.
+    expr: 'project("x", target: "mng")'
+    expect:
+      codes:
+        - SG-Unresolved-006
+  - id: ext-projections/visual/015
+    clause: ext-projections#unknown-targets
+    kind: diagnose
+    input: |
+      ~~ Scope
+
+      Body.
+    expr: 'project("x", target: "jng")'
+    expect:
+      codes:
+        - SG-Unresolved-006
+  - id: ext-projections/visual/016
+    clause: ext-projections#unknown-targets
+    kind: diagnose
+    input: |
+      document {
+        output {
+          cgm {
+            tone: sepia
+          }
+        }
+      }
+
+      ~~ Scope
+
+      Body.
+    expect:
+      codes:
+        - SG-Unresolved-006
+      path: document.output
+  - id: ext-projections/visual/017
+    clause: ext-projections#unknown-targets
+    kind: diagnose
+    input: |
+      document {
+        output {
+          png {
+            density: 300
+          }
+        }
+      }
+
+      ~~ Scope
+
+      Body.
+    expect:
+      codes:
+        - SG-Unresolved-006
+      path: document.output

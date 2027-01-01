@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<topic id="rice" xml:lang="en" xmlns="urn:oasis:names:tc:dita:xsd:topic.xsd:1.3" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" ditaarch:DITAArchVersion="1.3">
+  <title>Rice Guide</title>
+  <body>
+    <section id="scope">
+      <title>Scope</title>
+      <p>This guide covers <i>Oryza sativa</i> and the <xref href="#scope">scope</xref>.</p>
+    </section>
+    <section id="steps">
+      <title>Steps</title>
+      <ul><li>first</li><li>second</li></ul>
+      <table id="t1">
+        <title>Defect tolerance</title>
+        <tgroup cols="2">
+          <thead><row><entry>Defect</entry><entry>Maximum</entry></row></thead>
+          <tbody><row><entry>Paddy</entry><entry>2.5</entry></row></tbody>
+        </tgroup>
+      </table>
+      <codeblock outputclass="ruby">puts "Hello"</codeblock>
+      <note type="note"><p>Only full red husked rice is considered.</p></note>
+    </section>
+  </body>
+</topic>

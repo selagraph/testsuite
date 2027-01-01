@@ -1,0 +1,14 @@
+{
+  "title": "demo",
+  "type": "object",
+  "properties": {
+    "labels": {
+      "type": "object",
+      "patternProperties": {"^[a-z]+$": {"type": "string"}}
+    },
+    "list": {"type": "array", "items": {"type": "string"}, "contains": {"const": "x"}},
+    "kind": {"type": "string"}
+  },
+  "propertyNames": {"pattern": "^[a-z]+$"},
+  "dependentRequired": {"kind": ["labels"]}
+}

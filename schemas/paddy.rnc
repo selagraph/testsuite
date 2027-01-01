@@ -1,0 +1,8 @@
+start = paddy
+paddy = element paddy {
+  attribute code { text },
+  element mass { xsd:decimal },
+  element moisture { xsd:decimal }?,
+  element grain { attribute variety { text } }*,
+  element note { text }?
+}

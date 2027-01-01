@@ -147,3 +147,341 @@ cases:
     expr: model.describe("choice.choice").slots |> count
     expect:
       value: 1
+  # RELAX NG XML (.rng) and compact (.rnc): named definitions become classes,
+  # element and attribute patterns become slots with cardinality.
+  - id: ext-model/schema-import/019
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.rng"
+    expr: model.describe("paddy.paddy").slots
+    expect:
+      value: [code, grain, mass, moisture, note]
+  - id: ext-model/schema-import/020
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.rng"
+    expr: model.describe("paddy.paddy").slot-details.code.required
+    expect:
+      value: true
+  - id: ext-model/schema-import/021
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.rng"
+    expr: model.describe("paddy.paddy").slot-details.moisture.required
+    expect:
+      value: false
+  - id: ext-model/schema-import/022
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.rng"
+    expr: model.describe("paddy.paddy").slot-details.grain.collection
+    expect:
+      value: true
+  - id: ext-model/schema-import/023
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.rng"
+    expr: model.describe("paddy.paddy").slot-details.mass.type
+    expect:
+      value: Number
+  - id: ext-model/schema-import/024
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.rng"
+    expr: model.describe("paddy.paddy").annotations
+    expect:
+      value:
+        - "the `choice` pattern has no LML equivalent; its alternatives are derived as optional slots"
+  - id: ext-model/schema-import/025
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.rng"
+    expr: model.describe("paddy.grain").slots
+    expect:
+      value: [variety]
+  - id: ext-model/schema-import/026
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.rnc"
+    expr: model.describe("paddy.paddy").slots
+    expect:
+      value: [code, grain, mass, moisture, note]
+  - id: ext-model/schema-import/027
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.rnc"
+    expr: model.describe("paddy.paddy").slot-details.moisture.required
+    expect:
+      value: false
+  - id: ext-model/schema-import/028
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.rnc"
+    expr: model.describe("paddy.paddy").slot-details.grain.collection
+    expect:
+      value: true
+  - id: ext-model/schema-import/029
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.rnc"
+    expr: model.describe("paddy.grain").slots
+    expect:
+      value: [variety]
+  # EXPRESS (.exp/.expr): entities become classes, enumerations become enums,
+  # SUBTYPE OF becomes a parent, SELECT and the other clauses are annotated.
+  - id: ext-model/schema-import/030
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.exp"
+    expr: model.describe("paddy.paddy").slots
+    expect:
+      value: [code, colour, mass, moisture, pick, tags]
+  - id: ext-model/schema-import/031
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.exp"
+    expr: model.describe("paddy.paddy").slot-details.moisture.required
+    expect:
+      value: false
+  - id: ext-model/schema-import/032
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.exp"
+    expr: model.describe("paddy.paddy").slot-details.tags.collection
+    expect:
+      value: true
+  - id: ext-model/schema-import/033
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.exp"
+    expr: model.describe("paddy.paddy").slot-details.colour.type
+    expect:
+      value: colour
+  - id: ext-model/schema-import/034
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.exp"
+    expr: model.describe("paddy.colour").values
+    expect:
+      value: [red, green]
+  - id: ext-model/schema-import/035
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.exp"
+    expr: model.describe("paddy.paddy").subtypes
+    expect:
+      value: [paddy.grain]
+  - id: ext-model/schema-import/036
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.exp"
+    expr: model.describe("paddy.paddy").annotations
+    expect:
+      value:
+        - "the SELECT type `choice` has no LML equivalent; slots of it are `String`"
+  - id: ext-model/schema-import/037
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.exp"
+    expr: model.describe("paddy.grain").slots
+    expect:
+      value: [code, colour, mass, moisture, pick, tags, variety]
+  # UML/XMI (.xmi/.uml): classes, datatypes, enumerations, multiplicities,
+  # generalizations and operations (annotated).
+  - id: ext-model/schema-import/038
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.xmi"
+    expr: model.describe("paddy.paddy").slots
+    expect:
+      value: [mass, tags]
+  - id: ext-model/schema-import/039
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.xmi"
+    expr: model.describe("paddy.paddy").slot-details.mass.type
+    expect:
+      value: Quantity
+  - id: ext-model/schema-import/040
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.xmi"
+    expr: model.describe("paddy.paddy").slot-details.tags.collection
+    expect:
+      value: true
+  - id: ext-model/schema-import/041
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.xmi"
+    expr: model.describe("paddy.quantity").slots
+    expect:
+      value: [value]
+  - id: ext-model/schema-import/042
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.xmi"
+    expr: model.describe("paddy.grain").slots
+    expect:
+      value: [mass, tags, variety]
+  - id: ext-model/schema-import/043
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.xmi"
+    expr: model.describe("paddy.colour").values
+    expect:
+      value: [red, green]
+  - id: ext-model/schema-import/044
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.xmi"
+    expr: model.describe("paddy.paddy").annotations
+    expect:
+      value:
+        - "the operation `weigh` has no LML equivalent"
+  - id: ext-model/schema-import/045
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use paddy from "schemas/paddy.xmi"
+    expr: model.describe("paddy.paddy").subtypes
+    expect:
+      value: [paddy.grain]
+  # JSON Schema 2020-12: $dynamicRef/$recursiveRef resolve to the class and
+  # `not` filters the enum values.
+  - id: ext-model/schema-import/046
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use node from "schemas/node.schema.json"
+    expr: model.describe("node.node").slots
+    expect:
+      value: [kind, next]
+  - id: ext-model/schema-import/047
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use node from "schemas/node.schema.json"
+    expr: model.describe("node.node").slot-details.kind.values
+    expect:
+      value: [a, c]
+  - id: ext-model/schema-import/048
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use node from "schemas/node.schema.json"
+    expr: model.describe("node.node").slot-details.next.type
+    expect:
+      value: node
+  - id: ext-model/schema-import/049
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use node from "schemas/node.schema.json"
+    expr: model.describe("node.node").annotations
+    expect:
+      value:
+        - "the property `kind` excludes `b` through `not`"
+  - id: ext-model/schema-import/050
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use closed from "schemas/closed.schema.json"
+    expr: model.describe("closed.closed").slots
+    expect:
+      value: [name]
+  - id: ext-model/schema-import/051
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use closed from "schemas/closed.schema.json"
+    expr: model.describe("closed.closed").annotations
+    expect:
+      value:
+        - "`additionalProperties: false` has no LML equivalent"
+  - id: ext-model/schema-import/052
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use demo from "schemas/demo.schema.json"
+    expr: model.describe("demo.demo").slots
+    expect:
+      value: [kind, labels, list]
+  - id: ext-model/schema-import/053
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use demo from "schemas/demo.schema.json"
+    expr: model.describe("demo.demo").annotations
+    expect:
+      value:
+        - "the keyword `propertyNames` has no LML equivalent"
+        - "the keyword `dependentRequired` has no LML equivalent"
+        - "the property `labels` uses `patternProperties`, which has no LML equivalent"
+        - "the property `list` uses `contains`, which has no LML equivalent"
+  - id: ext-model/schema-import/054
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use demo from "schemas/demo.schema.json"
+    expr: model.describe("demo.demo").slot-details.labels.type
+    expect:
+      value: demo_labels
+  - id: ext-model/schema-import/055
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use demo from "schemas/demo.schema.json"
+    expr: model.describe("demo.demo-labels").annotations
+    expect:
+      value:
+        - "the keyword `patternProperties` has no LML equivalent"
+  - id: ext-model/schema-import/056
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use recursive from "schemas/recursive.schema.json"
+    expr: model.describe("recursive.recursive").slots
+    expect:
+      value: [child, label]
+  - id: ext-model/schema-import/057
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use recursive from "schemas/recursive.schema.json"
+    expr: model.describe("recursive.recursive").slot-details.child.type
+    expect:
+      value: recursive
+  - id: ext-model/schema-import/058
+    clause: ext-model#schema-import
+    kind: evaluate
+    input: |
+      use recursive from "schemas/recursive.schema.json"
+    expr: model.describe("recursive.recursive").slot-details.label.type
+    expect:
+      value: String

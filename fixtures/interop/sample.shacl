@@ -1,0 +1,21 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rice: <https://example.org/rice#> .
+
+rice:SampleShape a sh:NodeShape ;
+  sh:targetClass rice:Sample ;
+  sh:name "Sample" ;
+  sh:description "A rice sample." ;
+  sh:property [
+    sh:path rice:mass ;
+    sh:name "mass" ;
+    sh:datatype xsd:decimal ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:pattern "^[0-9]+$"
+  ] ;
+  sh:property [
+    sh:path rice:grade ;
+    sh:name "grade" ;
+    sh:in ( "A" "B" )
+  ] .

@@ -1,0 +1,315 @@
+# Selagraph Extension 2 — Mermaid and PlantUML surfaces: read a diagram from
+# its text into the diagram model, diagnose a malformed surface, and project
+# the diagram model back to both surfaces through the projection expression.
+cases:
+  - id: ext-surfaces/diagrams/001
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: read
+    input: |
+      {
+      type: diagram
+      surface: mermaid
+      kind: sequence
+
+      sequenceDiagram
+        participant A as Author
+        participant M as Model
+        A->>M: declare
+        M-->>A: resolve
+      }
+    expect:
+      node: diagram
+      slots:
+        surface: mermaid
+        kind: sequence
+  - id: ext-surfaces/diagrams/002
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: read
+    input: |
+      {
+      type: diagram
+      surface: plantuml
+      kind: class
+
+      @startuml
+      class Concept
+      class Designation
+      Concept "1" -- "*" Designation
+      @enduml
+      }
+    expect:
+      node: diagram
+      slots:
+        surface: plantuml
+        kind: class
+  - id: ext-surfaces/diagrams/003
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: read
+    input: |
+      {
+      type: diagram
+      surface: mermaid
+      kind: class
+
+      classDiagram
+        class Concept
+        class Designation
+        Concept "1" -- "*" Designation
+      }
+    expect:
+      node: diagram
+      slots:
+        surface: mermaid
+        kind: class
+  - id: ext-surfaces/diagrams/004
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: read
+    input: |
+      {
+      type: diagram
+      surface: plantuml
+      kind: sequence
+
+      @startuml
+      participant "Author" as A
+      participant "Model" as M
+      A -> M: declare
+      M --> A: resolve
+      @enduml
+      }
+    expect:
+      node: diagram
+      slots:
+        surface: plantuml
+        kind: sequence
+  - id: ext-surfaces/diagrams/005
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: read
+    input: |
+      {
+      type: diagram
+      surface: mermaid
+      kind: state
+
+      stateDiagram-v2
+        [*] --> Draft
+        Draft --> Review: submit
+        Review --> [*]
+      }
+    expect:
+      node: diagram
+      slots:
+        surface: mermaid
+        kind: state
+  - id: ext-surfaces/diagrams/006
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: read
+    input: |
+      {
+      type: diagram
+      surface: mermaid
+      kind: flow
+
+      flowchart LR
+        A[Start] -->|go| B[End]
+      }
+    expect:
+      node: diagram
+      slots:
+        surface: mermaid
+        kind: flow
+  - id: ext-surfaces/diagrams/007
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: diagnose
+    input: |
+      {
+      type: diagram
+      surface: mermaid
+      kind: sequence
+
+      sequenceDiagram
+        A->>M: declare
+      alt broken
+      }
+    expect:
+      codes: [SG-Surface-001]
+  - id: ext-surfaces/diagrams/008
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: diagnose
+    input: |
+      {
+      type: diagram
+      surface: mermaid
+      kind: sequence
+
+      notADiagram
+        A
+      }
+    expect:
+      codes: [SG-Surface-001]
+  - id: ext-surfaces/diagrams/009
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: diagnose
+    input: |
+      {
+      type: diagram
+      surface: plantuml
+      kind: sequence
+
+      @startuml
+      class Broken
+      }
+    expect:
+      codes: [SG-Surface-001]
+  - id: ext-surfaces/diagrams/010
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: diagnose
+    input: |
+      {
+      type: diagram
+      surface: plantuml
+      kind: sequence
+
+      class Broken
+      @enduml
+      }
+    expect:
+      codes: [SG-Surface-001]
+  - id: ext-surfaces/diagrams/011
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: diagnose
+    input: |
+      use diagram
+
+      {
+      type: diagram
+      id: d1
+      surface: mermaid
+      kind: sequence
+
+      sequenceDiagram
+        participant A as Author
+        participant M as Model
+        A->>M: declare
+        M-->>A: resolve
+      }
+    expect:
+      codes: []
+  - id: ext-surfaces/diagrams/012
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: evaluate
+    input: |
+      {
+      type: diagram
+      id: d1
+      surface: mermaid
+      kind: sequence
+
+      sequenceDiagram
+        participant A as Author
+        participant M as Model
+        A->>M: declare
+        M-->>A: resolve
+      }
+    expr: 'project(#d1, target: "plantuml")'
+    expect:
+      value: |
+        @startuml
+        participant "Author" as A
+        participant "Model" as M
+        A -> M: declare
+        M --> A: resolve
+        @enduml
+  - id: ext-surfaces/diagrams/013
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: evaluate
+    input: |
+      {
+      type: diagram
+      id: d1
+      surface: plantuml
+      kind: class
+
+      @startuml
+      class Concept
+      class Designation
+      Concept "1" -- "*" Designation
+      @enduml
+      }
+    expr: 'project(#d1, target: "mermaid")'
+    expect:
+      value: |
+        classDiagram
+          class Concept
+          class Designation
+          Concept "1" -- "*" Designation
+  - id: ext-surfaces/diagrams/014
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: evaluate
+    input: |
+      {
+      type: diagram
+      id: d1
+      surface: mermaid
+      kind: state
+
+      stateDiagram-v2
+        [*] --> Draft
+        Draft --> Review: submit
+        Review --> [*]
+      }
+    expr: 'project(#d1, target: "mermaid")'
+    expect:
+      value: |
+        stateDiagram-v2
+          state Draft
+          state Review
+          "[*]" --> Draft
+          Draft --> Review : submit
+          Review --> "[*]"
+  - id: ext-surfaces/diagrams/015
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: evaluate
+    input: |
+      {
+      type: diagram
+      id: d1
+      surface: plantuml
+      kind: sequence
+
+      @startuml
+      participant "Author" as A
+      participant "Model" as M
+      A -> M: declare
+      M --> A: resolve
+      @enduml
+      }
+    expr: 'project(#d1, target: "mermaid")'
+    expect:
+      value: |
+        sequenceDiagram
+          participant A as Author
+          participant M as Model
+          A->>M: declare
+          M-->>A: resolve
+  - id: ext-surfaces/diagrams/016
+    clause: ext-surfaces#mermaid-and-plantuml
+    kind: evaluate
+    input: |
+      {
+      type: diagram
+      id: d1
+      surface: mermaid
+      kind: flow
+
+      flowchart LR
+        A[Start] -->|go| B[End]
+      }
+    expr: 'project(#d1, target: "plantuml")'
+    expect:
+      value: |
+        @startuml
+        rectangle A
+        rectangle B
+        A --> B : go
+        @enduml

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<standard xmlns="http://www.niso.org/schemas/sts/1.2" xmlns:xlink="http://www.w3.org/1999/xlink" standard-type="iso" standard-development-stage="60">
+  <front>
+    <std-meta>
+      <title-wrap xml:lang="en"><title>Rice — Specification</title></title-wrap>
+      <std-ident>
+        <designation>ISO 17301</designation>
+        <identifier content-type="docnumber">17301</identifier>
+      </std-ident>
+    </std-meta>
+  </front>
+  <body>
+    <sec id="scope">
+      <title>Scope</title>
+      <p>This standard specifies minimum requirements for rice.</p>
+    </sec>
+    <sec id="requirements">
+      <title>Requirements</title>
+      <list list-type="bullet">
+        <list-item><p>moisture</p></list-item>
+        <list-item><p>defects</p></list-item>
+      </list>
+      <table-wrap id="table1">
+        <caption><title>Defect tolerance</title></caption>
+        <table>
+          <thead><tr><th>Defect</th><th>Maximum</th></tr></thead>
+          <tbody><tr><td>Paddy</td><td>2,5</td></tr></tbody>
+        </table>
+      </table-wrap>
+      <fig id="fig1"><caption><title>Rice grain</title></caption><graphic xlink:href="img/grain.png"/></fig>
+    </sec>
+  </body>
+  <back>
+    <ref-list><ref id="iso712"><mixed-citation>ISO 712, Cereals and cereal products</mixed-citation></ref></ref-list>
+  </back>
+</standard>

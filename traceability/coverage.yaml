@@ -4,17 +4,17 @@
 # Regenerate with: python3 tools/coverage.py
 suite: selagraph-conformance
 edition: 5
-docs_commit: 1e79ef7be73ada78f214aa8ba6debc313c9caeb6
-cases: 527
-clauses: 510
-covered_clauses: 152
-clause_coverage: 0.298
-shall_statements: 649
-covered_shall: 274
-shall_coverage: 0.4222
+docs_commit: a8bb8614df78582b7bd1a4853e7d753f77338f4d
+cases: 686
+clauses: 511
+covered_clauses: 157
+clause_coverage: 0.3072
+shall_statements: 653
+covered_shall: 288
+shall_coverage: 0.441
 shall_clauses: 309
-covered_shall_clauses: 133
-shall_clause_coverage: 0.4304
+covered_shall_clauses: 137
+shall_clause_coverage: 0.4434
 excluded:
 - suffix: '#conformance'
   reason: Document-level conformance requirements govern the whole document and are exercised collectively by every case of the suite; no single case names the clause.
@@ -845,14 +845,14 @@ documents:
   core-2:
     source: sources/core-2/document.adoc
     clauses: 46
-    covered_clauses: 17
-    clause_coverage: 0.3696
-    shall_statements: 106
-    covered_shall: 45
-    shall_coverage: 0.4245
+    covered_clauses: 19
+    clause_coverage: 0.413
+    shall_statements: 108
+    covered_shall: 53
+    shall_coverage: 0.4907
     shall_clauses: 38
-    covered_shall_clauses: 17
-    shall_clause_coverage: 0.4474
+    covered_shall_clauses: 19
+    shall_clause_coverage: 0.5
     excluded_clauses:
     - core-2#conformance
     uncovered_clauses:
@@ -871,8 +871,6 @@ documents:
     - core-2#canonical-lml-profiles-and-interchange
     - core-2#the-profile-requirement
     - core-2#the-profile-manifest
-    - core-2#capability-negotiation
-    - core-2#foreign-profile-preservation-and-delegation
     - core-2#canonical-lml-export
     - core-2#evaluation
     - core-2#rules-and-derivation
@@ -896,8 +894,6 @@ documents:
     - core-2#model-versioning-and-deprecation
     - core-2#the-profile-requirement
     - core-2#the-profile-manifest
-    - core-2#capability-negotiation
-    - core-2#foreign-profile-preservation-and-delegation
     - core-2#canonical-lml-export
     - core-2#rules-and-derivation
     - core-2#assertions
@@ -930,19 +926,13 @@ documents:
     - core-2#model-versioning-and-deprecation#shall-001
     - core-2#model-versioning-and-deprecation#shall-002
     - core-2#model-versioning-and-deprecation#shall-003
+    - core-2#model-versioning-and-deprecation#shall-004
     - core-2#the-profile-requirement#shall-001
     - core-2#the-profile-requirement#shall-002
     - core-2#the-profile-requirement#shall-003
     - core-2#the-profile-manifest#shall-001
     - core-2#the-profile-manifest#shall-002
     - core-2#the-profile-manifest#shall-003
-    - core-2#capability-negotiation#shall-001
-    - core-2#capability-negotiation#shall-002
-    - core-2#capability-negotiation#shall-003
-    - core-2#foreign-profile-preservation-and-delegation#shall-001
-    - core-2#foreign-profile-preservation-and-delegation#shall-002
-    - core-2#foreign-profile-preservation-and-delegation#shall-003
-    - core-2#foreign-profile-preservation-and-delegation#shall-004
     - core-2#canonical-lml-export#shall-001
     - core-2#canonical-lml-export#shall-002
     - core-2#canonical-lml-export#shall-003
@@ -1011,6 +1001,7 @@ documents:
         shall:
         - core-2#derived-slots-and-instances#shall-001
         - core-2#derived-slots-and-instances#shall-002
+        - core-2#derived-slots-and-instances#shall-003
       core-2#mappings-and-transforms:
         title: Mappings and transforms
         cases: []
@@ -1038,6 +1029,7 @@ documents:
         - core-2#model-versioning-and-deprecation#shall-001
         - core-2#model-versioning-and-deprecation#shall-002
         - core-2#model-versioning-and-deprecation#shall-003
+        - core-2#model-versioning-and-deprecation#shall-004
       core-2#schema-import:
         title: Schema import
         cases:
@@ -1049,6 +1041,19 @@ documents:
         - core-2/schema-import/006
         - core-2/schema-import/007
         - core-2/schema-import/008
+        - core-2/schema-import/009
+        - core-2/schema-import/010
+        - core-2/schema-import/011
+        - core-2/schema-import/012
+        - core-2/schema-import/013
+        - core-2/schema-import/014
+        - core-2/schema-import/015
+        - core-2/schema-import/016
+        - core-2/schema-import/017
+        - core-2/schema-import/018
+        - core-2/schema-import/019
+        - core-2/schema-import/020
+        - core-2/schema-import/021
         shall:
         - core-2#schema-import#shall-001
         - core-2#schema-import#shall-002
@@ -1068,14 +1073,20 @@ documents:
         - core-2#the-profile-manifest#shall-003
       core-2#capability-negotiation:
         title: Capability negotiation
-        cases: []
+        cases:
+        - core-2/profiles/004
+        - core-2/profiles/005
+        - core-2/profiles/006
         shall:
         - core-2#capability-negotiation#shall-001
         - core-2#capability-negotiation#shall-002
         - core-2#capability-negotiation#shall-003
       core-2#foreign-profile-preservation-and-delegation:
         title: Foreign-profile preservation and delegation
-        cases: []
+        cases:
+        - core-2/profiles/001
+        - core-2/profiles/002
+        - core-2/profiles/003
         shall:
         - core-2#foreign-profile-preservation-and-delegation#shall-001
         - core-2#foreign-profile-preservation-and-delegation#shall-002
@@ -1141,6 +1152,11 @@ documents:
         title: Introspection
         cases:
         - core-2/evaluation/004
+        - core-2/profiles/007
+        - core-2/profiles/008
+        - core-2/profiles/009
+        - core-2/profiles/010
+        - core-2/profiles/011
         shall:
         - core-2#introspection#shall-001
         - core-2#introspection#shall-002
@@ -1309,14 +1325,14 @@ documents:
   ext-model:
     source: sources/ext-model/document.adoc
     clauses: 40
-    covered_clauses: 12
-    clause_coverage: 0.3
-    shall_statements: 73
-    covered_shall: 25
-    shall_coverage: 0.3425
+    covered_clauses: 13
+    clause_coverage: 0.325
+    shall_statements: 74
+    covered_shall: 29
+    shall_coverage: 0.3919
     shall_clauses: 29
-    covered_shall_clauses: 11
-    shall_clause_coverage: 0.3793
+    covered_shall_clauses: 12
+    shall_clause_coverage: 0.4138
     excluded_clauses:
     - ext-model#conformance
     uncovered_clauses:
@@ -1330,7 +1346,6 @@ documents:
     - ext-model#the-selagraph-model-extension
     - ext-model#model-documentation-comments
     - ext-model#model-annotations
-    - ext-model#constraints
     - ext-model#the-profile-block
     - ext-model#canonical-lml-profiles-and-external-model-libraries
     - ext-model#profiles-are-models
@@ -1354,7 +1369,6 @@ documents:
     - ext-model#the-selagraph-model-extension
     - ext-model#model-documentation-comments
     - ext-model#model-annotations
-    - ext-model#constraints
     - ext-model#the-profile-block
     - ext-model#profiles-are-models
     - ext-model#the-selagraph-profile-model
@@ -1382,9 +1396,6 @@ documents:
     - ext-model#model-annotations#shall-001
     - ext-model#model-annotations#shall-002
     - ext-model#model-annotations#shall-003
-    - ext-model#constraints#shall-001
-    - ext-model#constraints#shall-002
-    - ext-model#constraints#shall-003
     - ext-model#the-profile-block#shall-001
     - ext-model#the-profile-block#shall-002
     - ext-model#the-profile-block#shall-003
@@ -1472,11 +1483,23 @@ documents:
         - ext-model#classes-and-slots#shall-002
       ext-model#constraints:
         title: Constraints
-        cases: []
+        cases:
+        - ext-model/constraints/001
+        - ext-model/constraints/002
+        - ext-model/constraints/003
+        - ext-model/constraints/004
+        - ext-model/constraints/005
+        - ext-model/constraints/006
+        - ext-model/constraints/007
+        - ext-model/constraints/008
+        - ext-model/constraints/009
+        - ext-model/constraints/010
+        - ext-model/constraints/011
         shall:
         - ext-model#constraints#shall-001
         - ext-model#constraints#shall-002
         - ext-model#constraints#shall-003
+        - ext-model#constraints#shall-004
       ext-model#instances-mappings-and-transforms:
         title: Instances, mappings and transforms
         cases:
@@ -1529,6 +1552,46 @@ documents:
         - ext-model/schema-import/016
         - ext-model/schema-import/017
         - ext-model/schema-import/018
+        - ext-model/schema-import/019
+        - ext-model/schema-import/020
+        - ext-model/schema-import/021
+        - ext-model/schema-import/022
+        - ext-model/schema-import/023
+        - ext-model/schema-import/024
+        - ext-model/schema-import/025
+        - ext-model/schema-import/026
+        - ext-model/schema-import/027
+        - ext-model/schema-import/028
+        - ext-model/schema-import/029
+        - ext-model/schema-import/030
+        - ext-model/schema-import/031
+        - ext-model/schema-import/032
+        - ext-model/schema-import/033
+        - ext-model/schema-import/034
+        - ext-model/schema-import/035
+        - ext-model/schema-import/036
+        - ext-model/schema-import/037
+        - ext-model/schema-import/038
+        - ext-model/schema-import/039
+        - ext-model/schema-import/040
+        - ext-model/schema-import/041
+        - ext-model/schema-import/042
+        - ext-model/schema-import/043
+        - ext-model/schema-import/044
+        - ext-model/schema-import/045
+        - ext-model/schema-import/046
+        - ext-model/schema-import/047
+        - ext-model/schema-import/048
+        - ext-model/schema-import/049
+        - ext-model/schema-import/050
+        - ext-model/schema-import/051
+        - ext-model/schema-import/052
+        - ext-model/schema-import/053
+        - ext-model/schema-import/054
+        - ext-model/schema-import/055
+        - ext-model/schema-import/056
+        - ext-model/schema-import/057
+        - ext-model/schema-import/058
         shall:
         - ext-model#schema-import#shall-001
         - ext-model#schema-import#shall-002
@@ -1687,14 +1750,14 @@ documents:
   ext-surfaces:
     source: sources/ext-surfaces/document.adoc
     clauses: 39
-    covered_clauses: 15
-    clause_coverage: 0.3846
+    covered_clauses: 17
+    clause_coverage: 0.4359
     shall_statements: 45
-    covered_shall: 25
-    shall_coverage: 0.5556
+    covered_shall: 26
+    shall_coverage: 0.5778
     shall_clauses: 25
-    covered_shall_clauses: 14
-    shall_clause_coverage: 0.56
+    covered_shall_clauses: 15
+    shall_clause_coverage: 0.6
     excluded_clauses:
     - ext-surfaces#conformance
     uncovered_clauses:
@@ -1705,12 +1768,10 @@ documents:
     - ext-surfaces#what-a-surface-is
     - ext-surfaces#declaring-a-surface
     - ext-surfaces#round-trip
-    - ext-surfaces#document-surfaces
     - ext-surfaces#the-native-syntax
     - ext-surfaces#cham
     - ext-surfaces#ascii-surfaces
     - ext-surfaces#asciimath
-    - ext-surfaces#mermaid-and-plantuml
     - ext-surfaces#data-blocks-and-formats
     - ext-surfaces#the-canonical-lml-format
     - ext-surfaces#wire-mappings
@@ -1729,7 +1790,6 @@ documents:
     - ext-surfaces#the-native-syntax
     - ext-surfaces#cham
     - ext-surfaces#asciimath
-    - ext-surfaces#mermaid-and-plantuml
     - ext-surfaces#the-canonical-lml-format
     - ext-surfaces#a-data-block-with-a-schema
     - ext-surfaces#round-trip-classes
@@ -1744,7 +1804,6 @@ documents:
     - ext-surfaces#the-native-syntax#shall-001
     - ext-surfaces#cham#shall-001
     - ext-surfaces#asciimath#shall-001
-    - ext-surfaces#mermaid-and-plantuml#shall-001
     - ext-surfaces#the-canonical-lml-format#shall-001
     - ext-surfaces#the-canonical-lml-format#shall-002
     - ext-surfaces#the-canonical-lml-format#shall-003
@@ -1774,6 +1833,35 @@ documents:
         shall:
         - ext-surfaces#round-trip#shall-001
         - ext-surfaces#round-trip#shall-002
+      ext-surfaces#document-surfaces:
+        title: Document surfaces
+        cases:
+        - ext-surfaces/interop/001
+        - ext-surfaces/interop/002
+        - ext-surfaces/interop/003
+        - ext-surfaces/interop/004
+        - ext-surfaces/interop/005
+        - ext-surfaces/interop/006
+        - ext-surfaces/interop/007
+        - ext-surfaces/interop/008
+        - ext-surfaces/interop/009
+        - ext-surfaces/interop/010
+        - ext-surfaces/interop/011
+        - ext-surfaces/interop/012
+        - ext-surfaces/interop/013
+        - ext-surfaces/interop/014
+        - ext-surfaces/interop/015
+        - ext-surfaces/interop/016
+        - ext-surfaces/interop/017
+        - ext-surfaces/interop/018
+        - ext-surfaces/interop/019
+        - ext-surfaces/interop/020
+        - ext-surfaces/interop/021
+        - ext-surfaces/interop/022
+        - ext-surfaces/interop/023
+        - ext-surfaces/interop/024
+        - ext-surfaces/interop/025
+        shall: []
       ext-surfaces#the-native-syntax:
         title: The native syntax
         cases: []
@@ -1821,7 +1909,23 @@ documents:
         - ext-surfaces#a-pubid-string#shall-001
       ext-surfaces#mermaid-and-plantuml:
         title: Mermaid and PlantUML
-        cases: []
+        cases:
+        - ext-surfaces/diagrams/001
+        - ext-surfaces/diagrams/002
+        - ext-surfaces/diagrams/003
+        - ext-surfaces/diagrams/004
+        - ext-surfaces/diagrams/005
+        - ext-surfaces/diagrams/006
+        - ext-surfaces/diagrams/007
+        - ext-surfaces/diagrams/008
+        - ext-surfaces/diagrams/009
+        - ext-surfaces/diagrams/010
+        - ext-surfaces/diagrams/011
+        - ext-surfaces/diagrams/012
+        - ext-surfaces/diagrams/013
+        - ext-surfaces/diagrams/014
+        - ext-surfaces/diagrams/015
+        - ext-surfaces/diagrams/016
         shall:
         - ext-surfaces#mermaid-and-plantuml#shall-001
       ext-surfaces#a-data-block:
@@ -2066,11 +2170,42 @@ documents:
         cases:
         - ext-projections/directives/007
         - ext-projections/projections/009
+        - ext-projections/visual/008
+        - ext-projections/visual/009
+        - ext-projections/visual/010
+        - ext-projections/visual/011
+        - ext-projections/visual/012
+        - ext-projections/visual/013
+        - ext-projections/visual/014
+        - ext-projections/visual/015
+        - ext-projections/visual/016
+        - ext-projections/visual/017
         shall:
         - ext-projections#unknown-targets#shall-001
       ext-projections#wire-formats:
         title: Wire formats
         cases:
+        - ext-projections/interop/001
+        - ext-projections/interop/002
+        - ext-projections/interop/003
+        - ext-projections/interop/004
+        - ext-projections/interop/005
+        - ext-projections/interop/006
+        - ext-projections/interop/007
+        - ext-projections/interop/008
+        - ext-projections/interop/009
+        - ext-projections/interop/010
+        - ext-projections/interop/011
+        - ext-projections/interop/012
+        - ext-projections/interop/013
+        - ext-projections/interop/014
+        - ext-projections/interop/015
+        - ext-projections/interop/016
+        - ext-projections/interop/017
+        - ext-projections/interop/018
+        - ext-projections/interop/019
+        - ext-projections/interop/020
+        - ext-projections/interop/021
         - ext-projections/projections/001
         - ext-projections/projections/002
         - ext-projections/projections/003
@@ -2085,6 +2220,13 @@ documents:
         - ext-projections/targets/005
         - ext-projections/targets/006
         - ext-projections/targets/007
+        - ext-projections/visual/001
+        - ext-projections/visual/002
+        - ext-projections/visual/003
+        - ext-projections/visual/004
+        - ext-projections/visual/005
+        - ext-projections/visual/006
+        - ext-projections/visual/007
         shall:
         - ext-projections#wire-formats#shall-001
         - ext-projections#wire-formats#shall-002
@@ -2161,6 +2303,11 @@ documents:
       ext-projections#accessible-projections:
         title: Accessible projections
         cases:
+        - ext-projections/accessibility/001
+        - ext-projections/accessibility/002
+        - ext-projections/accessibility/003
+        - ext-projections/accessibility/004
+        - ext-projections/accessibility/005
         - ext-projections/projections/011
         - ext-projections/projections/012
         shall:
@@ -2325,9 +2472,9 @@ documents:
     clauses: 15
     covered_clauses: 6
     clause_coverage: 0.4
-    shall_statements: 18
-    covered_shall: 13
-    shall_coverage: 0.7222
+    shall_statements: 19
+    covered_shall: 14
+    shall_coverage: 0.7368
     shall_clauses: 9
     covered_shall_clauses: 6
     shall_clause_coverage: 0.6667
@@ -2404,6 +2551,7 @@ documents:
         - ext-rules#the-constraints-checked#shall-001
         - ext-rules#the-constraints-checked#shall-002
         - ext-rules#the-constraints-checked#shall-003
+        - ext-rules#the-constraints-checked#shall-004
       ext-rules#the-fields-of-a-diagnostic:
         title: The fields of a diagnostic
         cases: []
@@ -3447,9 +3595,9 @@ documents:
         - ext-collection#one-publication#shall-002
   r7:
     source: sources/r7/document.adoc
-    clauses: 17
+    clauses: 18
     covered_clauses: 1
-    clause_coverage: 0.0588
+    clause_coverage: 0.0556
     shall_statements: 3
     covered_shall: 3
     shall_coverage: 1.0
@@ -3475,6 +3623,7 @@ documents:
     - r7#inline-constructs-and-references
     - r7#expressions
     - r7#error-recovery
+    - r7#standalone-grammar-artifact
     uncovered_shall_clauses: []
     uncovered_shall: []
     clause_map:

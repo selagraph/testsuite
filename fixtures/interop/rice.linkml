@@ -1,0 +1,44 @@
+id: https://example.org/rice
+name: rice
+title: Rice model
+description: A small LinkML model of rice.
+prefixes:
+  linkml: https://w3id.org/linkml/
+  rice: https://example.org/rice/
+default_prefix: rice
+default_range: string
+imports:
+  - linkml:types
+classes:
+  Sample:
+    description: A rice sample.
+    slots:
+      - mass
+      - moisture
+  Definition:
+    is_a: NamedThing
+    abstract: false
+    attributes:
+      term:
+        range: string
+        required: true
+slots:
+  mass:
+    range: decimal
+    description: Mass in grams.
+  moisture:
+    range: decimal
+    required: true
+    minimum_value: 0
+    maximum_value: 15
+enums:
+  Grade:
+    description: Quality grade.
+    permissible_values:
+      A:
+        description: Best.
+      B: {}
+types:
+  Grams:
+    base: float
+    uri: xsd:double

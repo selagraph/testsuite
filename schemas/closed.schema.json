@@ -1,0 +1,6 @@
+{
+  "title": "closed",
+  "type": "object",
+  "properties": {"name": {"type": "string"}},
+  "additionalProperties": false
+}

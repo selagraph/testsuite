@@ -1,7 +1,8 @@
 # The gate of the suite itself: every case is well-formed before any runtime
 # runs it, every case names a clause of the locked crosswalk, the coverage
 # report and the per-runtime conformance matrix are current and within their
-# targets, and the crosswalk is fresh against the specification sources.
+# targets, the matrix records every runtime at its latest published release,
+# and the crosswalk is fresh against the specification sources.
 # A runtime's CI runs tools/validate.py too, so this is the first line, not
 # the only one.
 name: CI
@@ -46,6 +47,18 @@ jobs:
             matrix/matrix.json
             matrix/matrix.schema.json
           if-no-files-found: error
+
+  matrix-releases:
+    name: Conformance matrix against the latest releases
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml jsonschema
+      - name: Check the matrix rows against the latest published releases
+        run: python3 tools/matrix.py check-releases
 
   docs-crosswalk:
     name: Clause crosswalk against the docs sources

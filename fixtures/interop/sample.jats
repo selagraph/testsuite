@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article article-type="research-article" dtd-version="1.4" xmlns="http://jats.nlm.nih.gov/ns/archiving/1.4/" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <front>
+    <journal-meta>
+      <journal-title-group><journal-title>Journal of Rice Science</journal-title></journal-title-group>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="doi">10.1000/jrs.2026.001</article-id>
+      <title-group><article-title>Rice — Specification and Test Methods</article-title></title-group>
+      <pub-date><year>2026</year></pub-date>
+      <volume>12</volume>
+      <issue>3</issue>
+      <fpage>1</fpage>
+      <lpage>20</lpage>
+      <abstract><p>This article specifies rice requirements.</p></abstract>
+    </article-meta>
+  </front>
+  <body>
+    <sec id="sec-scope">
+      <title>Scope</title>
+      <p>This document specifies minimum requirements for <italic>Oryza sativa</italic> and refers to <xref ref-type="sec" rid="sec-terms">terms</xref>.</p>
+    </sec>
+    <sec id="sec-terms">
+      <title>Terms and definitions</title>
+      <p>A <bold>kernel</bold> is a grain. See <ext-link ext-link-type="uri" xlink:href="https://www.iso.org">ISO</ext-link><fn><p>Footnote text.</p></fn>.</p>
+      <list list-type="bullet">
+        <list-item><p>rice</p></list-item>
+        <list-item><p>paddy</p></list-item>
+      </list>
+    </sec>
+    <sec id="sec-method">
+      <title>Method</title>
+      <p>The moisture is <inline-formula><tex-math>t_90</tex-math></inline-formula>.</p>
+      <table-wrap id="table1">
+        <caption><title>Defect tolerance</title></caption>
+        <table>
+          <thead><tr><th>Defect</th><th>Maximum</th></tr></thead>
+          <tbody>
+            <tr><td>Paddy</td><td>2,5</td></tr>
+            <tr><td>Foreign</td><td>1,0</td></tr>
+          </tbody>
+        </table>
+      </table-wrap>
+      <fig id="fig1">
+        <caption><title>Rice grain</title></caption>
+        <graphic xlink:href="img/grain.png"/>
+      </fig>
+      <preformat id="code1">puts "Hello"</preformat>
+      <boxed-text><p>Only full red husked rice is considered.</p></boxed-text>
+      <disp-quote><p>Rice is life.</p><attrib>ISO 7301</attrib></disp-quote>
+    </sec>
+  </body>
+  <back>
+    <ref-list>
+      <ref id="iso712"><mixed-citation>ISO 712, Cereals and cereal products — Determination of moisture content</mixed-citation></ref>
+    </ref-list>
+  </back>
+</article>

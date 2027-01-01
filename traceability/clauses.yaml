@@ -5,7 +5,7 @@
 suite: selagraph-conformance
 edition: 5
 source: selagraph/docs
-docs_commit: 1e79ef7be73ada78f214aa8ba6debc313c9caeb6
+docs_commit: a8bb8614df78582b7bd1a4853e7d753f77338f4d
 documents:
   core-0:
     source: sources/core-0/document.adoc
@@ -13,2149 +13,2153 @@ documents:
     - id: core-0#introduction
       title: Introduction
       level: 2
-      line: 20
+      line: 21
     - id: core-0#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 55
+      line: 56
     - id: core-0#conformance
       title: Conformance
       level: 2
-      line: 738
+      line: 739
     - id: core-0#the-model-graph
       title: The model graph
       level: 2
-      line: 182
+      line: 183
     - id: core-0#one-graph-many-models
       title: One graph, many models
       level: 3
-      line: 184
+      line: 185
     - id: core-0#text-is-a-model
       title: Text is a model
       level: 3
-      line: 221
+      line: 222
     - id: core-0#lml-is-the-model-language
       title: LML is the model language
       level: 3
-      line: 237
+      line: 238
     - id: core-0#imported-models
       title: Imported models
       level: 3
-      line: 244
+      line: 245
     - id: core-0#edges-and-identity
       title: Edges and identity
       level: 3
-      line: 265
+      line: 266
     - id: core-0#identity-and-paths
       title: Identity and paths
       level: 4
-      line: 296
+      line: 297
     - id: core-0#graph-equality-and-canonical-form
       title: Graph equality and canonical form
       level: 4
-      line: 311
+      line: 312
     - id: core-0#the-programmable-model-graph
       title: The programmable model graph
       level: 2
-      line: 320
+      line: 321
     - id: core-0#expressions-over-the-graph
       title: Expressions over the graph
       level: 3
-      line: 322
+      line: 323
     - id: core-0#rules-and-derivation
       title: Rules and derivation
       level: 3
-      line: 336
+      line: 337
     - id: core-0#templates-and-views
       title: Templates and views
       level: 3
-      line: 356
+      line: 357
     - id: core-0#assertions-and-validation
       title: Assertions and validation
       level: 3
-      line: 378
+      line: 379
     - id: core-0#purity
       title: Purity
       level: 3
-      line: 394
+      line: 395
     - id: core-0#the-interchange-interface
       title: The interchange interface
       level: 2
-      line: 400
+      line: 401
     - id: core-0#canonical-lml-is-the-common-model-language
       title: Canonical LML is the common model language
       level: 3
-      line: 402
+      line: 403
     - id: core-0#profiles-are-models-not-keywords
       title: Profiles are models, not keywords
       level: 3
-      line: 418
+      line: 419
     - id: core-0#no-loss-no-reimplementation
       title: No loss, no reimplementation
       level: 3
-      line: 425
+      line: 426
     - id: core-0#the-processing-model
       title: The processing model
       level: 2
-      line: 466
+      line: 467
     - id: core-0#the-pipeline
       title: The pipeline
       level: 3
-      line: 468
+      line: 469
     - id: core-0#processing-laws
       title: Processing laws
       level: 3
-      line: 514
+      line: 515
     - id: core-0#projection-and-flattening
       title: Projection and flattening
       level: 2
-      line: 556
+      line: 557
     - id: core-0#projection
       title: Projection
       level: 3
-      line: 558
+      line: 559
     - id: core-0#flattening-into-configurable-formats
       title: Flattening into configurable formats
       level: 3
-      line: 575
+      line: 576
     - id: core-0#the-projection-matrix
       title: The projection matrix
       level: 3
-      line: 601
+      line: 602
     - id: core-0#escaping-and-presentation
       title: Escaping and presentation
       level: 3
-      line: 607
+      line: 608
     - id: core-0#model-to-text-programming
       title: Model-to-text programming
       level: 2
-      line: 613
+      line: 614
     - id: core-0#the-document-as-program
       title: The document as program
       level: 3
-      line: 615
+      line: 616
     - id: core-0#text-as-output-model-as-source
       title: Text as output, model as source
       level: 3
-      line: 622
+      line: 623
     - id: core-0#round-trip
       title: Round trip
       level: 3
-      line: 628
+      line: 629
     - id: core-0#selagraph-and-the-semantic-web
       title: Selagraph and the semantic web
       level: 2
-      line: 634
+      line: 635
     - id: core-0#a-graph-that-can-be-represented
       title: A graph that can be represented
       level: 3
-      line: 636
+      line: 637
     - id: core-0#what-processing-adds
       title: What processing adds
       level: 3
-      line: 670
+      line: 671
     - id: core-0#interoperability-rules
       title: Interoperability rules
       level: 3
-      line: 700
+      line: 701
     - id: core-0#the-position-of-selagraph
       title: The position of Selagraph
       level: 2
-      line: 717
+      line: 718
   core-1:
     source: sources/core-1/document.adoc
     clauses:
     - id: core-1#introduction
       title: Introduction
       level: 2
-      line: 22
+      line: 23
     - id: core-1#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 36
+      line: 37
     - id: core-1#conformance
       title: Conformance
       level: 2
-      line: 3429
+      line: 3430
     - id: core-1#how-to-read-this-document
       title: How to read this document
       level: 3
-      line: 68
+      line: 69
     - id: core-1#the-extension-points-of-the-language
       title: The extension points of the language
       level: 3
-      line: 81
+      line: 82
     - id: core-1#the-model-graph
       title: The model graph
       level: 2
-      line: 199
+      line: 200
     - id: core-1#the-node
       title: The node
       level: 3
-      line: 201
+      line: 202
     - id: core-1#the-slot
       title: The slot
       level: 3
-      line: 267
+      line: 268
     - id: core-1#the-edges
       title: The edges
       level: 3
-      line: 352
+      line: 353
     - id: core-1#text-as-nodes
       title: Text as nodes
       level: 3
-      line: 418
+      line: 419
     - id: core-1#lexical-model
       title: Lexical model
       level: 2
-      line: 461
+      line: 462
     - id: core-1#lines-and-whitespace
       title: Lines and whitespace
       level: 3
-      line: 463
+      line: 464
     - id: core-1#names
       title: Names
       level: 3
-      line: 517
+      line: 518
     - id: core-1#comments
       title: Comments
       level: 3
-      line: 567
+      line: 568
     - id: core-1#escapes
       title: Escapes
       level: 3
-      line: 608
+      line: 609
     - id: core-1#document-form
       title: Document form
       level: 2
-      line: 671
+      line: 672
     - id: core-1#the-order-of-parts
       title: The order of parts
       level: 3
-      line: 673
+      line: 674
     - id: core-1#the-preamble
       title: The preamble
       level: 3
-      line: 723
+      line: 724
     - id: core-1#profile-declarations
       title: Profile declarations
       level: 3
-      line: 791
+      line: 792
     - id: core-1#the-document-title
       title: The document title
       level: 3
-      line: 891
+      line: 892
     - id: core-1#heading
       title: Headings
       level: 2
-      line: 947
+      line: 948
     - id: core-1#the-tilde-ladder
       title: The tilde ladder
       level: 3
-      line: 949
+      line: 950
     - id: core-1#the-declaration-head-of-a-heading
       title: The declaration head of a heading
       level: 3
-      line: 1014
+      line: 1015
     - id: core-1#title-delegation
       title: Title delegation to a region
       level: 3
-      line: 1070
+      line: 1071
     - id: core-1#headings-with-no-title
       title: Headings with no title
       level: 3
-      line: 1126
+      line: 1127
     - id: core-1#inline-content-in-a-title
       title: Inline content in a title
       level: 3
-      line: 1152
+      line: 1153
     - id: core-1#nesting-style
       title: Nesting styles
       level: 2
-      line: 1173
+      line: 1174
     - id: core-1#what-a-nesting-style-is
       title: What a nesting style is
       level: 3
-      line: 1175
+      line: 1176
     - id: core-1#the-indentation-style
       title: The indentation style
       level: 3
-      line: 1247
+      line: 1248
     - id: core-1#blocks
       title: Blocks
       level: 2
-      line: 1353
+      line: 1354
     - id: core-1#the-brace-block
       title: The brace block
       level: 3
-      line: 1355
+      line: 1356
     - id: core-1#the-declaration-head-of-a-block
       title: The declaration head of a block
       level: 3
-      line: 1433
+      line: 1434
     - id: core-1#anonymous-blocks-and-groups
       title: Anonymous blocks and groups
       level: 3
-      line: 1468
+      line: 1469
     - id: core-1#paragraphs
       title: Paragraphs
       level: 3
-      line: 1508
+      line: 1509
     - id: core-1#lists
       title: Lists
       level: 3
-      line: 1537
+      line: 1538
     - id: core-1#code-fences
       title: Code fences
       level: 3
-      line: 1577
+      line: 1578
     - id: core-1#tables
       title: Tables
       level: 3
-      line: 1604
+      line: 1605
     - id: core-1#verbatim-and-raw
       title: Verbatim and raw
       level: 3
-      line: 1651
+      line: 1652
     - id: core-1#declarations
       title: Declarations
       level: 2
-      line: 1686
+      line: 1687
     - id: core-1#the-declaration-line
       title: The declaration line
       level: 3
-      line: 1688
+      line: 1689
     - id: core-1#dotted-keys
       title: Dotted keys
       level: 3
-      line: 1753
+      line: 1754
     - id: core-1#groups
       title: Groups
       level: 3
-      line: 1778
+      line: 1779
     - id: core-1#text-block
       title: Text blocks
       level: 3
-      line: 1836
+      line: 1837
     - id: core-1#expression-value
       title: Expression values
       level: 3
-      line: 1893
+      line: 1894
     - id: core-1#lists-and-maps
       title: Lists and maps
       level: 3
-      line: 1946
+      line: 1947
     - id: core-1#structural-keys
       title: Structural keys
       level: 3
-      line: 1992
+      line: 1993
     - id: core-1#values-and-literals
       title: Values and literals
       level: 2
-      line: 2044
+      line: 2045
     - id: core-1#numbers
       title: Numbers
       level: 3
-      line: 2046
+      line: 2047
     - id: core-1#quantities-and-units
       title: Quantities and units
       level: 3
-      line: 2088
+      line: 2089
     - id: core-1#strings
       title: Strings
       level: 3
-      line: 2132
+      line: 2133
     - id: core-1#dates-times-and-intervals
       title: Dates, times and intervals
       level: 3
-      line: 2177
+      line: 2178
     - id: core-1#ranges
       title: Ranges
       level: 3
-      line: 2211
+      line: 2212
     - id: core-1#references
       title: References
       level: 3
-      line: 2237
+      line: 2238
     - id: core-1#records-and-nodes
       title: Records and nodes
       level: 3
-      line: 2270
+      line: 2271
     - id: core-1#formulas
       title: Formulas
       level: 3
-      line: 2306
+      line: 2307
     - id: core-1#locale
       title: Locale and localized values
       level: 3
-      line: 2342
+      line: 2343
     - id: core-1#typed-constructs
       title: Typed constructs
       level: 2
-      line: 2419
+      line: 2420
     - id: core-1#type-values
       title: Type values
       level: 3
-      line: 2421
+      line: 2422
     - id: core-1#slot-first-components
       title: Slot-first components
       level: 3
-      line: 2481
+      line: 2482
     - id: core-1#the-content-model
       title: The content model
       level: 3
-      line: 2574
+      line: 2575
     - id: core-1#inline-constructs
       title: Inline constructs
       level: 2
-      line: 2622
+      line: 2623
     - id: core-1#the-shared-shorthand
       title: The shared shorthand
       level: 3
-      line: 2624
+      line: 2625
     - id: core-1#the-inline-construct
       title: The inline construct
       level: 3
-      line: 2673
+      line: 2674
     - id: core-1#interpolation
       title: Interpolation
       level: 3
-      line: 2725
+      line: 2726
     - id: core-1#the-brace-position
       title: The brace position
       level: 3
-      line: 2761
+      line: 2762
     - id: core-1#inline-nodes-of-the-document-model
       title: Inline nodes of the document model
       level: 3
-      line: 2815
+      line: 2816
     - id: core-1#anchors-and-references
       title: Anchors and references
       level: 2
-      line: 2866
+      line: 2867
     - id: core-1#identifiers
       title: Identifiers
       level: 3
-      line: 2868
+      line: 2869
     - id: core-1#cross-references
       title: Cross-references
       level: 3
-      line: 2914
+      line: 2915
     - id: core-1#anchor-aliases
       title: Anchor aliases
       level: 3
-      line: 2957
+      line: 2958
     - id: core-1#include
       title: Include
       level: 2
-      line: 2985
+      line: 2986
     - id: core-1#the-include-construct
       title: The include construct
       level: 3
-      line: 2987
+      line: 2988
     - id: core-1#expressions
       title: Expressions
       level: 2
-      line: 3019
+      line: 3020
     - id: core-1#primary-expressions
       title: Primary expressions
       level: 3
-      line: 3021
+      line: 3022
     - id: core-1#operators-and-precedence
       title: Operators and precedence
       level: 3
-      line: 3058
+      line: 3059
     - id: core-1#indexes
       title: Paths and axes
       level: 3
-      line: 3147
+      line: 3148
     - id: core-1#predicates
       title: Predicates
       level: 3
-      line: 3200
+      line: 3201
     - id: core-1#pipelines
       title: Pipelines
       level: 3
-      line: 3253
+      line: 3254
     - id: core-1#calls-and-lambdas
       title: Calls and lambdas
       level: 3
-      line: 3299
+      line: 3300
     - id: core-1#match
       title: Match
       level: 3
-      line: 3345
+      line: 3346
     - id: core-1#strictness-and-the-result-algebra
       title: Strictness and the result algebra
       level: 3
-      line: 3384
+      line: 3385
   core-2:
     source: sources/core-2/document.adoc
     clauses:
     - id: core-2#introduction
       title: Introduction
       level: 2
-      line: 22
+      line: 23
     - id: core-2#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 36
+      line: 37
     - id: core-2#conformance
       title: Conformance
       level: 2
-      line: 2777
+      line: 2795
     - id: core-2#how-to-read-this-document
       title: How to read this document
       level: 3
-      line: 69
+      line: 70
     - id: core-2#models-and-vocabulary
       title: Models and vocabulary
       level: 2
-      line: 244
+      line: 245
     - id: core-2#the-model
       title: The model
       level: 3
-      line: 246
+      line: 247
     - id: core-2#classes-and-slots
       title: Classes and slots
       level: 3
-      line: 367
+      line: 368
     - id: core-2#cardinality-and-optionality
       title: Cardinality and optionality
       level: 3
-      line: 451
+      line: 452
     - id: core-2#enumerations-patterns-and-defaults
       title: Enumerations, patterns and defaults
       level: 3
-      line: 509
+      line: 510
     - id: core-2#derived-slots-and-instances
       title: Derived slots and instances
       level: 3
-      line: 594
+      line: 595
     - id: core-2#mappings-and-transforms
       title: Mappings and transforms
       level: 3
-      line: 647
+      line: 653
     - id: core-2#the-document-profile
       title: The document profile
       level: 3
-      line: 695
+      line: 704
     - id: core-2#model-import-and-resolution
       title: Model import and resolution
       level: 3
-      line: 831
+      line: 840
     - id: core-2#model-versioning-and-deprecation
       title: Model versioning and deprecation
       level: 3
-      line: 904
+      line: 913
     - id: core-2#schema-import
       title: Schema import
       level: 3
-      line: 967
+      line: 985
     - id: core-2#canonical-lml-profiles-and-interchange
       title: Canonical LML profiles and interchange
       level: 2
-      line: 1001
+      line: 1019
     - id: core-2#the-profile-requirement
       title: The profile requirement
       level: 3
-      line: 1010
+      line: 1028
     - id: core-2#the-profile-manifest
       title: The profile manifest
       level: 3
-      line: 1063
+      line: 1081
     - id: core-2#capability-negotiation
       title: Capability negotiation
       level: 3
-      line: 1120
+      line: 1138
     - id: core-2#foreign-profile-preservation-and-delegation
       title: Foreign-profile preservation and delegation
       level: 3
-      line: 1182
+      line: 1200
     - id: core-2#canonical-lml-export
       title: Canonical LML export
       level: 3
-      line: 1244
+      line: 1262
     - id: core-2#evaluation
       title: Evaluation
       level: 2
-      line: 1304
+      line: 1322
     - id: core-2#the-evaluator
       title: The evaluator
       level: 3
-      line: 1306
+      line: 1324
     - id: core-2#contexts-and-scoping
       title: Contexts and scoping
       level: 3
-      line: 1380
+      line: 1398
     - id: core-2#bindings-let-and-fn
       title: 'Bindings: let and fn'
       level: 3
-      line: 1454
+      line: 1472
     - id: core-2#iteration
       title: Iteration
       level: 3
-      line: 1526
+      line: 1544
     - id: core-2#rules-and-derivation
       title: Rules and derivation
       level: 3
-      line: 1640
+      line: 1658
     - id: core-2#assertions
       title: Assertions
       level: 3
-      line: 1718
+      line: 1736
     - id: core-2#introspection
       title: Introspection
       level: 3
-      line: 1775
+      line: 1793
     - id: core-2#purity-determinism-and-budgets
       title: Purity, determinism and budgets
       level: 3
-      line: 1832
+      line: 1850
     - id: core-2#caching-and-the-dependency-graph
       title: Caching and the dependency graph
       level: 3
-      line: 1906
+      line: 1924
     - id: core-2#templates-and-views
       title: Templates and views
       level: 2
-      line: 1947
+      line: 1965
     - id: core-2#the-template-declaration
       title: The template declaration
       level: 3
-      line: 1949
+      line: 1967
     - id: core-2#template-calls
       title: Template calls
       level: 3
-      line: 2012
+      line: 2030
     - id: core-2#views
       title: Views
       level: 3
-      line: 2067
+      line: 2085
     - id: core-2#type-checking-of-calls
       title: Type checking of calls
       level: 3
-      line: 2112
+      line: 2130
     - id: core-2#recursion
       title: Recursion
       level: 3
-      line: 2172
+      line: 2190
     - id: core-2#validation-and-diagnostics
       title: Validation and diagnostics
       level: 2
-      line: 2217
+      line: 2235
     - id: core-2#validation-constraints
       title: Validation constraints
       level: 3
-      line: 2219
+      line: 2237
     - id: core-2#diagnostics
       title: Diagnostics
       level: 3
-      line: 2305
+      line: 2323
     - id: core-2#normalizations
       title: Normalizations
       level: 3
-      line: 2363
+      line: 2381
     - id: core-2#limits
       title: Limits
       level: 3
-      line: 2425
+      line: 2443
     - id: core-2#round-trip
       title: Round trip
       level: 3
-      line: 2479
+      line: 2497
     - id: core-2#static-checking
       title: Static checking
       level: 3
-      line: 2524
+      line: 2542
     - id: core-2#incremental-and-streaming-evaluation
       title: Incremental and streaming evaluation
       level: 3
-      line: 2578
+      line: 2596
     - id: core-2#canonical-serialization-of-the-graph
       title: Canonical serialization of the graph
       level: 3
-      line: 2625
+      line: 2643
     - id: core-2#machine-readable-model-descriptions
       title: Machine-readable model descriptions
       level: 3
-      line: 2688
+      line: 2706
   ext-model:
     source: sources/ext-model/document.adoc
     clauses:
     - id: ext-model#introduction
       title: Introduction
       level: 2
-      line: 20
+      line: 21
     - id: ext-model#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 34
+      line: 35
     - id: ext-model#conformance
       title: Conformance
       level: 2
-      line: 2213
+      line: 2258
     - id: ext-model#how-to-read-this-document
       title: How to read this document
       level: 3
-      line: 79
+      line: 80
     - id: ext-model#the-extension-contract
       title: The extension contract
       level: 2
-      line: 182
+      line: 183
     - id: ext-model#what-an-extension-may-add
       title: What an extension may add
       level: 3
-      line: 184
+      line: 185
     - id: ext-model#what-an-extension-may-not-change
       title: What an extension may not change
       level: 3
-      line: 256
+      line: 257
     - id: ext-model#declaring-a-model
       title: Declaring a model
       level: 2
-      line: 306
+      line: 307
     - id: ext-model#the-model-file
       title: The model file
       level: 3
-      line: 308
+      line: 309
     - id: ext-model#the-selagraph-model-extension
       title: The Selagraph model extension
       level: 3
-      line: 441
+      line: 442
     - id: ext-model#model-documentation-comments
       title: Model documentation comments
       level: 3
-      line: 536
+      line: 537
     - id: ext-model#model-annotations
       title: Model annotations
       level: 3
-      line: 582
+      line: 583
     - id: ext-model#classes-and-slots
       title: Classes and slots
       level: 3
-      line: 640
+      line: 641
     - id: ext-model#constraints
       title: Constraints
       level: 3
-      line: 711
+      line: 712
     - id: ext-model#instances-mappings-and-transforms
       title: Instances, mappings and transforms
       level: 3
-      line: 785
+      line: 830
     - id: ext-model#schema-import
       title: Schema import
       level: 3
-      line: 842
+      line: 887
     - id: ext-model#the-document-profile
       title: The document profile
       level: 2
-      line: 881
+      line: 926
     - id: ext-model#the-profile-block
       title: The profile block
       level: 3
-      line: 890
+      line: 935
     - id: ext-model#role
       title: Role
       level: 3
-      line: 974
+      line: 1019
     - id: ext-model#content-model
       title: Content model
       level: 3
-      line: 1051
+      line: 1096
     - id: ext-model#region
       title: Region
       level: 3
-      line: 1138
+      line: 1183
     - id: ext-model#function-declarations
       title: Function declarations
       level: 3
-      line: 1216
+      line: 1261
     - id: ext-model#surface-and-projection-declarations
       title: Surface and projection declarations
       level: 3
-      line: 1266
+      line: 1311
     - id: ext-model#configuration-metadata-and-shorthand
       title: Configuration, metadata and shorthand
       level: 3
-      line: 1323
+      line: 1368
     - id: ext-model#canonical-lml-profiles-and-external-model-libraries
       title: Canonical LML profiles and external model libraries
       level: 2
-      line: 1396
+      line: 1441
     - id: ext-model#profiles-are-models
       title: Profiles are models
       level: 3
-      line: 1398
+      line: 1443
     - id: ext-model#the-selagraph-profile-model
       title: The Selagraph profile model
       level: 3
-      line: 1526
+      line: 1571
     - id: ext-model#external-model-libraries-and-the-primmel-profile
       title: External model libraries and the Primmel profile
       level: 3
-      line: 1610
+      line: 1655
     - id: ext-model#importing-the-model
       title: Importing the model
       level: 2
-      line: 1682
+      line: 1727
     - id: ext-model#use-by-name-and-by-path
       title: Use by name and by path
       level: 3
-      line: 1684
+      line: 1729
     - id: ext-model#resolution-and-conflicts
       title: Resolution and conflicts
       level: 3
-      line: 1744
+      line: 1789
     - id: ext-model#versioning
       title: Versioning
       level: 3
-      line: 1806
+      line: 1851
     - id: ext-model#profile-requirements
       title: Profile requirements
       level: 3
-      line: 1876
+      line: 1921
     - id: ext-model#the-model-registry-and-the-lockfile
       title: The model registry and the lockfile
       level: 2
-      line: 1934
+      line: 1979
     - id: ext-model#the-registry
       title: The registry
       level: 3
-      line: 1936
+      line: 1981
     - id: ext-model#the-lockfile
       title: The lockfile
       level: 3
-      line: 1970
+      line: 2015
     - id: ext-model#namespace-alignment
       title: Namespace alignment
       level: 2
-      line: 2004
+      line: 2049
     - id: ext-model#alignment
       title: Alignment
       level: 3
-      line: 2006
+      line: 2051
     - id: ext-model#a-worked-model
       title: A worked model
       level: 2
-      line: 2043
+      line: 2088
     - id: ext-model#the-model
       title: The model
       level: 3
-      line: 2045
+      line: 2090
     - id: ext-model#testing-a-model
       title: Testing a model
       level: 3
-      line: 2156
+      line: 2201
   ext-surfaces:
     source: sources/ext-surfaces/document.adoc
     clauses:
     - id: ext-surfaces#introduction
       title: Introduction
       level: 2
-      line: 20
+      line: 21
     - id: ext-surfaces#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 32
+      line: 33
     - id: ext-surfaces#conformance
       title: Conformance
       level: 2
-      line: 1358
+      line: 1359
     - id: ext-surfaces#how-to-read-this-document
       title: How to read this document
       level: 3
-      line: 55
+      line: 56
     - id: ext-surfaces#the-surface-contract
       title: The surface contract
       level: 2
-      line: 122
+      line: 123
     - id: ext-surfaces#what-a-surface-is
       title: What a surface is
       level: 3
-      line: 124
+      line: 125
     - id: ext-surfaces#declaring-a-surface
       title: Declaring a surface
       level: 3
-      line: 178
+      line: 179
     - id: ext-surfaces#round-trip
       title: Round trip
       level: 3
-      line: 232
+      line: 233
     - id: ext-surfaces#document-surfaces
       title: Document surfaces
       level: 2
-      line: 265
+      line: 266
     - id: ext-surfaces#the-native-syntax
       title: The native syntax
       level: 3
-      line: 267
+      line: 268
     - id: ext-surfaces#asciidoc-markdown-and-restructuredtext
       title: AsciiDoc, Markdown and reStructuredText
       level: 3
-      line: 302
+      line: 303
     - id: ext-surfaces#cham
       title: CHAM
       level: 3
-      line: 358
+      line: 359
     - id: ext-surfaces#ascii-surfaces
       title: ASCII surfaces
       level: 2
-      line: 386
+      line: 387
     - id: ext-surfaces#asciimath
       title: asciimath
       level: 3
-      line: 388
+      line: 389
     - id: ext-surfaces#asciiunits
       title: asciiunits
       level: 3
-      line: 427
+      line: 428
     - id: ext-surfaces#asciichem
       title: asciichem
       level: 3
-      line: 459
+      line: 460
     - id: ext-surfaces#a-pubid-string
       title: A pubid string
       level: 3
-      line: 491
+      line: 492
     - id: ext-surfaces#mermaid-and-plantuml
       title: Mermaid and PlantUML
       level: 3
-      line: 538
+      line: 539
     - id: ext-surfaces#data-blocks-and-formats
       title: Data blocks and formats
       level: 2
-      line: 598
+      line: 599
     - id: ext-surfaces#a-data-block
       title: A data block
       level: 3
-      line: 600
+      line: 601
     - id: ext-surfaces#the-canonical-lml-format
       title: The canonical LML format
       level: 3
-      line: 666
+      line: 667
     - id: ext-surfaces#the-table-format
       title: The table format
       level: 3
-      line: 732
+      line: 733
     - id: ext-surfaces#data-from-a-file
       title: Data from a file
       level: 3
-      line: 783
+      line: 784
     - id: ext-surfaces#wire-mappings
       title: Wire mappings
       level: 2
-      line: 821
+      line: 822
     - id: ext-surfaces#the-mapping
       title: The mapping
       level: 3
-      line: 823
+      line: 824
     - id: ext-surfaces#inclusion-and-embedding
       title: Inclusion and embedding
       level: 2
-      line: 873
+      line: 874
     - id: ext-surfaces#include
       title: Include
       level: 3
-      line: 875
+      line: 876
     - id: ext-surfaces#embedding
       title: Embedding
       level: 3
-      line: 920
+      line: 921
     - id: ext-surfaces#resolution-and-diagnostics
       title: Resolution and diagnostics
       level: 3
-      line: 971
+      line: 972
     - id: ext-surfaces#identity
       title: Identity
       level: 2
-      line: 1027
+      line: 1028
     - id: ext-surfaces#the-identity-of-an-instance
       title: The identity of an instance
       level: 3
-      line: 1029
+      line: 1030
     - id: ext-surfaces#data-with-a-schema
       title: Data with a schema
       level: 2
-      line: 1091
+      line: 1092
     - id: ext-surfaces#a-data-block-with-a-schema
       title: A data block with a schema
       level: 3
-      line: 1093
+      line: 1094
     - id: ext-surfaces#round-trip-classes-and-loss-reports
       title: Round-trip classes and loss reports
       level: 2
-      line: 1176
+      line: 1177
     - id: ext-surfaces#round-trip-classes
       title: Round-trip classes
       level: 3
-      line: 1178
+      line: 1179
     - id: ext-surfaces#resources-and-attachments
       title: Resources and attachments
       level: 2
-      line: 1233
+      line: 1234
     - id: ext-surfaces#a-resource
       title: A resource
       level: 3
-      line: 1235
+      line: 1236
     - id: ext-surfaces#an-attachment
       title: An attachment
       level: 3
-      line: 1271
+      line: 1272
     - id: ext-surfaces#a-worked-example
       title: A worked example
       level: 2
-      line: 1309
+      line: 1310
     - id: ext-surfaces#a-document-with-a-surface-and-a-data-block
       title: A document with a surface and a data block
       level: 3
-      line: 1311
+      line: 1312
   ext-projections:
     source: sources/ext-projections/document.adoc
     clauses:
     - id: ext-projections#introduction
       title: Introduction
       level: 2
-      line: 20
+      line: 21
     - id: ext-projections#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 32
+      line: 33
     - id: ext-projections#conformance
       title: Conformance
       level: 2
-      line: 1047
+      line: 1048
     - id: ext-projections#how-to-read-this-document
       title: How to read this document
       level: 3
-      line: 55
+      line: 56
     - id: ext-projections#the-projection-contract
       title: The projection contract
       level: 2
-      line: 122
+      line: 123
     - id: ext-projections#what-a-projection-is
       title: What a projection is
       level: 3
-      line: 124
+      line: 125
     - id: ext-projections#declaring-a-projection
       title: Declaring a projection
       level: 3
-      line: 174
+      line: 175
     - id: ext-projections#chaining-projections
       title: Chaining projections
       level: 3
-      line: 221
+      line: 222
     - id: ext-projections#unknown-targets
       title: Unknown targets
       level: 3
-      line: 250
+      line: 251
     - id: ext-projections#materialization
       title: Materialization
       level: 2
-      line: 280
+      line: 281
     - id: ext-projections#wire-formats
       title: Wire formats
       level: 3
-      line: 282
+      line: 283
     - id: ext-projections#canonical-lml-export
       title: Canonical LML export
       level: 3
-      line: 340
+      line: 341
     - id: ext-projections#the-projection-matrix
       title: The projection matrix
       level: 3
-      line: 435
+      line: 436
     - id: ext-projections#the-json-ld-projection
       title: The JSON-LD projection
       level: 2
-      line: 474
+      line: 475
     - id: ext-projections#the-context-and-the-typed-tree
       title: The context and the typed tree
       level: 3
-      line: 476
+      line: 477
     - id: ext-projections#escaping
       title: Escaping
       level: 2
-      line: 554
+      line: 555
     - id: ext-projections#the-projection-escapes-its-syntax
       title: The projection escapes its syntax
       level: 3
-      line: 556
+      line: 557
     - id: ext-projections#raw-passthrough
       title: Raw passthrough
       level: 3
-      line: 588
+      line: 589
     - id: ext-projections#output-directives
       title: Output directives
       level: 2
-      line: 623
+      line: 624
     - id: ext-projections#targets
       title: Targets
       level: 3
-      line: 625
+      line: 626
     - id: ext-projections#fonts
       title: Fonts
       level: 3
-      line: 689
+      line: 690
     - id: ext-projections#page-flow
       title: Page flow
       level: 3
-      line: 762
+      line: 763
     - id: ext-projections#styling-hooks
       title: Styling hooks
       level: 3
-      line: 830
+      line: 831
     - id: ext-projections#views
       title: Views
       level: 2
-      line: 883
+      line: 884
     - id: ext-projections#the-view-is-the-default-projection
       title: The view is the default projection
       level: 3
-      line: 885
+      line: 886
     - id: ext-projections#accessible-projections
       title: Accessible projections
       level: 3
-      line: 941
+      line: 942
     - id: ext-projections#a-worked-example
       title: A worked example
       level: 2
-      line: 988
+      line: 989
     - id: ext-projections#a-model-with-two-projections
       title: A model with two projections
       level: 3
-      line: 990
+      line: 991
   ext-templates:
     source: sources/ext-templates/document.adoc
     clauses:
     - id: ext-templates#introduction
       title: Introduction
       level: 2
-      line: 19
+      line: 20
     - id: ext-templates#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 30
+      line: 31
     - id: ext-templates#conformance
       title: Conformance
       level: 2
-      line: 922
+      line: 923
     - id: ext-templates#how-to-read-this-document
       title: How to read this document
       level: 3
-      line: 59
+      line: 60
     - id: ext-templates#the-extension-contract
       title: The extension contract
       level: 2
-      line: 103
+      line: 104
     - id: ext-templates#what-a-model-may-declare
       title: What a model may declare
       level: 3
-      line: 105
+      line: 106
     - id: ext-templates#what-a-model-may-not-do
       title: What a model may not do
       level: 3
-      line: 173
+      line: 174
     - id: ext-templates#template-declarations
       title: Template declarations
       level: 2
-      line: 219
+      line: 220
     - id: ext-templates#the-declaration
       title: The declaration
       level: 3
-      line: 221
+      line: 222
     - id: ext-templates#parameters
       title: Parameters
       level: 3
-      line: 284
+      line: 285
     - id: ext-templates#block-parameters
       title: Block parameters
       level: 3
-      line: 338
+      line: 339
     - id: ext-templates#named-slots
       title: Named slots
       level: 3
-      line: 379
+      line: 380
     - id: ext-templates#the-result-type
       title: The result type
       level: 3
-      line: 427
+      line: 428
     - id: ext-templates#template-calls
       title: Template calls
       level: 2
-      line: 482
+      line: 483
     - id: ext-templates#the-call
       title: The call
       level: 3
-      line: 484
+      line: 485
     - id: ext-templates#a-call-is-an-expression
       title: A call is an expression
       level: 3
-      line: 538
+      line: 539
     - id: ext-templates#views
       title: Views
       level: 2
-      line: 572
+      line: 573
     - id: ext-templates#the-view-declaration
       title: The view declaration
       level: 3
-      line: 574
+      line: 575
     - id: ext-templates#view-and-output-directives
       title: View and output directives
       level: 3
-      line: 635
+      line: 636
     - id: ext-templates#type-checking-and-errors
       title: Type checking and errors
       level: 2
-      line: 672
+      line: 673
     - id: ext-templates#argument-types
       title: Argument types
       level: 3
-      line: 674
+      line: 675
     - id: ext-templates#arity
       title: Arity
       level: 3
-      line: 717
+      line: 718
     - id: ext-templates#content-and-slots
       title: Content and slots
       level: 3
-      line: 754
+      line: 755
     - id: ext-templates#recursion
       title: Recursion
       level: 2
-      line: 796
+      line: 797
     - id: ext-templates#self-referential-templates
       title: Self-referential templates
       level: 3
-      line: 798
+      line: 799
     - id: ext-templates#a-worked-example
       title: A worked example
       level: 2
-      line: 849
+      line: 850
     - id: ext-templates#a-model-a-template-a-view-and-a-document
       title: A model, a template, a view and a document
       level: 3
-      line: 851
+      line: 852
   ext-rules:
     source: sources/ext-rules/document.adoc
     clauses:
     - id: ext-rules#introduction
       title: Introduction
       level: 2
-      line: 20
+      line: 21
     - id: ext-rules#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 33
+      line: 34
     - id: ext-rules#conformance
       title: Conformance
       level: 2
-      line: 688
+      line: 716
     - id: ext-rules#how-to-read-this-document
       title: How to read this document
       level: 3
-      line: 58
+      line: 59
     - id: ext-rules#rules
       title: Rules
       level: 2
-      line: 108
+      line: 109
     - id: ext-rules#the-rule-declaration
       title: The rule declaration
       level: 3
-      line: 110
+      line: 111
     - id: ext-rules#selection-and-splice
       title: Selection and splice
       level: 3
-      line: 186
+      line: 187
     - id: ext-rules#order-and-recursion
       title: Order and recursion
       level: 3
-      line: 258
+      line: 259
     - id: ext-rules#assertions
       title: Assertions
       level: 2
-      line: 311
+      line: 312
     - id: ext-rules#assertions-in-a-model
       title: Assertions in a model
       level: 3
-      line: 370
+      line: 371
     - id: ext-rules#validation
       title: Validation
       level: 2
-      line: 414
+      line: 415
     - id: ext-rules#the-constraints-checked
       title: The constraints checked
       level: 3
-      line: 416
+      line: 417
     - id: ext-rules#the-fields-of-a-diagnostic
       title: The fields of a diagnostic
       level: 3
-      line: 517
+      line: 545
     - id: ext-rules#normalizations
       title: Normalizations
       level: 3
-      line: 573
+      line: 601
     - id: ext-rules#a-worked-example
       title: A worked example
       level: 2
-      line: 624
+      line: 652
     - id: ext-rules#a-model-that-derives-and-validates
       title: A model that derives and validates
       level: 3
-      line: 626
+      line: 654
   ext-types:
     source: sources/ext-types/document.adoc
     clauses:
     - id: ext-types#introduction
       title: Introduction
       level: 2
-      line: 19
+      line: 20
     - id: ext-types#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 30
+      line: 31
     - id: ext-types#conformance
       title: Conformance
       level: 2
-      line: 979
+      line: 980
     - id: ext-types#how-to-read-this-document
       title: How to read this document
       level: 3
-      line: 52
+      line: 53
     - id: ext-types#the-extension-contract
       title: The extension contract
       level: 2
-      line: 114
+      line: 115
     - id: ext-types#what-a-model-may-add
       title: What a model may add
       level: 3
-      line: 116
+      line: 117
     - id: ext-types#what-a-model-may-not-change
       title: What a model may not change
       level: 3
-      line: 178
+      line: 179
     - id: ext-types#value-types
       title: Value types
       level: 2
-      line: 217
+      line: 218
     - id: ext-types#the-value-algebra
       title: The value algebra
       level: 3
-      line: 219
+      line: 220
     - id: ext-types#numbers-and-quantities
       title: Numbers and quantities
       level: 3
-      line: 265
+      line: 266
     - id: ext-types#dates-intervals-and-eras
       title: Dates, intervals and eras
       level: 3
-      line: 352
+      line: 353
     - id: ext-types#formulas
       title: Formulas
       level: 3
-      line: 430
+      line: 431
     - id: ext-types#versions
       title: Versions
       level: 3
-      line: 494
+      line: 495
     - id: ext-types#type-checking
       title: Type checking
       level: 2
-      line: 565
+      line: 566
     - id: ext-types#value-types-and-model-classes
       title: Value types and model classes
       level: 3
-      line: 567
+      line: 568
     - id: ext-types#strictness
       title: Strictness
       level: 3
-      line: 627
+      line: 628
     - id: ext-types#equality
       title: Equality
       level: 3
-      line: 681
+      line: 682
     - id: ext-types#conversions
       title: Conversions
       level: 3
-      line: 721
+      line: 722
     - id: ext-types#unresolved-values
       title: Unresolved values
       level: 2
-      line: 764
+      line: 765
     - id: ext-types#preserving-an-unresolved-value
       title: Preserving an unresolved value
       level: 3
-      line: 766
+      line: 767
     - id: ext-types#message-formatting
       title: Message formatting
       level: 3
-      line: 813
+      line: 814
     - id: ext-types#transliteration
       title: Transliteration
       level: 3
-      line: 879
+      line: 880
     - id: ext-types#a-worked-example
       title: A worked example
       level: 2
-      line: 926
+      line: 927
     - id: ext-types#a-document-of-quantities-dates-and-a-formula
       title: A document of quantities, dates and a formula
       level: 3
-      line: 928
+      line: 929
   ext-security:
     source: sources/ext-security/document.adoc
     clauses:
     - id: ext-security#introduction
       title: Introduction
       level: 2
-      line: 20
+      line: 21
     - id: ext-security#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 34
+      line: 35
     - id: ext-security#conformance
       title: Conformance
       level: 2
-      line: 1210
+      line: 1211
     - id: ext-security#how-to-read-this-document
       title: How to read this document
       level: 3
-      line: 58
+      line: 59
     - id: ext-security#the-extension-contract
       title: The extension contract
       level: 2
-      line: 116
+      line: 117
     - id: ext-security#what-a-model-may-declare
       title: What a model may declare
       level: 3
-      line: 118
+      line: 119
     - id: ext-security#what-a-model-may-not-change
       title: What a model may not change
       level: 3
-      line: 167
+      line: 168
     - id: ext-security#the-security-declaration-surface
       title: The security declaration surface
       level: 2
-      line: 211
+      line: 212
     - id: ext-security#the-reserved-slots-and-options
       title: The reserved slots and options
       level: 3
-      line: 213
+      line: 214
     - id: ext-security#classification
       title: Classification
       level: 2
-      line: 262
+      line: 263
     - id: ext-security#levels-and-scoping
       title: Levels and scoping
       level: 3
-      line: 264
+      line: 265
     - id: ext-security#effective-classification
       title: Effective classification
       level: 3
-      line: 335
+      line: 336
     - id: ext-security#protection
       title: Protection
       level: 2
-      line: 396
+      line: 397
     - id: ext-security#protected-content
       title: Protected content
       level: 3
-      line: 398
+      line: 399
     - id: ext-security#stored-and-immutable-content
       title: Stored and immutable content
       level: 3
-      line: 448
+      line: 449
     - id: ext-security#chain-anchors
       title: Chain anchors
       level: 2
-      line: 503
+      line: 504
     - id: ext-security#the-anchor
       title: The anchor
       level: 3
-      line: 505
+      line: 506
     - id: ext-security#verification
       title: Verification
       level: 3
-      line: 548
+      line: 549
     - id: ext-security#capabilities-and-policy
       title: Capabilities and policy
       level: 2
-      line: 591
+      line: 592
     - id: ext-security#capabilities
       title: Capabilities
       level: 3
-      line: 593
+      line: 594
     - id: ext-security#policy-rules
       title: Policy rules
       level: 3
-      line: 640
+      line: 641
     - id: ext-security#algorithms-escrow-and-rotation
       title: Algorithms, escrow and rotation
       level: 2
-      line: 694
+      line: 695
     - id: ext-security#the-admitted-algorithms
       title: The admitted algorithms
       level: 3
-      line: 696
+      line: 697
     - id: ext-security#escrow-and-rotation
       title: Escrow and rotation
       level: 3
-      line: 742
+      line: 743
     - id: ext-security#materialization-views
       title: Materialization views
       level: 2
-      line: 783
+      line: 784
     - id: ext-security#the-views
       title: The views
       level: 3
-      line: 785
+      line: 786
     - id: ext-security#the-trust-boundary
       title: The trust boundary
       level: 3
-      line: 838
+      line: 839
     - id: ext-security#group-keys-and-key-declarations
       title: Group keys and key declarations
       level: 2
-      line: 880
+      line: 881
     - id: ext-security#key-declarations-and-group-keys
       title: Key declarations and group keys
       level: 3
-      line: 882
+      line: 883
     - id: ext-security#threshold-and-timed-declassification
       title: Threshold and timed declassification
       level: 3
-      line: 941
+      line: 942
     - id: ext-security#deterministic-encryption-and-content-addresses
       title: Deterministic encryption and content addresses
       level: 2
-      line: 989
+      line: 990
     - id: ext-security#deterministic-encryption
       title: Deterministic encryption
       level: 3
-      line: 991
+      line: 992
     - id: ext-security#content-addressed-storage-and-muted-content
       title: Content-addressed storage and muted content
       level: 3
-      line: 1026
+      line: 1027
     - id: ext-security#conflict-resolution-in-a-protected-document
       title: Conflict resolution in a protected document
       level: 2
-      line: 1063
+      line: 1064
     - id: ext-security#conflicts
       title: Conflicts
       level: 3
-      line: 1065
+      line: 1066
     - id: ext-security#the-merge-driver
       title: The merge driver
       level: 3
-      line: 1101
+      line: 1102
     - id: ext-security#a-worked-example
       title: A worked example
       level: 2
-      line: 1143
+      line: 1144
     - id: ext-security#a-protected-document
       title: A protected document
       level: 3
-      line: 1145
+      line: 1146
   ext-annotation:
     source: sources/ext-annotation/document.adoc
     clauses:
     - id: ext-annotation#introduction
       title: Introduction
       level: 2
-      line: 19
+      line: 20
     - id: ext-annotation#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 31
+      line: 32
     - id: ext-annotation#conformance
       title: Conformance
       level: 2
-      line: 849
+      line: 850
     - id: ext-annotation#how-to-read-this-document
       title: How to read this document
       level: 3
-      line: 52
+      line: 53
     - id: ext-annotation#the-extension-contract
       title: The extension contract
       level: 2
-      line: 109
+      line: 110
     - id: ext-annotation#what-a-profile-declares
       title: What a profile declares
       level: 3
-      line: 111
+      line: 112
     - id: ext-annotation#what-a-profile-may-not-change
       title: What a profile may not change
       level: 3
-      line: 168
+      line: 169
     - id: ext-annotation#the-base-annotation-model
       title: The base annotation model
       level: 2
-      line: 198
+      line: 199
     - id: ext-annotation#the-text-and-the-text-block
       title: The text and the text block
       level: 3
-      line: 200
+      line: 201
     - id: ext-annotation#markers-and-targets
       title: Markers and targets
       level: 3
-      line: 238
+      line: 239
     - id: ext-annotation#entries-and-kinds
       title: Entries and kinds
       level: 3
-      line: 282
+      line: 283
     - id: ext-annotation#layers-sections-and-natures
       title: Layers, sections and natures
       level: 3
-      line: 329
+      line: 330
     - id: ext-annotation#registries-and-hierarchy
       title: Registries and hierarchy
       level: 3
-      line: 400
+      line: 401
     - id: ext-annotation#cham
       title: CHAM
       level: 2
-      line: 442
+      line: 443
     - id: ext-annotation#the-file-structure
       title: The file structure
       level: 3
-      line: 444
+      line: 445
     - id: ext-annotation#frontmatter
       title: Frontmatter
       level: 3
-      line: 487
+      line: 488
     - id: ext-annotation#text-blocks-and-markers
       title: Text blocks and markers
       level: 3
-      line: 521
+      line: 522
     - id: ext-annotation#annotation-entries
       title: Annotation entries
       level: 3
-      line: 559
+      line: 560
     - id: ext-annotation#the-kinds
       title: The kinds
       level: 3
-      line: 586
+      line: 587
     - id: ext-annotation#the-three-layers
       title: The three layers
       level: 3
-      line: 633
+      line: 634
     - id: ext-annotation#registries-and-textual-criticism
       title: Registries and textual criticism
       level: 3
-      line: 665
+      line: 666
     - id: ext-annotation#declaring-a-new-profile
       title: Declaring a new profile
       level: 2
-      line: 721
+      line: 722
     - id: ext-annotation#kinds-an-open-enumeration
       title: 'Kinds: an open enumeration'
       level: 3
-      line: 723
+      line: 724
     - id: ext-annotation#natures-and-registries
       title: Natures and registries
       level: 3
-      line: 774
+      line: 775
     - id: ext-annotation#a-worked-example
       title: A worked example
       level: 2
-      line: 802
+      line: 803
     - id: ext-annotation#a-cham-text-with-a-profile
       title: A CHAM text with a profile
       level: 3
-      line: 804
+      line: 805
   ext-domains:
     source: sources/ext-domains/document.adoc
     clauses:
     - id: ext-domains#introduction
       title: Introduction
       level: 2
-      line: 20
+      line: 21
     - id: ext-domains#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 32
+      line: 33
     - id: ext-domains#conformance
       title: Conformance
       level: 2
-      line: 1721
+      line: 1722
     - id: ext-domains#how-to-read-this-document
       title: How to read this document
       level: 3
-      line: 60
+      line: 61
     - id: ext-domains#the-extension-contract
       title: The extension contract
       level: 2
-      line: 116
+      line: 117
     - id: ext-domains#what-a-domain-model-provides
       title: What a domain model provides
       level: 3
-      line: 118
+      line: 119
     - id: ext-domains#what-a-domain-model-may-not-change
       title: What a domain model may not change
       level: 3
-      line: 194
+      line: 195
     - id: ext-domains#document-semantics
       title: Document semantics
       level: 2
-      line: 225
+      line: 226
     - id: ext-domains#the-document-model
       title: The document model
       level: 3
-      line: 227
+      line: 228
     - id: ext-domains#requirements-and-conformance-tests
       title: Requirements and conformance tests
       level: 3
-      line: 304
+      line: 305
     - id: ext-domains#change-and-review
       title: Change and review
       level: 3
-      line: 375
+      line: 376
     - id: ext-domains#index
       title: Index
       level: 3
-      line: 432
+      line: 433
     - id: ext-domains#table-of-contents
       title: Table of contents
       level: 3
-      line: 514
+      line: 515
     - id: ext-domains#footnotes-forms-admonitions-tables-figures
       title: Footnotes, forms, admonitions, tables, figures
       level: 3
-      line: 571
+      line: 572
     - id: ext-domains#numbering-and-title-variants
       title: Numbering and title variants
       level: 3
-      line: 674
+      line: 675
     - id: ext-domains#boilerplate-concepts-links-and-citations
       title: Boilerplate, concepts, links and citations
       level: 3
-      line: 731
+      line: 732
     - id: ext-domains#knowledge-semantics
       title: Knowledge semantics
       level: 2
-      line: 806
+      line: 807
     - id: ext-domains#terminology
       title: Terminology
       level: 3
-      line: 808
+      line: 809
     - id: ext-domains#bibliography
       title: Bibliography
       level: 3
-      line: 864
+      line: 865
     - id: ext-domains#identifiers
       title: Identifiers
       level: 3
-      line: 913
+      line: 914
     - id: ext-domains#code-lists-and-symbol-sort
       title: Code lists and symbol sort
       level: 3
-      line: 974
+      line: 975
     - id: ext-domains#quantitative-temporal-and-version-semantics
       title: Quantitative, temporal and version semantics
       level: 2
-      line: 1024
+      line: 1025
     - id: ext-domains#mathematics
       title: Mathematics
       level: 3
-      line: 1026
+      line: 1027
     - id: ext-domains#units-and-quantities
       title: Units and quantities
       level: 3
-      line: 1066
+      line: 1067
     - id: ext-domains#chemistry
       title: Chemistry
       level: 3
-      line: 1113
+      line: 1114
     - id: ext-domains#dates-and-calendars
       title: Dates and calendars
       level: 3
-      line: 1157
+      line: 1158
     - id: ext-domains#versions
       title: Versions
       level: 3
-      line: 1197
+      line: 1198
     - id: ext-domains#visual-semantics
       title: Visual semantics
       level: 2
-      line: 1241
+      line: 1242
     - id: ext-domains#diagrams
       title: Diagrams
       level: 3
-      line: 1243
+      line: 1244
     - id: ext-domains#vector-raster-matrix-and-claricle
       title: Vector, raster, matrix and claricle
       level: 3
-      line: 1284
+      line: 1285
     - id: ext-domains#fonts-and-geospatial-features
       title: Fonts and geospatial features
       level: 3
-      line: 1332
+      line: 1333
     - id: ext-domains#governance-semantics
       title: Governance semantics
       level: 2
-      line: 1392
+      line: 1393
     - id: ext-domains#the-edoxen-model
       title: The edoxen model
       level: 3
-      line: 1394
+      line: 1395
     - id: ext-domains#decisions-and-resolutions
       title: Decisions and resolutions
       level: 3
-      line: 1464
+      line: 1465
     - id: ext-domains#profile-extensions
       title: Profile extensions
       level: 3
-      line: 1520
+      line: 1521
     - id: ext-domains#declaring-a-domain-model
       title: Declaring a domain model
       level: 2
-      line: 1562
+      line: 1563
     - id: ext-domains#the-model-file
       title: The model file
       level: 3
-      line: 1564
+      line: 1565
     - id: ext-domains#testing-a-domain-model
       title: Testing a domain model
       level: 3
-      line: 1629
+      line: 1630
     - id: ext-domains#a-worked-example
       title: A worked example
       level: 2
-      line: 1662
+      line: 1663
     - id: ext-domains#a-document-across-three-domains
       title: A document across three domains
       level: 3
-      line: 1664
+      line: 1665
   ext-change:
     source: sources/ext-change/document.adoc
     clauses:
     - id: ext-change#introduction
       title: Introduction
       level: 2
-      line: 19
+      line: 20
     - id: ext-change#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 33
+      line: 34
     - id: ext-change#conformance
       title: Conformance
       level: 2
-      line: 333
+      line: 334
     - id: ext-change#how-to-read-this-document
       title: How to read this document
       level: 3
-      line: 62
+      line: 63
     - id: ext-change#semantic-diff
       title: Semantic diff
       level: 2
-      line: 100
+      line: 101
     - id: ext-change#the-diff
       title: The diff
       level: 3
-      line: 102
+      line: 103
     - id: ext-change#the-canonical-diff
       title: The canonical diff
       level: 3
-      line: 152
+      line: 153
     - id: ext-change#three-way-merge
       title: Three-way merge
       level: 2
-      line: 189
+      line: 190
     - id: ext-change#the-merge
       title: The merge
       level: 3
-      line: 191
+      line: 192
     - id: ext-change#change-set-and-review
       title: Change set and review
       level: 2
-      line: 243
+      line: 244
     - id: ext-change#the-change-set
       title: The change set
       level: 3
-      line: 245
+      line: 246
     - id: ext-change#review-annotation
       title: Review annotation
       level: 3
-      line: 282
+      line: 283
   ext-collection:
     source: sources/ext-collection/document.adoc
     clauses:
     - id: ext-collection#introduction
       title: Introduction
       level: 2
-      line: 19
+      line: 20
     - id: ext-collection#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 30
+      line: 31
     - id: ext-collection#conformance
       title: Conformance
       level: 2
-      line: 289
+      line: 290
     - id: ext-collection#how-to-read-this-document
       title: How to read this document
       level: 3
-      line: 53
+      line: 54
     - id: ext-collection#the-collection
       title: The collection
       level: 2
-      line: 87
+      line: 88
     - id: ext-collection#a-collection
       title: A collection
       level: 3
-      line: 89
+      line: 90
     - id: ext-collection#a-member
       title: A member
       level: 3
-      line: 136
+      line: 137
     - id: ext-collection#cross-document-references
       title: Cross-document references
       level: 2
-      line: 190
+      line: 191
     - id: ext-collection#the-reference
       title: The reference
       level: 3
-      line: 192
+      line: 193
     - id: ext-collection#the-publication-projection
       title: The publication projection
       level: 2
-      line: 226
+      line: 227
     - id: ext-collection#one-publication
       title: One publication
       level: 3
-      line: 228
+      line: 229
     - id: ext-collection#a-worked-example
       title: A worked example
       level: 2
-      line: 261
+      line: 262
     - id: ext-collection#a-collection-of-three-documents
       title: A collection of three documents
       level: 3
-      line: 263
+      line: 264
   r7:
     source: sources/r7/document.adoc
     clauses:
     - id: r7#introduction
       title: Introduction
       level: 2
-      line: 19
+      line: 20
     - id: r7#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 36
+      line: 37
     - id: r7#conformance
       title: Conformance
       level: 2
-      line: 317
+      line: 342
     - id: r7#notation
       title: Notation
       level: 3
-      line: 59
+      line: 60
     - id: r7#lexical-model
       title: Lexical model
       level: 2
-      line: 73
+      line: 74
     - id: r7#characters-and-lines
       title: Characters and lines
       level: 3
-      line: 75
+      line: 76
     - id: r7#comments
       title: Comments
       level: 3
-      line: 88
+      line: 89
     - id: r7#names-and-identifiers
       title: Names and identifiers
       level: 3
-      line: 98
+      line: 99
     - id: r7#literals
       title: Literals
       level: 3
-      line: 112
+      line: 113
     - id: r7#the-document
       title: The document
       level: 2
-      line: 135
+      line: 136
     - id: r7#profile-declarations
       title: Profile declarations
       level: 2
-      line: 162
+      line: 163
     - id: r7#headings
       title: Headings
       level: 2
-      line: 195
+      line: 196
     - id: r7#declarations-and-values
       title: Declarations and values
       level: 2
-      line: 209
+      line: 210
     - id: r7#blocks-and-components
       title: Blocks and components
       level: 2
-      line: 228
+      line: 229
     - id: r7#inline-constructs-and-references
       title: Inline constructs and references
       level: 2
-      line: 248
+      line: 249
     - id: r7#expressions
       title: Expressions
       level: 2
-      line: 261
+      line: 262
     - id: r7#error-recovery
       title: Error recovery
       level: 2
-      line: 285
+      line: 286
     - id: r7#recovery-boundaries
       title: Recovery boundaries
       level: 3
-      line: 287
+      line: 288
+    - id: r7#standalone-grammar-artifact
+      title: Standalone grammar artifact
+      level: 2
+      line: 318
   interchange:
     source: sources/ext-interchange/document.adoc
     clauses:
     - id: interchange#introduction
       title: Introduction
       level: 2
-      line: 20
+      line: 21
     - id: interchange#purpose-and-scope
       title: Purpose and scope
       level: 3
-      line: 45
+      line: 46
     - id: interchange#conformance
       title: Conformance
       level: 2
-      line: 1779
+      line: 1783
     - id: interchange#how-to-read-this-document
       title: How to read this document
       level: 3
-      line: 78
+      line: 79
     - id: interchange#the-interchange-interface
       title: The interchange interface
       level: 2
-      line: 189
+      line: 190
     - id: interchange#the-core-is-canonical-lml
       title: The core is canonical LML
       level: 3
-      line: 191
+      line: 192
     - id: interchange#profiles-are-models-not-keywords
       title: Profiles are models, not keywords
       level: 3
-      line: 224
+      line: 225
     - id: interchange#reserved-namespaces
       title: Reserved namespaces
       level: 3
-      line: 294
+      line: 295
     - id: interchange#the-asymmetry
       title: The asymmetry
       level: 3
-      line: 316
+      line: 317
     - id: interchange#no-loss-no-reimplementation
       title: No loss, no reimplementation
       level: 3
-      line: 351
+      line: 352
     - id: interchange#the-profile-model-and-its-manifest
       title: The profile model and its manifest
       level: 2
-      line: 399
+      line: 400
     - id: interchange#profile-manifest
       title: The Profile class
       level: 3
-      line: 401
+      line: 402
     - id: interchange#mixed-profile
       title: Declaring a profile in a document
       level: 3
-      line: 560
+      line: 561
     - id: interchange#capability-negotiation
       title: Capability negotiation
       level: 3
-      line: 666
+      line: 667
     - id: interchange#full-canonical-lml-1-0-support-contract
       title: Full canonical LML 1.0 support contract
       level: 2
-      line: 731
+      line: 732
     - id: interchange#core-lml
       title: The constructs of canonical LML
       level: 3
-      line: 733
+      line: 734
     - id: interchange#canonical-form
       title: The fixed point
       level: 3
-      line: 844
+      line: 845
     - id: interchange#unknown-profile
       title: Preservation of a foreign profile
       level: 3
-      line: 906
+      line: 907
     - id: interchange#the-interchange-conformance-classes
       title: The interchange conformance classes
       level: 3
-      line: 968
+      line: 969
     - id: interchange#selm-profile
       title: The Selagraph profile (selm:)
       level: 2
-      line: 1007
+      line: 1008
     - id: interchange#the-profile
       title: The profile
       level: 3
-      line: 1009
+      line: 1010
     - id: interchange#the-selagraph-profile-model
       title: The Selagraph profile model
       level: 3
-      line: 1081
+      line: 1082
     - id: interchange#lossless-selm-round-trip
       title: Lossless .selm round-trip
       level: 3
-      line: 1253
+      line: 1257
     - id: interchange#the-primmel-profile-as-an-external-model-library
       title: The Primmel profile as an external model library
       level: 2
-      line: 1365
+      line: 1369
     - id: interchange#primmel-profile
       title: The Primmel profile
       level: 3
-      line: 1367
+      line: 1371
     - id: interchange#embedding-the-profile-model-library
       title: Embedding the profile model library
       level: 3
-      line: 1428
+      line: 1432
     - id: interchange#the-evaluator-delegation-boundary
       title: The evaluator delegation boundary
       level: 3
-      line: 1490
+      line: 1494
     - id: interchange#foreign-profiles
       title: Foreign profiles
       level: 2
-      line: 1579
+      line: 1583
     - id: interchange#an-unknown-profile-is-preserved
       title: An unknown profile is preserved
       level: 3
-      line: 1581
+      line: 1585
     - id: interchange#no-silent-reinterpretation
       title: No silent reinterpretation
       level: 3
-      line: 1645
+      line: 1649
     - id: interchange#canonical-lml-export
       title: Canonical LML export
       level: 2
-      line: 1665
+      line: 1669
     - id: interchange#the-export-projection
       title: The export projection
       level: 3
-      line: 1667
+      line: 1671
     - id: interchange#projecting-profile-instances
       title: Projecting profile instances
       level: 3
-      line: 1726
+      line: 1730
     - id: interchange#migration-and-interoperability
       title: Migration and interoperability
       level: 2
-      line: 1747
+      line: 1751
     - id: interchange#from-the-model-extension-to-profile-instances
       title: From the model extension to profile instances
       level: 3
-      line: 1749
+      line: 1753
     - id: interchange#from-subset-lml-import-to-canonical-lml-1-0
       title: From subset LML import to canonical LML 1.0
       level: 3
-      line: 1758
+      line: 1762
     - id: interchange#co-release-and-deprecation
       title: Co-release and deprecation
       level: 3
-      line: 1764
+      line: 1768

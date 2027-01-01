@@ -1,0 +1,97 @@
+{
+  "assetAdministrationShells": [
+    {
+      "modelType": "AssetAdministrationShell",
+      "id": "urn:example:aas:rice-shell",
+      "idShort": "RiceShell",
+      "assetInformation": {
+        "assetKind": "Instance",
+        "globalAssetId": "urn:example:asset:rice"
+      },
+      "submodels": [
+        {
+          "type": "ModelReference",
+          "keys": [{"type": "Submodel", "value": "urn:example:aas:rice-submodel"}]
+        }
+      ]
+    }
+  ],
+  "submodels": [
+    {
+      "modelType": "Submodel",
+      "id": "urn:example:aas:rice-submodel",
+      "idShort": "RiceSubmodel",
+      "kind": "Instance",
+      "submodelElements": [
+        {
+          "modelType": "Property",
+          "idShort": "MoistureLimit",
+          "valueType": "xs:double",
+          "value": "15.0",
+          "semanticId": {
+            "type": "ExternalReference",
+            "keys": [{"type": "GlobalReference", "value": "urn:example:semantic:moisture"}]
+          }
+        },
+        {
+          "modelType": "MultiLanguageProperty",
+          "idShort": "Title",
+          "value": [
+            {"language": "en", "text": "Rice"},
+            {"language": "de", "text": "Reis"}
+          ]
+        },
+        {
+          "modelType": "SubmodelElementCollection",
+          "idShort": "Defects",
+          "value": [
+            {
+              "modelType": "Range",
+              "idShort": "Tolerance",
+              "valueType": "xs:double",
+              "min": "0",
+              "max": "2.5"
+            }
+          ]
+        },
+        {
+          "modelType": "ReferenceElement",
+          "idShort": "SpecRef",
+          "value": {
+            "type": "ExternalReference",
+            "keys": [{"type": "GlobalReference", "value": "urn:example:spec:iso712"}]
+          }
+        },
+        {
+          "modelType": "File",
+          "idShort": "Image",
+          "contentType": "image/png",
+          "value": "/img/grain.png"
+        }
+      ]
+    }
+  ],
+  "conceptDescriptions": [
+    {
+      "modelType": "ConceptDescription",
+      "id": "urn:example:aas:cd:moisture",
+      "idShort": "Moisture",
+      "embeddedDataSpecifications": [
+        {
+          "dataSpecification": {
+            "type": "ExternalReference",
+            "keys": [{"type": "GlobalReference", "value": "urn:example:ds:iec61360"}]
+          },
+          "dataSpecificationContent": {
+            "modelType": "DataSpecificationIec61360",
+            "preferredName": [{"language": "en", "text": "Moisture content"}],
+            "shortName": [{"language": "en", "text": "Moisture"}],
+            "definition": [{"language": "en", "text": "Mass fraction of water."}],
+            "dataType": "xs:double",
+            "unit": "%"
+          }
+        }
+      ]
+    }
+  ]
+}

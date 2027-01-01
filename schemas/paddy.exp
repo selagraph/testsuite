@@ -1,0 +1,26 @@
+SCHEMA paddy;
+
+TYPE quantity = REAL;
+END_TYPE;
+
+TYPE colour = ENUMERATION OF (red, green);
+END_TYPE;
+
+TYPE choice = SELECT (paddy, quantity);
+END_TYPE;
+
+ENTITY paddy;
+  code : STRING;
+  mass : quantity;
+  moisture : OPTIONAL REAL;
+  tags : LIST [0:?] OF STRING;
+  colour : colour;
+  pick : choice;
+END_ENTITY;
+
+ENTITY grain
+  SUBTYPE OF (paddy);
+  variety : STRING;
+END_ENTITY;
+
+END_SCHEMA;

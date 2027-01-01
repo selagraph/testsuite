@@ -1,0 +1,179 @@
+# Selagraph Core II — Canonical LML profiles: the Selagraph profile is
+# native; a Primmel construct is preserved losslessly and its executable
+# semantics are delegated to the external evaluator (SG-Profile-004).
+cases:
+  - id: core-2/profiles/001
+    clause: core-2#foreign-profile-preservation-and-delegation
+    kind: diagnose
+    input: |
+      use primmel
+
+      {
+      type: primmel.requirement
+      id: req-1
+      statement: "The mass fraction of moisture shall not exceed 15 %."
+      obligation: shall
+      }
+    expect:
+      codes: [SG-Profile-004]
+      nodes: [primmel.requirement]
+      preserved: The mass fraction of moisture shall not exceed 15 %.
+  - id: core-2/profiles/002
+    clause: core-2#foreign-profile-preservation-and-delegation
+    kind: diagnose
+    input: |
+      use primmel
+
+      {
+      type: primmel.requirement
+      id: r1
+      statement: "The mass fraction of moisture shall not exceed 15 %."
+      obligation: shall
+      }
+
+      {
+      type: primmel.limit
+      id: LIM-001
+      expression: "moisture <= 15 %"
+      }
+    expect:
+      codes: [SG-Profile-004, SG-Profile-004]
+      nodes: [primmel.requirement, primmel.limit]
+      preserved: moisture <= 15 %
+  - id: core-2/profiles/003
+    clause: core-2#foreign-profile-preservation-and-delegation
+    kind: diagnose
+    input: |
+      use primmel
+
+      {
+      type: primmel.subject
+      id: SUB-001
+      name: rice
+      kind: sample
+      }
+
+      {
+      type: primmel.requirement
+      id: REQ-001
+      statement: "The mass fraction of moisture shall not exceed 15 %."
+      obligation: shall
+      }
+
+      {
+      type: primmel.limit
+      id: LIM-001
+      expression: "moisture <= 15 %"
+      }
+
+      {
+      type: primmel.conformance-test
+      id: TEST-001
+      requirement: REQ-001
+      method: test
+      }
+
+      {
+      type: primmel.verdict
+      id: VERDICT-001
+      test: TEST-001
+      result: pass
+      }
+
+      {
+      type: primmel.evidence
+      id: EVIDENCE-001
+      verdict: VERDICT-001
+      artifact: report.xml
+      }
+    expect:
+      codes: [SG-Profile-004, SG-Profile-004, SG-Profile-004, SG-Profile-004, SG-Profile-004]
+      nodes: [primmel.subject, primmel.requirement, primmel.limit, primmel.conformance-test, primmel.verdict, primmel.evidence]
+      preserved: report.xml
+  - id: core-2/profiles/004
+    clause: core-2#capability-negotiation
+    kind: diagnose
+    input: |
+      use selm
+
+      {
+      type: selm.node
+      id: scope
+      title: Scope
+      locale: en
+      role: section
+      }
+    expect:
+      codes: []
+  - id: core-2/profiles/005
+    clause: core-2#capability-negotiation
+    kind: diagnose
+    input: |
+      use primmel
+    expect:
+      codes: []
+  - id: core-2/profiles/006
+    clause: core-2#capability-negotiation
+    kind: diagnose
+    input: |
+      use selm
+
+      {
+      type: selm.slot
+      name: term
+      value: rice
+      }
+    expect:
+      codes: []
+  - id: core-2/profiles/007
+    clause: core-2#introspection
+    kind: evaluate
+    input: |
+      use primmel
+    expr: modules.loaded
+    expect:
+      value: [primmel]
+  - id: core-2/profiles/008
+    clause: core-2#introspection
+    kind: evaluate
+    input: |
+      use selm
+    expr: modules.loaded
+    expect:
+      value: [selm]
+  - id: core-2/profiles/009
+    clause: core-2#introspection
+    kind: evaluate
+    input: |
+      use primmel
+    expr: types.available |> count
+    expect:
+      value: 12
+  - id: core-2/profiles/010
+    clause: core-2#introspection
+    kind: evaluate
+    input: |
+      use selm
+    expr: types.available |> count
+    expect:
+      value: 26
+  - id: core-2/profiles/011
+    clause: core-2#introspection
+    kind: evaluate
+    input: |
+      use primmel
+    expr: types.available
+    expect:
+      value:
+        - use
+        - primmel.conformance-test
+        - primmel.evidence
+        - primmel.form
+        - primmel.limit
+        - primmel.passport
+        - primmel.process
+        - primmel.profile
+        - primmel.requirement
+        - primmel.state-machine
+        - primmel.subject
+        - primmel.verdict

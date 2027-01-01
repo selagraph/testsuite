@@ -1,0 +1,85 @@
+# Selagraph Extension 3 — Accessible projections: a media node declares its
+# alternative text (SG-IO-005), and the svg projection carries the accessible
+# name, description and language when the document enables it.
+cases:
+  - id: ext-projections/accessibility/001
+    clause: ext-projections#accessible-projections
+    kind: project
+    target: svg
+    input: |
+      document {
+        output {
+          svg {
+            accessible: true
+          }
+        }
+      }
+
+      ~~ Scope
+      type: iso-standard.section.scope
+      id: scope
+      locale: en
+
+      Rice is a grain.
+    expect:
+      text: |
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="92" viewBox="0 0 800 92" role="img" aria-labelledby="svg-title svg-desc" lang="en" xml:lang="en">
+        <title id="svg-title">Scope</title>
+        <desc id="svg-desc">Scope — 1 heading(s), 2 line(s).</desc>
+        <rect width="800" height="92" fill="#ffffff"/>
+        <text x="24" y="40" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#000000">Scope</text>
+        <text x="24" y="62" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#000000">Rice is a grain.</text>
+        </svg>
+  - id: ext-projections/accessibility/002
+    clause: ext-projections#accessible-projections
+    kind: diagnose
+    input: |
+      {
+      type: image
+      id: img-1
+
+      ! grain.png
+      }
+    expect:
+      codes:
+        - SG-IO-005
+  - id: ext-projections/accessibility/003
+    clause: ext-projections#accessible-projections
+    kind: diagnose
+    input: |
+      {
+      type: media
+      id: media-1
+
+      ! grain.png
+      }
+    expect:
+      codes:
+        - SG-IO-005
+  - id: ext-projections/accessibility/004
+    clause: ext-projections#accessible-projections
+    kind: diagnose
+    input: |
+      {
+      type: image
+      id: img-1
+      alt: "A bag of rice"
+
+      ! grain.png
+      }
+    expect:
+      codes: []
+  - id: ext-projections/accessibility/005
+    clause: ext-projections#accessible-projections
+    kind: diagnose
+    input: |
+      {
+      type: figure
+      id: fig-1
+      alt: ""
+
+      ! grain.png
+      }
+    expect:
+      codes:
+        - SG-IO-005
