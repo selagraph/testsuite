@@ -43,10 +43,10 @@ runtimes:
 - name: selagraph-py
   repository: selagraph/selagraph-py
   kind: binding
-  runtime_version: 0.0.8
-  engine_version: 0.0.20
+  runtime_version: 0.0.9
+  engine_version: 0.0.21
   recorded: '2027-01-01'
-  source: PyPI selagraph 0.0.8 (wheel selagraph-0.0.8-py3-none-macosx_11_0_arm64.whl, bundled engine 0.0.20); selagraph.test(testsuite) -> ok true, 686 passed, 0 failed
+  source: 'PyPI selagraph 0.0.9 (commit b99a22c, binds engine 0.0.21; CI run https://github.com/selagraph/selagraph-py/actions/runs/53107008763, release https://github.com/selagraph/selagraph-py/actions/runs/53107016873); 686 passed, 0 failed'
   status: pass
   classes:
     reader: *id001
@@ -57,10 +57,10 @@ runtimes:
 - name: selagraph-ruby
   repository: selagraph/selagraph-ruby
   kind: binding
-  runtime_version: 0.0.9
-  engine_version: 0.0.20
+  runtime_version: 0.0.10
+  engine_version: 0.0.21
   recorded: '2027-01-01'
-  source: RubyGems selagraph 0.0.9-arm64-darwin (bundled engine 0.0.20); Selagraph.test(testsuite) -> ok true, 686 passed, 0 failed
+  source: 'RubyGems selagraph 0.0.10 (commit 753b4d5, binds engine 0.0.21; CI run https://github.com/selagraph/selagraph-ruby/actions/runs/53109215378, release https://github.com/selagraph/selagraph-ruby/actions/runs/53109222970); 686 passed, 0 failed'
   status: pass
   classes:
     reader: *id001

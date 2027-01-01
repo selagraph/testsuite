@@ -13,13 +13,13 @@ The per-runtime conformance matrix of the Selagraph conformance suite (R8). Gene
 | Runtime | Kind | Runtime version | Engine version | Recorded | `reader` | `evaluator` | `validator` | `projector` | `engine` | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `selagraph-rs` | engine | 0.0.21 | 0.0.21 | 2027-01-01 | 25 / 25 | 54 / 54 | 131 / 131 | 197 / 197 | 686 / 686 | pass |
-| `selagraph-py` | binding | 0.0.8 | 0.0.20 | 2027-01-01 | 25 / 25 | 54 / 54 | 131 / 131 | 197 / 197 | 686 / 686 | pass |
-| `selagraph-ruby` | binding | 0.0.9 | 0.0.20 | 2027-01-01 | 25 / 25 | 54 / 54 | 131 / 131 | 197 / 197 | 686 / 686 | pass |
+| `selagraph-py` | binding | 0.0.9 | 0.0.21 | 2027-01-01 | 25 / 25 | 54 / 54 | 131 / 131 | 197 / 197 | 686 / 686 | pass |
+| `selagraph-ruby` | binding | 0.0.10 | 0.0.21 | 2027-01-01 | 25 / 25 | 54 / 54 | 131 / 131 | 197 / 197 | 686 / 686 | pass |
 | `selagraph-ts` | binding | 0.0.9 | 0.0.21 | 2027-01-01 | 25 / 25 | 54 / 54 | 131 / 131 | 197 / 197 | 686 / 686 | pass |
 
 ## Sources
 
 - `selagraph-rs`: release selagraph-cli-v0.0.21 (selagraph-aarch64-apple-darwin binary); `selagraph test --conformance testsuite --class <class>` for every class: 0 failed
-- `selagraph-py`: PyPI selagraph 0.0.8 (wheel selagraph-0.0.8-py3-none-macosx_11_0_arm64.whl, bundled engine 0.0.20); selagraph.test(testsuite) -> ok true, 686 passed, 0 failed
-- `selagraph-ruby`: RubyGems selagraph 0.0.9-arm64-darwin (bundled engine 0.0.20); Selagraph.test(testsuite) -> ok true, 686 passed, 0 failed
+- `selagraph-py`: PyPI selagraph 0.0.9 (commit b99a22c, binds engine 0.0.21; CI run https://github.com/selagraph/selagraph-py/actions/runs/53107008763, release https://github.com/selagraph/selagraph-py/actions/runs/53107016873); 686 passed, 0 failed
+- `selagraph-ruby`: RubyGems selagraph 0.0.10 (commit 753b4d5, binds engine 0.0.21; CI run https://github.com/selagraph/selagraph-ruby/actions/runs/53109215378, release https://github.com/selagraph/selagraph-ruby/actions/runs/53109222970); 686 passed, 0 failed
 - `selagraph-ts`: npm selagraph 0.0.9 (bundled engine wasm 0.0.21); selagraph.test(testsuite) -> ok true, 686 passed, 0 failed
