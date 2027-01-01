@@ -279,7 +279,7 @@ class MatrixTest(unittest.TestCase):
         self.assertTrue(
             any("selagraph-py" in problem and "latest published" in problem for problem in problems)
         )
-        drifted = dict(latest, **{"selagraph-rs": "0.0.22"})
+        drifted = dict(latest, **{"selagraph-rs": "99.99.99"})
         problems = matrix.check_releases(data, drifted)
         self.assertTrue(
             any("selagraph-rs" in problem and "engine" in problem for problem in problems)
