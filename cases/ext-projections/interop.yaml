@@ -106,6 +106,7 @@ cases:
                 <dmCode modelIdentCode="SELAGRAPH" systemDiffCode="AAA" systemCode="D00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="000" infoCodeVariant="A" itemLocationCode="A"/>
                 <language languageIsoCode="en" countryIsoCode="US"/>
                 <issueInfo issueNumber="001" inWork="00"/>
+                <dmTitle><techName></techName></dmTitle>
               </dmIdent>
               <dmAddressItems>
               </dmAddressItems>
@@ -114,7 +115,7 @@ cases:
           </identAndStatusSection>
           <content>
             <description><levelledPara><title></title>
-              <levelledPara>
+              <levelledPara id="scope">
                 <title>Scope</title>
                 <para>Rice is a grain.</para>
               </levelledPara>
@@ -238,7 +239,7 @@ cases:
         @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
         @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
         @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
+        
         <https://www.selagraph.org/ns/selagraph> rdf:type owl:Ontology .
         ns2:document rdf:type owl:Class .
         ns2:document rdfs:label "document" .
@@ -250,6 +251,10 @@ cases:
         ns3:title rdf:type owl:DatatypeProperty .
         ns3:title rdfs:domain ns3:section.scope .
         ns3:title rdfs:label "title" .
+        <urn:selagraph:instance:1> rdf:type ns2:document, owl:NamedIndividual .
+        ns2:scope rdf:type ns3:section.scope, owl:NamedIndividual .
+        ns2:scope rdfs:label "Scope" .
+        ns2:scope rdfs:comment "Rice is a grain." .
   - id: ext-projections/interop/010
     clause: ext-projections#wire-formats
     kind: project
@@ -477,6 +482,7 @@ cases:
                 <dmCode modelIdentCode="SELAGRAPH" systemDiffCode="AAA" systemCode="D00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="000" infoCodeVariant="A" itemLocationCode="A"/>
                 <language languageIsoCode="en" countryIsoCode="US"/>
                 <issueInfo issueNumber="001" inWork="00"/>
+                <dmTitle><techName></techName></dmTitle>
               </dmIdent>
               <dmAddressItems>
               </dmAddressItems>
@@ -610,7 +616,7 @@ cases:
         @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
         @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
         @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
+        
         <https://www.selagraph.org/ns/selagraph> rdf:type owl:Ontology .
         ns2:document rdf:type owl:Class .
         ns2:document rdfs:label "document" .
@@ -650,6 +656,56 @@ cases:
         ns3:ontology rdfs:label "owl.ontology" .
         ns3:prefix rdf:type owl:Class .
         ns3:prefix rdfs:label "owl.prefix" .
+        <urn:selagraph:instance:1> rdf:type ns2:document, owl:NamedIndividual .
+        <urn:selagraph:instance:2> rdf:type ns3:ontology, owl:NamedIndividual .
+        <urn:selagraph:instance:2> ns3:iri "https://example.org/rice" .
+        <urn:selagraph:instance:2> ns3:label "Rice ontology" .
+        <urn:selagraph:instance:3> rdf:type ns3:prefix, owl:NamedIndividual .
+        <urn:selagraph:instance:3> rdfs:label "owl" .
+        <urn:selagraph:instance:3> ns3:iri "http://www.w3.org/2002/07/owl#" .
+        <urn:selagraph:instance:4> rdf:type ns3:prefix, owl:NamedIndividual .
+        <urn:selagraph:instance:4> rdfs:label "rdf" .
+        <urn:selagraph:instance:4> ns3:iri "http://www.w3.org/1999/02/22-rdf-syntax-ns#" .
+        <urn:selagraph:instance:5> rdf:type ns3:prefix, owl:NamedIndividual .
+        <urn:selagraph:instance:5> rdfs:label "rdfs" .
+        <urn:selagraph:instance:5> ns3:iri "http://www.w3.org/2000/01/rdf-schema#" .
+        <urn:selagraph:instance:6> rdf:type ns3:prefix, owl:NamedIndividual .
+        <urn:selagraph:instance:6> rdfs:label "rice" .
+        <urn:selagraph:instance:6> ns3:iri "https://example.org/rice#" .
+        <urn:selagraph:instance:7> rdf:type ns3:prefix, owl:NamedIndividual .
+        <urn:selagraph:instance:7> rdfs:label "xsd" .
+        <urn:selagraph:instance:7> ns3:iri "http://www.w3.org/2001/XMLSchema#" .
+        <urn:selagraph:instance:8> rdf:type ns3:class, owl:NamedIndividual .
+        <urn:selagraph:instance:8> rdfs:label "Sample" .
+        <urn:selagraph:instance:8> ns3:comment "A rice sample." .
+        <urn:selagraph:instance:8> ns3:iri "https://example.org/rice#Sample" .
+        <urn:selagraph:instance:8> ns3:label "Sample" .
+        <urn:selagraph:instance:8> ns3:sub-class-of "https://example.org/rice#Grain" .
+        <urn:selagraph:instance:9> rdf:type ns3:class, owl:NamedIndividual .
+        <urn:selagraph:instance:9> rdfs:label "Grain" .
+        <urn:selagraph:instance:9> ns3:iri "https://example.org/rice#Grain" .
+        <urn:selagraph:instance:9> ns3:label "Grain" .
+        <urn:selagraph:instance:10> rdf:type ns3:class, owl:NamedIndividual .
+        <urn:selagraph:instance:10> rdfs:label "Grade" .
+        <urn:selagraph:instance:10> ns3:iri "https://example.org/rice#Grade" .
+        <urn:selagraph:instance:10> ns3:label "Grade" .
+        <urn:selagraph:instance:11> rdf:type ns3:object-property, owl:NamedIndividual .
+        <urn:selagraph:instance:11> rdfs:label "hasGrade" .
+        <urn:selagraph:instance:11> ns3:domain "https://example.org/rice#Sample" .
+        <urn:selagraph:instance:11> ns3:iri "https://example.org/rice#hasGrade" .
+        <urn:selagraph:instance:11> ns3:label "has grade" .
+        <urn:selagraph:instance:11> ns3:range "https://example.org/rice#Grade" .
+        <urn:selagraph:instance:12> rdf:type ns3:datatype-property, owl:NamedIndividual .
+        <urn:selagraph:instance:12> rdfs:label "mass" .
+        <urn:selagraph:instance:12> ns3:domain "https://example.org/rice#Sample" .
+        <urn:selagraph:instance:12> ns3:iri "https://example.org/rice#mass" .
+        <urn:selagraph:instance:12> ns3:label "mass" .
+        <urn:selagraph:instance:12> ns3:range "http://www.w3.org/2001/XMLSchema#decimal" .
+        <urn:selagraph:instance:13> rdf:type ns3:named-individual, owl:NamedIndividual .
+        <urn:selagraph:instance:13> rdfs:label "sample1" .
+        <urn:selagraph:instance:13> ns3:iri "https://example.org/rice#sample1" .
+        <urn:selagraph:instance:13> ns3:label "Sample 1" .
+        <urn:selagraph:instance:13> ns3:rdf-type "https://example.org/rice#Sample" .
   - id: ext-projections/interop/019
     clause: ext-projections#wire-formats
     kind: project

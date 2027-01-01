@@ -1,8 +1,9 @@
 # Selagraph Extension 3 — Visual targets and the projection expression:
-# diagrams project to mermaid, plantuml, gml and svg; the R4 visual targets
-# cgm, emf, wmf, ps, png, apng, mng and jng are recognised and diagnosed as
-# SG-Unresolved-006; `project(<diagram>, target: ...)` renders the diagram
-# model back to its surfaces.
+# diagrams project to mermaid, plantuml, gml and svg; the R4 visual targets ps
+# and png are served document targets (rendering diagram nodes), while cgm,
+# emf, wmf, apng, mng and jng are recognised and diagnosed as SG-Unresolved-006;
+# `project(<diagram>, target: mermaid|plantuml)` renders the diagram model back
+# to its surfaces.
 cases:
   - id: ext-projections/visual/001
     clause: ext-projections#wire-formats
@@ -282,7 +283,7 @@ cases:
     input: |
       document {
         output {
-          png {
+          jng {
             density: 300
           }
         }
