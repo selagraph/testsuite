@@ -274,7 +274,7 @@ class MatrixTest(unittest.TestCase):
             for runtime in data["runtimes"]
         }
         self.assertEqual(matrix.check_releases(data, latest), [])
-        drifted = dict(latest, **{"selagraph-py": "0.0.9"})
+        drifted = dict(latest, **{"selagraph-py": "9.9.9"})
         problems = matrix.check_releases(data, drifted)
         self.assertTrue(
             any("selagraph-py" in problem and "latest published" in problem for problem in problems)
