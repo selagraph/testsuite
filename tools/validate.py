@@ -7,11 +7,14 @@ against schema/case.schema.json, the uniqueness and the prefix of every
 identifier, the expectations each kind of case requires (diagnose codes,
 project text or value, read node or inlines, evaluate value, values or a read
 expectation, canonical canonical LML text and fixed point), the schemas a case
-names, the model library index (every listed model exists and its sha3-256
-checksum matches its bytes, every model file is listed, and every profile
-model's manifest matches its index metadata and reserved namespace), the
-fixtures a case names (every fixture named in a case exists under fixtures/,
-and every YAML, JSON and XML fixture parses), the canonical LML interchange
+names and every schema fixture's parse, the model library index (every listed
+model exists and its sha3-256 checksum matches its bytes, every model file is
+listed, and every profile model's manifest matches its index metadata and
+reserved namespace), the fixtures a case names (every fixture named in a case
+exists under fixtures/, and every YAML, JSON and XML fixture parses — including
+the interop document surface extensions), the proposed compliance-kit corpus
+under proposed/compliance/ (case schema, identifiers and imported kit models;
+see proposed/compliance/README.md), the canonical LML interchange
 fixtures (every input/canonical pair canonicalizes to the expected bytes and
 is a fixed point; every valid profile manifest matches the mirrored profile
 model; every instance typed with a mirrored profile class names a class and
@@ -202,9 +205,102 @@ def validate_profile_model_entry(
         )
 
 
+YAML_SUFFIXES = (".yaml", ".yml", ".linkml")
+JSON_SUFFIXES = (".json", ".aas")
+XML_SUFFIXES = (
+    ".xsd",
+    ".xml",
+    ".rng",
+    ".xmi",
+    ".jats",
+    ".niso-sts",
+    ".dita",
+    ".s1000d",
+    ".xliff",
+)
+
+
+def parse_data_file(file, relative, problems, label):
+    """Check one data file: YAML, JSON or XML by its suffix. The interop
+    fixtures carry the surface's extension (`.jats`, `.niso-sts`, `.aas`,
+    `.linkml`, `.xliff`), so those suffixes are checked by their content
+    format too; Turtle is not parsed by the standard library and is only
+    checked non-empty."""
+    text = file.read_text()
+    if not text.strip():
+        problems.append(f"{relative}: empty {label}")
+        return
+    suffix = file.suffix.lower()
+    try:
+        if suffix in YAML_SUFFIXES:
+            yaml.safe_load(text)
+        elif suffix in JSON_SUFFIXES:
+            json.loads(text)
+        elif suffix in XML_SUFFIXES:
+            ElementTree.fromstring(text)
+    except Exception as error:  # noqa: BLE001 — report every parse failure
+        problems.append(f"{relative}: the {label} does not parse: {error}")
+
+
+def validate_proposed(validator, problems):
+    """Validate the proposed compliance-kit corpus under proposed/compliance/.
+
+    The proposed cases do not enter the suite: the specification series has no
+    compliance clause (see proposed/compliance/README.md). They are still
+    checked against the case schema, their identifiers and the kit models
+    they import, so the corpus is complete and lands unchanged when the
+    clause exists."""
+    root = ROOT / "proposed" / "compliance"
+    if not root.is_dir():
+        return 0
+    cases_root = root / "cases"
+    ids: set[str] = set()
+    count = 0
+    for file in sorted(cases_root.glob("*.yaml")):
+        relative = file.relative_to(ROOT)
+        data = yaml.safe_load(file.read_text()) or {}
+        cases = data.get("cases", [])
+        if not isinstance(cases, list) or not cases:
+            problems.append(f"{relative}: no cases")
+            continue
+        for case in cases:
+            count += 1
+            for error in validator.iter_errors(case):
+                problems.append(
+                    f"{relative}: {error.message} at {list(error.path)}"
+                )
+            case_id = case.get("id", "")
+            if case_id in ids:
+                problems.append(f"{relative}: duplicate id {case_id}")
+            ids.add(case_id)
+            if not case_id.startswith(f"compliance/{file.stem}/"):
+                problems.append(
+                    f"{relative}: id {case_id} does not start with "
+                    f"compliance/{file.stem}/"
+                )
+            if not str(case.get("clause", "")).startswith(f"compliance#"):
+                problems.append(
+                    f"{relative}: clause {case.get('clause')} does not name "
+                    "compliance"
+                )
+            for fixture in FIXTURE_PATH.findall(str(case.get("input", ""))):
+                if not (root / fixture).is_file():
+                    problems.append(
+                        f"{relative}: proposed fixture {fixture} does not exist "
+                        "under proposed/compliance/"
+                    )
+    fixtures = root / "fixtures"
+    if fixtures.is_dir():
+        for file in sorted(fixtures.rglob("*")):
+            if file.is_file() and not file.read_text().strip():
+                problems.append(f"{file.relative_to(ROOT)}: empty proposed fixture")
+    return count
+
+
 def validate_fixtures(problems):
-    """Every fixture is non-empty; every YAML, JSON and XML fixture parses.
-    Returns the number of fixture files."""
+    """Every fixture is non-empty; every YAML, JSON and XML fixture (including
+    the interop document surfaces) parses. Returns the number of fixture
+    files."""
     fixtures = ROOT / "fixtures"
     if not fixtures.is_dir():
         return 0
@@ -213,21 +309,38 @@ def validate_fixtures(problems):
         if not file.is_file():
             continue
         count += 1
+        parse_data_file(file, file.relative_to(ROOT), problems, "fixture")
+    return count
+
+
+def validate_schemas(problems):
+    """Every schema fixture is non-empty; every JSON, XML and RELAX NG/XMI
+    schema parses. Returns the number of schema files."""
+    schemas = ROOT / "schemas"
+    if not schemas.is_dir():
+        return 0
+    count = 0
+    for file in sorted(schemas.rglob("*")):
+        if not file.is_file():
+            continue
+        count += 1
         relative = file.relative_to(ROOT)
         text = file.read_text()
         if not text.strip():
-            problems.append(f"{relative}: empty fixture")
+            problems.append(f"{relative}: empty schema")
+            continue
+        # A `bad.*` schema is deliberately malformed or underivable: a case
+        # expects SG-Schema-002 for it.
+        if file.name.startswith("bad."):
             continue
         suffix = file.suffix.lower()
         try:
-            if suffix in (".yaml", ".yml"):
-                yaml.safe_load(text)
-            elif suffix == ".json":
+            if suffix == ".json":
                 json.loads(text)
-            elif suffix in (".xsd", ".xml"):
+            elif suffix in (".xsd", ".rng", ".xmi"):
                 ElementTree.fromstring(text)
         except Exception as error:  # noqa: BLE001 — report every parse failure
-            problems.append(f"{relative}: the fixture does not parse: {error}")
+            problems.append(f"{relative}: the schema does not parse: {error}")
     return count
 
 
@@ -243,17 +356,9 @@ def validate_samples(problems):
     for file in sorted((ROOT / "samples").rglob("*")):
         if not file.is_file():
             continue
-        suffix = file.suffix.lower()
-        relative = file.relative_to(ROOT)
-        try:
-            if suffix in (".yaml", ".yml"):
-                yaml.safe_load(file.read_text())
-            elif suffix == ".json":
-                json.loads(file.read_text())
-            elif suffix in (".xsd", ".xml"):
-                ElementTree.fromstring(file.read_text())
-        except Exception as error:  # noqa: BLE001 — report every parse failure
-            problems.append(f"{relative}: the sample does not parse: {error}")
+        parse_data_file(
+            file, file.relative_to(ROOT), problems, "sample"
+        )
     return len(samples)
 
 
@@ -765,6 +870,8 @@ def main(argv=None) -> int:
         problems.append(f"manifest document {document}: no cases")
 
     validate_models(problems)
+    proposed_count = validate_proposed(validator, problems)
+    schema_count = validate_schemas(problems)
     validate_fixtures(problems)
     sample_count = validate_samples(problems)
     interchange_count = validate_interchange(problems, referenced, profile_refs)
@@ -772,7 +879,8 @@ def main(argv=None) -> int:
     for problem in problems:
         print("FAIL", problem)
     print(
-        f"{len(ids)} cases, {sample_count} samples, "
+        f"{len(ids)} cases, {proposed_count} proposed compliance cases, "
+        f"{schema_count} schemas, {sample_count} samples, "
         f"{interchange_count} interchange fixtures, {len(problems)} problems"
     )
     return 1 if problems else 0

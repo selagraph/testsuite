@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.omg.org/spec/UML/20161101">
+  <uml:Model xmi:id="model" name="Paddy">
+    <packagedElement xmi:type="uml:Class" xmi:id="cls_paddy" name="Paddy">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="a_mass" name="mass" type="cls_quantity"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="a_tags" name="tags" type="uml:PrimitiveTypes::String">
+        <lowerValue xmi:type="uml:LiteralInteger" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" value="*"/>
+      </ownedAttribute>
+      <ownedOperation name="weigh"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="cls_quantity" name="Quantity">
+      <ownedAttribute xmi:type="uml:Property" name="value" type="uml:PrimitiveTypes::Real"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="cls_grain" name="Grain">
+      <generalization general="cls_paddy"/>
+      <ownedAttribute name="variety" type="uml:PrimitiveTypes::String"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Enumeration" xmi:id="enum_colour" name="Colour">
+      <ownedLiteral name="red"/>
+      <ownedLiteral name="green"/>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>

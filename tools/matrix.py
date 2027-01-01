@@ -12,6 +12,11 @@ Commands:
         Validate the matrix (schema, suite digest, class totals, runtime
         counts, status) and that the rendered page data is current.
 
+    python3 tools/matrix.py check-releases
+        As `check`, and fetch the latest published release of the engine and
+        of each runtime (crates.io, PyPI, RubyGems, npm) and fail when the
+        matrix records a different runtime or engine version (version drift).
+
     python3 tools/matrix.py record --name <runtime> --repository <owner/repo>
         --kind engine|binding --engine-version <v> [--runtime-version <v>]
         --result <file> [--recorded YYYY-MM-DD] [--source <text>]
@@ -23,7 +28,10 @@ Commands:
     python3 tools/matrix.py render
         Rewrite `matrix/matrix.md` and `matrix/matrix.json` from the YAML.
 
-The R8 conformance classes are cumulative and follow the engine's mapping:
+The matrix carries a row for each runtime of the org: the engine
+`selagraph-rs` and the bindings `selagraph-py`, `selagraph-ruby` and
+`selagraph-ts`. The R8 conformance classes are cumulative and follow the
+engine's mapping:
 
     reader     read and diagnose cases of core-1 and r7
     evaluator  reader plus evaluate cases of core-1 and core-2
@@ -40,6 +48,8 @@ import hashlib
 import json
 import re
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import yaml
@@ -65,6 +75,28 @@ MATRIX_SCHEMA = MATRIX_DIR / "matrix.schema.json"
 CLASSES = ("reader", "evaluator", "validator", "projector", "engine")
 RESULT_RE = re.compile(r"^(\d+) failed, (\d+) passed$")
 CLASS_RE = re.compile(r"^class: ([a-z]+)$")
+
+# Every runtime of the org has a row: the engine and the three bindings.
+# `record` orders the rows in this sequence and `check` requires them all.
+RUNTIMES = (
+    ("selagraph-rs", "selagraph/selagraph-rs", "engine"),
+    ("selagraph-py", "selagraph/selagraph-py", "binding"),
+    ("selagraph-ruby", "selagraph/selagraph-ruby", "binding"),
+    ("selagraph-ts", "selagraph/selagraph-ts", "binding"),
+)
+RUNTIME_NAMES = tuple(name for name, _, _ in RUNTIMES)
+RUNTIME_REPOSITORIES = {name: repository for name, repository, _ in RUNTIMES}
+RUNTIME_KINDS = {name: kind for name, _, kind in RUNTIMES}
+RELEASES = {
+    "selagraph-rs": ("crates.io", "https://crates.io/api/v1/crates/selagraph"),
+    "selagraph-py": ("PyPI", "https://pypi.org/pypi/selagraph/json"),
+    "selagraph-ruby": (
+        "RubyGems",
+        "https://rubygems.org/api/v1/versions/selagraph.json",
+    ),
+    "selagraph-ts": ("npm", "https://registry.npmjs.org/selagraph"),
+}
+VERSION_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
 
 
 class MatrixError(Exception):
@@ -177,6 +209,30 @@ def check_matrix(data: dict) -> list[str]:
         if name in seen:
             problems.append(f"matrix.yaml: duplicate runtime {name!r}")
         seen.add(name)
+        expected_repository = RUNTIME_REPOSITORIES.get(name)
+        if expected_repository is not None:
+            if runtime["repository"] != expected_repository:
+                problems.append(
+                    f"matrix.yaml: runtime {name!r} repository "
+                    f"{runtime['repository']!r} is not {expected_repository!r}"
+                )
+            expected_kind = RUNTIME_KINDS[name]
+            if runtime["kind"] != expected_kind:
+                problems.append(
+                    f"matrix.yaml: runtime {name!r} kind {runtime['kind']!r} is not "
+                    f"{expected_kind!r}"
+                )
+        runtime_version = runtime.get("runtime_version")
+        if not isinstance(runtime_version, str) or not VERSION_RE.match(runtime_version):
+            problems.append(
+                f"matrix.yaml: runtime {name!r} records no runtime version; "
+                "record --runtime-version <v>"
+            )
+        elif runtime["kind"] == "engine" and runtime["engine_version"] != runtime_version:
+            problems.append(
+                f"matrix.yaml: the engine runtime {name!r} records engine "
+                f"{runtime['engine_version']!r} but runtime {runtime_version!r}"
+            )
         classes = runtime["classes"]
         if "engine" not in classes:
             problems.append(
@@ -206,6 +262,121 @@ def check_matrix(data: dict) -> list[str]:
             problems.append(
                 f"matrix.yaml: runtime {name!r} is recorded after the matrix update"
             )
+    for name in RUNTIME_NAMES:
+        if name not in seen:
+            problems.append(
+                f"matrix.yaml: no row for runtime {name!r}; every runtime of the "
+                "org (selagraph-rs, selagraph-py, selagraph-ruby, selagraph-ts) "
+                "has a row"
+            )
+    return problems
+
+
+def parse_version(text: dict | str) -> tuple[int, ...]:
+    """A version string as a comparable tuple; raises MatrixError."""
+    if isinstance(text, str) and VERSION_RE.match(text):
+        return tuple(int(part) for part in text.split("."))
+    raise MatrixError(f"{text!r} is not a version of the form X.Y.Z")
+
+
+def latest_engine_release(payload: dict) -> str:
+    """The latest crates.io release of the `selagraph` engine crate."""
+    crate = payload.get("crate") or {}
+    version = crate.get("max_stable_version") or crate.get("max_version")
+    if isinstance(version, str) and VERSION_RE.match(version):
+        return version
+    versions = [
+        entry.get("num")
+        for entry in payload.get("versions", [])
+        if isinstance(entry.get("num"), str)
+        and VERSION_RE.match(entry["num"])
+        and not entry.get("yanked", False)
+    ]
+    if not versions:
+        raise MatrixError("crates.io reports no stable selagraph release")
+    return max(versions, key=parse_version)
+
+
+def latest_python_release(payload: dict) -> str:
+    """The latest PyPI release of `selagraph`."""
+    version = (payload.get("info") or {}).get("version")
+    if isinstance(version, str) and VERSION_RE.match(version):
+        return version
+    raise MatrixError("PyPI reports no stable selagraph release")
+
+
+def latest_ruby_release(payload: list) -> str:
+    """The latest RubyGems release of the `selagraph` gem."""
+    versions = [
+        entry.get("number")
+        for entry in payload
+        if isinstance(entry, dict)
+        and isinstance(entry.get("number"), str)
+        and VERSION_RE.match(entry["number"])
+        and not entry.get("prerelease", False)
+    ]
+    if not versions:
+        raise MatrixError("RubyGems reports no stable selagraph release")
+    return max(versions, key=parse_version)
+
+
+def latest_npm_release(payload: dict) -> str:
+    """The latest npm release of the `selagraph` package."""
+    version = (payload.get("dist-tags") or {}).get("latest")
+    if isinstance(version, str) and VERSION_RE.match(version):
+        return version
+    raise MatrixError("npm reports no latest selagraph release")
+
+
+def fetch_json(url: str) -> object:
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "selagraph-testsuite-matrix/1.0"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.load(response)
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
+        raise MatrixError(f"{url}: cannot read the release metadata: {error}") from error
+
+
+def latest_releases(fetcher=fetch_json) -> dict[str, str]:
+    """The latest published release version of the engine and each runtime."""
+    parsers = {
+        "selagraph-rs": latest_engine_release,
+        "selagraph-py": latest_python_release,
+        "selagraph-ruby": latest_ruby_release,
+        "selagraph-ts": latest_npm_release,
+    }
+    releases: dict[str, str] = {}
+    for name, (source, url) in RELEASES.items():
+        releases[name] = parsers[name](fetcher(url))
+    return releases
+
+
+def check_releases(data: dict, latest: dict[str, str]) -> list[str]:
+    """Compare each runtime row with the latest published release version:
+    a row older or newer than the published release is version drift."""
+    problems: list[str] = []
+    rows = {runtime["name"]: runtime for runtime in data["runtimes"]}
+    for name in RUNTIME_NAMES:
+        runtime = rows.get(name)
+        published = latest.get(name)
+        if runtime is None or published is None:
+            continue
+        recorded = runtime.get("runtime_version")
+        if not isinstance(recorded, str) or not VERSION_RE.match(recorded):
+            continue
+        if recorded != published:
+            problems.append(
+                f"matrix.yaml: runtime {name!r} records {recorded} but the latest "
+                f"published release is {published}; record the release run with "
+                "`python3 tools/matrix.py record`"
+            )
+        if runtime["kind"] == "engine" and runtime["engine_version"] != published:
+            problems.append(
+                f"matrix.yaml: engine {name!r} records {runtime['engine_version']} "
+                f"but the latest published engine release is {published}"
+            )
     return problems
 
 
@@ -218,6 +389,11 @@ def render_markdown(data: dict) -> str:
         "(R8). Generated by `tools/matrix.py` from `matrix/matrix.yaml`; do not "
         "edit by hand. See `matrix/README.md` for how runtimes update it.",
         "",
+        "- Specification series: https://www.selagraph.org/docs/",
+        "- Runtimes: "
+        + ", ".join(
+            f"https://github.com/{RUNTIME_REPOSITORIES[name]}" for name in RUNTIME_NAMES
+        ),
         f"- Suite: `{suite['name']}` (edition {suite['edition']})",
         f"- Cases: {suite['cases']}",
         "- Class sizes: "
@@ -339,6 +515,25 @@ def parse_result(text: str) -> dict:
 
 
 def record(args) -> int:
+    if args.name not in RUNTIME_REPOSITORIES:
+        raise MatrixError(
+            f"unknown runtime {args.name!r}; the matrix carries rows for "
+            + ", ".join(RUNTIME_NAMES)
+        )
+    if args.repository != RUNTIME_REPOSITORIES[args.name]:
+        raise MatrixError(
+            f"runtime {args.name!r} is {RUNTIME_REPOSITORIES[args.name]!r}, not "
+            f"{args.repository!r}"
+        )
+    if args.kind != RUNTIME_KINDS[args.name]:
+        raise MatrixError(
+            f"runtime {args.name!r} is a {RUNTIME_KINDS[args.name]!r}, not "
+            f"{args.kind!r}"
+        )
+    if not args.runtime_version or not VERSION_RE.match(args.runtime_version):
+        raise MatrixError(
+            "record needs --runtime-version <X.Y.Z>, the exact runtime version"
+        )
     data = load_matrix()
     result_path = Path(args.result)
     if not result_path.is_file():
@@ -348,6 +543,12 @@ def record(args) -> int:
     if unknown:
         raise MatrixError(f"unknown conformance class(es): {', '.join(unknown)}")
     summary = suite_summary()
+    if args.suite_digest and args.suite_digest != summary["digest"]:
+        raise MatrixError(
+            f"the result was run against suite digest {args.suite_digest}, "
+            f"the current suite is {summary['digest']}; re-run the suite at the "
+            "current digest before recording"
+        )
     data["suite"] = summary
     recorded = args.recorded or datetime.date.today().isoformat()
     datetime.date.fromisoformat(recorded)
@@ -365,17 +566,17 @@ def record(args) -> int:
     if args.source:
         entry["source"] = args.source
     runtimes.append(entry)
-    order = {name: index for index, name in enumerate(("selagraph-rs", "selagraph-py", "selagraph-ruby", "selagraph-ts"))}
+    order = {name: index for index, name in enumerate(RUNTIME_NAMES)}
     runtimes.sort(key=lambda runtime: (order.get(runtime["name"], len(order)), runtime["name"]))
     data["runtimes"] = runtimes
     data["updated"] = max(data.get("updated", recorded), recorded)
+    problems = check_matrix(data)
+    if problems:
+        for problem in problems:
+            print("FAIL", problem)
+        return 1
     write_yaml(data)
     write_rendered(data)
-    problems = check_matrix(data)
-    for problem in problems:
-        print("FAIL", problem)
-    if problems:
-        return 1
     print(
         f"recorded {args.name} against suite {summary['digest'][:23]} "
         f"({summary['cases']} cases): {entry['status']}"
@@ -383,21 +584,29 @@ def record(args) -> int:
     return 0
 
 
+def matrix_problems(data: dict) -> list[str]:
+    """The matrix is valid, current against the suite, and its rendered pages
+    are fresh."""
+    problems = check_matrix(data)
+    if problems:
+        return problems
+    if not MATRIX_MD.is_file() or MATRIX_MD.read_text() != render_markdown(data):
+        problems.append(
+            f"{MATRIX_MD.relative_to(ROOT)}: the rendered page is stale; "
+            "run `python3 tools/matrix.py render`"
+        )
+    if not MATRIX_JSON.is_file() or MATRIX_JSON.read_text() != render_json(data):
+        problems.append(
+            f"{MATRIX_JSON.relative_to(ROOT)}: the rendered page data is stale; "
+            "run `python3 tools/matrix.py render`"
+        )
+    return problems
+
+
 def check() -> int:
     try:
         data = load_matrix()
-        problems = check_matrix(data)
-        if not problems:
-            if not MATRIX_MD.is_file() or MATRIX_MD.read_text() != render_markdown(data):
-                problems.append(
-                    f"{MATRIX_MD.relative_to(ROOT)}: the rendered page is stale; "
-                    "run `python3 tools/matrix.py render`"
-                )
-            if not MATRIX_JSON.is_file() or MATRIX_JSON.read_text() != render_json(data):
-                problems.append(
-                    f"{MATRIX_JSON.relative_to(ROOT)}: the rendered page data is stale; "
-                    "run `python3 tools/matrix.py render`"
-                )
+        problems = matrix_problems(data)
     except MatrixError as error:
         print(f"matrix: {error}", file=sys.stderr)
         return 1
@@ -409,6 +618,34 @@ def check() -> int:
         f"matrix is current: {len(data['runtimes'])} runtimes, "
         f"suite {data['suite']['cases']} cases, digest {data['suite']['digest'][:23]}"
     )
+    return 0
+
+
+def check_releases_command() -> int:
+    """`check`, and the runtime rows record the latest published releases."""
+    try:
+        data = load_matrix()
+        problems = matrix_problems(data)
+        latest = latest_releases()
+        if not problems:
+            problems.extend(check_releases(data, latest))
+    except MatrixError as error:
+        print(f"matrix: {error}", file=sys.stderr)
+        return 1
+    for problem in problems:
+        print("FAIL", problem)
+    if problems:
+        return 1
+    print(
+        "matrix releases are current: "
+        + ", ".join(f"{name} {latest[name]}" for name in RUNTIME_NAMES)
+    )
+    return 0
+
+
+def digest() -> int:
+    summary = suite_summary()
+    print(summary["digest"])
     return 0
 
 
@@ -428,6 +665,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("check")
+    subparsers.add_parser("check-releases")
+    subparsers.add_parser("digest")
     subparsers.add_parser("render")
     record_parser = subparsers.add_parser("record")
     record_parser.add_argument("--name", required=True)
@@ -437,11 +676,20 @@ def main(argv: list[str] | None = None) -> int:
     record_parser.add_argument("--engine-version", required=True)
     record_parser.add_argument("--recorded", default=None)
     record_parser.add_argument("--source", default=None)
+    record_parser.add_argument(
+        "--suite-digest",
+        default=None,
+        help="the suite digest the release CI ran; refuses a stale result",
+    )
     record_parser.add_argument("--result", required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "check":
             return check()
+        if args.command == "check-releases":
+            return check_releases_command()
+        if args.command == "digest":
+            return digest()
         if args.command == "render":
             return render()
         return record(args)

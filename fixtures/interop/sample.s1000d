@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dmodule xmlns="http://www.s1000d.org/S1000D_6/xml_schema_flat" xmlns:xlink="http://www.w3.org/1999/xlink" id="DMC-SELAGRAPH-AAA-D00-00-00-00A-000A-A">
+  <identAndStatusSection>
+    <dmAddress>
+      <dmIdent>
+        <dmCode modelIdentCode="SELAGRAPH" systemDiffCode="AAA" systemCode="D00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="000" infoCodeVariant="A" itemLocationCode="A"/>
+        <language languageIsoCode="en" countryIsoCode="US"/>
+        <issueInfo issueNumber="001" inWork="00"/>
+        <dmTitle><techName>Rice data module</techName></dmTitle>
+      </dmIdent>
+      <dmAddressItems><issueDate year="2026"/></dmAddressItems>
+    </dmAddress>
+    <dmStatus issueType="new"/>
+  </identAndStatusSection>
+  <content>
+    <description>
+      <levelledPara>
+        <title>Requirements</title>
+        <para>Moisture shall not exceed 15 %.</para>
+        <randomList>
+          <listItem><para>rice</para></listItem>
+          <listItem><para>paddy</para></listItem>
+        </randomList>
+        <table id="t1">
+          <title>Defect tolerance</title>
+          <tgroup cols="2"><tbody><row><entry>Paddy</entry><entry>2.5</entry></row></tbody></tgroup>
+        </table>
+        <figure><title>Rice grain</title><graphic infoEntityIdent="img/grain.png"/></figure>
+        <verbatim>puts "Hello"</verbatim>
+        <note><para>Only full red husked rice is considered.</para></note>
+      </levelledPara>
+    </description>
+  </content>
+</dmodule>

@@ -1,0 +1,9 @@
+{
+  "title": "node",
+  "type": "object",
+  "$dynamicAnchor": "node",
+  "properties": {
+    "next": {"$dynamicRef": "#node"},
+    "kind": {"type": "string", "enum": ["a", "b", "c"], "not": {"const": "b"}}
+  }
+}

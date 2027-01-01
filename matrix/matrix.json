@@ -3,14 +3,14 @@
   "suite": {
     "name": "selagraph-conformance",
     "edition": 5,
-    "digest": "sha3-256:668d8e21bfd45bd7f65b2fac9d77deabb2c5edd87634ad61e74dceec78d27e93",
-    "cases": 527,
+    "digest": "sha3-256:6024a01f42de3f4d5f90a42ec17484bc144b740b1fdbe8638a11d1eb1e281319",
+    "cases": 686,
     "classes": {
       "reader": 25,
-      "evaluator": 49,
-      "validator": 114,
-      "projector": 151,
-      "engine": 527
+      "evaluator": 54,
+      "validator": 131,
+      "projector": 197,
+      "engine": 686
     }
   },
   "updated": "2027-01-01",
@@ -19,10 +19,10 @@
       "name": "selagraph-rs",
       "repository": "selagraph/selagraph-rs",
       "kind": "engine",
-      "runtime_version": "0.0.19",
-      "engine_version": "0.0.19",
+      "runtime_version": "0.0.21",
+      "engine_version": "0.0.21",
       "recorded": "2027-01-01",
-      "source": "local build of selagraph/selagraph-rs 0.0.19 (origin/main 26e3028); `selagraph test --conformance testsuite --class <class>` for every class",
+      "source": "release selagraph-cli-v0.0.21 (selagraph-aarch64-apple-darwin binary); `selagraph test --conformance testsuite --class <class>` for every class: 0 failed",
       "status": "pass",
       "classes": {
         "reader": {
@@ -30,19 +30,19 @@
           "failed": 0
         },
         "evaluator": {
-          "passed": 49,
+          "passed": 54,
           "failed": 0
         },
         "validator": {
-          "passed": 114,
+          "passed": 131,
           "failed": 0
         },
         "projector": {
-          "passed": 151,
+          "passed": 197,
           "failed": 0
         },
         "engine": {
-          "passed": 527,
+          "passed": 686,
           "failed": 0
         }
       }
@@ -51,9 +51,10 @@
       "name": "selagraph-py",
       "repository": "selagraph/selagraph-py",
       "kind": "binding",
-      "runtime_version": "0.0.7",
-      "engine_version": "0.0.19",
+      "runtime_version": "0.0.8",
+      "engine_version": "0.0.20",
       "recorded": "2027-01-01",
+      "source": "PyPI selagraph 0.0.8 (wheel selagraph-0.0.8-py3-none-macosx_11_0_arm64.whl, bundled engine 0.0.20); selagraph.test(testsuite) -> ok true, 686 passed, 0 failed",
       "status": "pass",
       "classes": {
         "reader": {
@@ -61,23 +62,86 @@
           "failed": 0
         },
         "evaluator": {
-          "passed": 49,
+          "passed": 54,
           "failed": 0
         },
         "validator": {
-          "passed": 114,
+          "passed": 131,
           "failed": 0
         },
         "projector": {
-          "passed": 151,
+          "passed": 197,
           "failed": 0
         },
         "engine": {
-          "passed": 527,
+          "passed": 686,
           "failed": 0
         }
-      },
-      "source": "local run of selagraph-py 0.0.7 bound to selagraph-ffi 0.0.19; selagraph.test(testsuite) -> ok true, 527 passed, 0 failed"
+      }
+    },
+    {
+      "name": "selagraph-ruby",
+      "repository": "selagraph/selagraph-ruby",
+      "kind": "binding",
+      "runtime_version": "0.0.9",
+      "engine_version": "0.0.20",
+      "recorded": "2027-01-01",
+      "source": "RubyGems selagraph 0.0.9-arm64-darwin (bundled engine 0.0.20); Selagraph.test(testsuite) -> ok true, 686 passed, 0 failed",
+      "status": "pass",
+      "classes": {
+        "reader": {
+          "passed": 25,
+          "failed": 0
+        },
+        "evaluator": {
+          "passed": 54,
+          "failed": 0
+        },
+        "validator": {
+          "passed": 131,
+          "failed": 0
+        },
+        "projector": {
+          "passed": 197,
+          "failed": 0
+        },
+        "engine": {
+          "passed": 686,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "name": "selagraph-ts",
+      "repository": "selagraph/selagraph-ts",
+      "kind": "binding",
+      "runtime_version": "0.0.9",
+      "engine_version": "0.0.21",
+      "recorded": "2027-01-01",
+      "source": "npm selagraph 0.0.9 (bundled engine wasm 0.0.21); selagraph.test(testsuite) -> ok true, 686 passed, 0 failed",
+      "status": "pass",
+      "classes": {
+        "reader": {
+          "passed": 25,
+          "failed": 0
+        },
+        "evaluator": {
+          "passed": 54,
+          "failed": 0
+        },
+        "validator": {
+          "passed": 131,
+          "failed": 0
+        },
+        "projector": {
+          "passed": 197,
+          "failed": 0
+        },
+        "engine": {
+          "passed": 686,
+          "failed": 0
+        }
+      }
     }
   ]
 }

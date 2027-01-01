@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grammar xmlns="http://relaxng.org/ns/structure/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <start>
+    <ref name="paddy"/>
+  </start>
+  <define name="paddy">
+    <element name="paddy">
+      <attribute name="code"><text/></attribute>
+      <element name="mass"><data type="decimal"/></element>
+      <optional><element name="moisture"><data type="decimal"/></element></optional>
+      <zeroOrMore><ref name="grain"/></zeroOrMore>
+      <choice><element name="note"><text/></element></choice>
+    </element>
+  </define>
+  <define name="grain">
+    <element name="grain">
+      <attribute name="variety"><text/></attribute>
+    </element>
+  </define>
+</grammar>

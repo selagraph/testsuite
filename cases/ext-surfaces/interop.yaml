@@ -1,0 +1,302 @@
+# Selagraph Extension 2 — Interoperability document surfaces: a document in
+# an interchange format is read through its surface into the model graph.
+# NISO STS, JATS, DITA (topic and map), S1000D (data module and BREX), iiRDS,
+# AAS JSON, LinkML, SHACL, OWL and XLIFF 2.2 each import through `include`.
+cases:
+  - id: ext-surfaces/interop/001
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.jats"
+    expect:
+      node: iso-standard.document
+      title: Rice — Specification and Test Methods
+      slots:
+        meta.doi-id: 10.1000/jrs.2026.001
+        meta.journal-title: Journal of Rice Science
+        meta.jats-version: "1.4"
+        meta.volume: "12"
+        meta.issue: "3"
+        meta.year: "2026"
+  - id: ext-surfaces/interop/002
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.jats"
+    expect:
+      node: iso-standard.section.scope
+      id: sec-scope
+      title: Scope
+      slots:
+        title-from: iso-standard.scope
+  - id: ext-surfaces/interop/003
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.niso-sts"
+    expect:
+      node: iso-standard.document
+      title: Rice — Specification
+      slots:
+        meta.designation: ISO 17301
+        meta.docnumber: "17301"
+        meta.standard_type: iso
+        meta.standard_development_stage: "60"
+  - id: ext-surfaces/interop/004
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.niso-sts"
+    expect:
+      node: iso-standard.section.scope
+      id: scope
+      title: Scope
+      slots:
+        title-from: iso-standard.scope
+  - id: ext-surfaces/interop/005
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.dita"
+    expect:
+      node: iso-standard.document
+      title: Rice Guide
+      slots:
+        meta.dita-kind: topic
+        meta.dita-topic-id: rice
+        meta.dita-version: "1.3"
+  - id: ext-surfaces/interop/006
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.dita"
+    expect:
+      node: iso-standard.section.scope
+      id: scope
+      title: Scope
+      slots:
+        title-from: iso-standard.scope
+  - id: ext-surfaces/interop/007
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.dita-map.dita"
+    expect:
+      node: iso-standard.document
+      title: Rice Map
+      slots:
+        meta.dita-kind: map
+        meta.dita-version: "1.3"
+  - id: ext-surfaces/interop/008
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.dita-map.dita"
+    expect:
+      node: dita.topicref
+      slots:
+        href: scope.dita
+        title: Scope
+  - id: ext-surfaces/interop/009
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.s1000d"
+    expect:
+      node: iso-standard.document
+      title: Rice data module
+      slots:
+        meta.s1000d-kind: dmodule
+        meta.dmodule-id: DMC-SELAGRAPH-AAA-D00-00-00-00A-000A-A
+        meta.dmcode-model-ident-code: SELAGRAPH
+        meta.language: en
+        meta.country: US
+  - id: ext-surfaces/interop/010
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.brex.s1000d"
+    expect:
+      node: iso-standard.document
+      title: Rice BREX
+      slots:
+        meta.s1000d-kind: brex
+  - id: ext-surfaces/interop/011
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.brex.s1000d"
+    expect:
+      node: s1000d.brex-rule
+      id: BR-002
+      slots:
+        object-path: //para
+        rule-kind: structure
+        allowed: false
+  - id: ext-surfaces/interop/012
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.iirds"
+    expect:
+      node: iirds.package
+      title: Rice handbook
+      slots:
+        identifier: DOC-001
+        iri: urn:selagraph:iirds:package:sample
+        title-lang: en
+  - id: ext-surfaces/interop/013
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.iirds"
+    expect:
+      node: iirds.topic
+      title: Scope
+      slots:
+        iri: urn:selagraph:iirds:topic:scope
+        relates-to: urn:selagraph:iirds:content:1
+        title-lang: en
+  - id: ext-surfaces/interop/014
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.aas"
+    expect:
+      node: aas.asset-administration-shell
+      title: RiceShell
+      slots:
+        id-short: RiceShell
+        aas-id: urn:example:aas:rice-shell
+        asset-kind: Instance
+        global-asset-id: urn:example:asset:rice
+  - id: ext-surfaces/interop/015
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.aas"
+    expect:
+      node: aas.submodel
+      title: RiceSubmodel
+      slots:
+        id-short: RiceSubmodel
+        aas-id: urn:example:aas:rice-submodel
+        kind: Instance
+  - id: ext-surfaces/interop/016
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/rice.linkml"
+    expect:
+      node: linkml.schema
+      title: Rice model
+      slots:
+        name: rice
+        schema-id: https://example.org/rice
+        default-prefix: rice
+        default-range: string
+        description: A small LinkML model of rice.
+  - id: ext-surfaces/interop/017
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/rice.linkml"
+    expect:
+      node: linkml.class
+      title: Sample
+      slots:
+        description: A rice sample.
+        slots: [mass, moisture]
+  - id: ext-surfaces/interop/018
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/rice.linkml"
+    expect:
+      node: linkml.slot
+      title: mass
+      slots:
+        description: Mass in grams.
+        range: decimal
+  - id: ext-surfaces/interop/019
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.shacl"
+    expect:
+      node: shacl.shapes-graph
+      slots:
+        shacl-version: "1.2"
+  - id: ext-surfaces/interop/020
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.shacl"
+    expect:
+      node: shacl.node-shape
+      title: SampleShape
+      slots:
+        name: Sample
+        iri: https://example.org/rice#SampleShape
+        target-class: https://example.org/rice#Sample
+        description: A rice sample.
+  - id: ext-surfaces/interop/021
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.owl"
+    expect:
+      node: owl.ontology
+      slots:
+        iri: https://example.org/rice
+        label: Rice ontology
+  - id: ext-surfaces/interop/022
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.owl"
+    expect:
+      node: owl.class
+      title: Sample
+      slots:
+        iri: https://example.org/rice#Sample
+        label: Sample
+        sub-class-of: https://example.org/rice#Grain
+        comment: A rice sample.
+  - id: ext-surfaces/interop/023
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.owl"
+    expect:
+      node: owl.object-property
+      title: hasGrade
+      slots:
+        iri: https://example.org/rice#hasGrade
+        domain: https://example.org/rice#Sample
+        range: https://example.org/rice#Grade
+        label: has grade
+  - id: ext-surfaces/interop/024
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.xliff"
+    expect:
+      node: xliff.document
+      slots:
+        version: "2.2"
+        src-lang: en
+        trg-lang: ja
+  - id: ext-surfaces/interop/025
+    clause: ext-surfaces#document-surfaces
+    kind: read
+    input: |
+      include "fixtures/interop/sample.xliff"
+    expect:
+      node: xliff.unit
+      id: u1
+      slots:
+        title: title
+        file: f1
+        source: Rice — Specification
+        target: 米 — 仕様

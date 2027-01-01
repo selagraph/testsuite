@@ -1,0 +1,126 @@
+# Selagraph Extension 1 — Constraints: a value is checked against the enum,
+# the pattern, the bounds and the permitted values of its slot (SG-Type-004,
+# SG-Type-016), and a derived slot that depends on itself is SG-Type-015.
+cases:
+  - id: ext-model/constraints/001
+    clause: ext-model#constraints
+    kind: evaluate
+    input: |
+      use bounded from "schemas/bounded.schema.json"
+    expr: model.describe("bounded.bounded").slot-details.score.minimum
+    expect:
+      value: 0
+  - id: ext-model/constraints/002
+    clause: ext-model#constraints
+    kind: evaluate
+    input: |
+      use bounded from "schemas/bounded.schema.json"
+    expr: model.describe("bounded.bounded").slot-details.score.maximum
+    expect:
+      value: 100
+  - id: ext-model/constraints/003
+    clause: ext-model#constraints
+    kind: evaluate
+    input: |
+      use bounded from "schemas/bounded.schema.json"
+    expr: model.describe("bounded.bounded").slot-details.score.multiple-of
+    expect:
+      value: 5
+  - id: ext-model/constraints/004
+    clause: ext-model#constraints
+    kind: evaluate
+    input: |
+      use bounded from "schemas/bounded.schema.json"
+    expr: model.describe("bounded.bounded").slot-details.code.min-length
+    expect:
+      value: 2
+  - id: ext-model/constraints/005
+    clause: ext-model#constraints
+    kind: evaluate
+    input: |
+      use bounded from "schemas/bounded.schema.json"
+    expr: model.describe("bounded.bounded").slot-details.kind.const
+    expect:
+      value: fixed
+  - id: ext-model/constraints/006
+    clause: ext-model#constraints
+    kind: diagnose
+    input: |
+      use bounded from "schemas/bounded.schema.json"
+
+      {
+      type: bounded.bounded
+      id: b1
+      score: 50
+      code: AB
+      kind: fixed
+      }
+    expect:
+      codes: []
+  - id: ext-model/constraints/007
+    clause: ext-model#constraints
+    kind: diagnose
+    input: |
+      use bounded from "schemas/bounded.schema.json"
+
+      {
+      type: bounded.bounded
+      id: b1
+      score: 200
+      }
+    expect:
+      codes: [SG-Type-016]
+  - id: ext-model/constraints/008
+    clause: ext-model#constraints
+    kind: diagnose
+    input: |
+      use bounded from "schemas/bounded.schema.json"
+
+      {
+      type: bounded.bounded
+      id: b1
+      score: 52
+      }
+    expect:
+      codes: [SG-Type-016]
+  - id: ext-model/constraints/009
+    clause: ext-model#constraints
+    kind: diagnose
+    input: |
+      use bounded from "schemas/bounded.schema.json"
+
+      {
+      type: bounded.bounded
+      id: b1
+      score: 50
+      code: A
+      }
+    expect:
+      codes: [SG-Type-016]
+  - id: ext-model/constraints/010
+    clause: ext-model#constraints
+    kind: diagnose
+    input: |
+      use bounded from "schemas/bounded.schema.json"
+
+      {
+      type: bounded.bounded
+      id: b1
+      score: 50
+      kind: other
+      }
+    expect:
+      codes: [SG-Type-004]
+  - id: ext-model/constraints/011
+    clause: ext-model#constraints
+    kind: diagnose
+    input: |
+      use m from "fixtures/models/derived-cycle.selm"
+
+      {
+      type: m.loop
+      id: l1
+      read: = this.a
+      }
+    expect:
+      codes: [SG-Type-015]

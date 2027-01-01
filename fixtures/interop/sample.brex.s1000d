@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<brex xmlns="http://www.s1000d.org/S1000D_6/xml_schema_flat">
+  <identAndStatusSection>
+    <dmAddress><dmIdent><dmTitle><techName>Rice BREX</techName></dmTitle></dmIdent></dmAddress>
+  </identAndStatusSection>
+  <content>
+    <nonContextRules>
+      <objectUseRule objectUseRuleId="BR-001">
+        <objectDescription>Every data module carries a title.</objectDescription>
+      </objectUseRule>
+    </nonContextRules>
+    <contextRules>
+      <structureObjectRule structureObjectRuleId="BR-002" objectPath="//para" allowedObjectFlag="0">
+        <objectUse>Para is allowed.</objectUse>
+      </structureObjectRule>
+    </contextRules>
+  </content>
+</brex>

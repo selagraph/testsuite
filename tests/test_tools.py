@@ -8,6 +8,7 @@ repository root.
 from __future__ import annotations
 
 import copy
+import json
 import sys
 import tempfile
 import unittest
@@ -18,6 +19,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import clauses  # noqa: E402
 import coverage  # noqa: E402
 import matrix  # noqa: E402
+import validate  # noqa: E402
 
 SANDBOX = """= Example
 
@@ -121,7 +123,7 @@ class CoverageTest(unittest.TestCase):
         policy = coverage.load_policy()
         self.assertEqual(coverage.check_targets(report, policy), [])
         self.assertEqual(coverage.check_report_freshness(report), [])
-        self.assertEqual(report["cases"], 527)
+        self.assertEqual(report["cases"], 686)
         self.assertEqual(report["clause_coverage"], coverage.ratio(
             report["covered_clauses"], report["clauses"]
         ))
@@ -149,6 +151,17 @@ class CoverageTest(unittest.TestCase):
         policy["documents"]["core-1"]["shall_coverage"] = 0.99
         problems = coverage.check_targets(report, policy)
         self.assertTrue(any("core-1" in problem and "below the target" in problem for problem in problems))
+
+
+class ProposedCorpusTest(unittest.TestCase):
+    def test_proposed_compliance_corpus_is_complete(self):
+        from jsonschema import Draft202012Validator
+
+        schema = json.loads((ROOT / "schema" / "case.schema.json").read_text())
+        problems: list[str] = []
+        count = validate.validate_proposed(Draft202012Validator(schema), problems)
+        self.assertEqual(count, 29)
+        self.assertEqual(problems, [])
 
 
 class MatrixTest(unittest.TestCase):
@@ -180,8 +193,117 @@ class MatrixTest(unittest.TestCase):
         self.assertEqual(data["suite"]["cases"], summary["cases"])
         self.assertEqual(data["suite"]["classes"], summary["classes"])
         self.assertEqual(data["suite"]["digest"], summary["digest"])
+        markdown = matrix.render_markdown(data)
+        for name in matrix.RUNTIME_NAMES:
+            self.assertEqual(markdown.count(f"| `{name}` |"), 1)
         self.assertEqual(
-            matrix.render_markdown(data).count("| `selagraph-rs` |"), 1
+            [runtime["name"] for runtime in data["runtimes"]],
+            list(matrix.RUNTIME_NAMES),
+        )
+
+    def test_all_four_runtime_rows_are_required(self):
+        data = copy.deepcopy(matrix.load_matrix())
+        data["runtimes"] = [
+            runtime
+            for runtime in data["runtimes"]
+            if runtime["name"] != "selagraph-ruby"
+        ]
+        problems = matrix.check_matrix(data)
+        self.assertTrue(
+            any("selagraph-ruby" in problem and "no row" in problem for problem in problems)
+        )
+
+    def test_runtime_identity_and_version_are_checked(self):
+        data = copy.deepcopy(matrix.load_matrix())
+        data["runtimes"][0]["repository"] = "selagraph/other"
+        self.assertTrue(
+            any("repository" in problem for problem in matrix.check_matrix(data))
+        )
+        data = copy.deepcopy(matrix.load_matrix())
+        data["runtimes"][0]["kind"] = "binding"
+        self.assertTrue(
+            any("kind" in problem for problem in matrix.check_matrix(data))
+        )
+        data = copy.deepcopy(matrix.load_matrix())
+        data["runtimes"][1]["runtime_version"] = None
+        self.assertTrue(
+            any("runtime version" in problem for problem in matrix.check_matrix(data))
+        )
+
+    def test_release_version_parsers(self):
+        self.assertEqual(
+            matrix.latest_engine_release(
+                {"crate": {"max_stable_version": "0.0.21"}, "versions": []}
+            ),
+            "0.0.21",
+        )
+        self.assertEqual(
+            matrix.latest_engine_release(
+                {
+                    "crate": {},
+                    "versions": [
+                        {"num": "0.0.20"},
+                        {"num": "0.0.21"},
+                        {"num": "0.0.22", "yanked": True},
+                    ],
+                }
+            ),
+            "0.0.21",
+        )
+        self.assertEqual(
+            matrix.latest_python_release({"info": {"version": "0.0.8"}}), "0.0.8"
+        )
+        self.assertEqual(
+            matrix.latest_ruby_release(
+                [
+                    {"number": "0.0.9"},
+                    {"number": "0.0.10"},
+                    {"number": "0.1.0.pre", "prerelease": True},
+                ]
+            ),
+            "0.0.10",
+        )
+        self.assertEqual(
+            matrix.latest_npm_release({"dist-tags": {"latest": "0.0.8"}}), "0.0.8"
+        )
+
+    def test_release_drift_fails(self):
+        data = matrix.load_matrix()
+        latest = {
+            runtime["name"]: runtime["runtime_version"]
+            for runtime in data["runtimes"]
+        }
+        self.assertEqual(matrix.check_releases(data, latest), [])
+        drifted = dict(latest, **{"selagraph-py": "0.0.9"})
+        problems = matrix.check_releases(data, drifted)
+        self.assertTrue(
+            any("selagraph-py" in problem and "latest published" in problem for problem in problems)
+        )
+        drifted = dict(latest, **{"selagraph-rs": "0.0.22"})
+        problems = matrix.check_releases(data, drifted)
+        self.assertTrue(
+            any("selagraph-rs" in problem and "engine" in problem for problem in problems)
+        )
+
+    def test_latest_releases_reads_every_source(self):
+        payloads = {
+            matrix.RELEASES["selagraph-rs"][1]: {
+                "crate": {"max_stable_version": "0.0.21"}
+            },
+            matrix.RELEASES["selagraph-py"][1]: {"info": {"version": "0.0.8"}},
+            matrix.RELEASES["selagraph-ruby"][1]: [{"number": "0.0.9"}],
+            matrix.RELEASES["selagraph-ts"][1]: {
+                "dist-tags": {"latest": "0.0.8"}
+            },
+        }
+        self.assertEqual(
+            matrix.latest_releases(lambda url: payloads[url]),
+            {
+                "selagraph-rs": "0.0.21",
+                "selagraph-py": "0.0.8",
+                "selagraph-ruby": "0.0.9",
+                "selagraph-ts": "0.0.8",
+            },
         )
 
     def test_stale_suite_digest_fails(self):

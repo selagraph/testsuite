@@ -1,0 +1,21 @@
+@prefix iirds: <https://iirds.tekom.de/iirds#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:selagraph:iirds:package:sample> a iirds:Package ;
+    iirds:coreMetadata _:core ;
+    iirds:has-document <urn:selagraph:iirds:document:sample> .
+
+_:core a iirds:CoreMetadata ;
+    iirds:has-title "Rice handbook"@en ;
+    iirds:has-identifier [ a iirds:Identifier ; iirds:identifierValue "DOC-001" ] .
+
+<urn:selagraph:iirds:document:sample> a iirds:Document ;
+    iirds:has-title "Rice handbook"@en ;
+    iirds:has-identifier [ a iirds:Identifier ; iirds:identifierValue "DOC-001" ] ;
+    iirds:has-topic <urn:selagraph:iirds:topic:scope> .
+
+<urn:selagraph:iirds:topic:scope> a iirds:Topic ;
+    iirds:has-title "Scope"@en ;
+    iirds:has-topic-type <https://iirds.tekom.de/iirds#TopicType> ;
+    iirds:relates-to-information-unit <urn:selagraph:iirds:content:1> .

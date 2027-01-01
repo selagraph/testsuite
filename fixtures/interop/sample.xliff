@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.2" srcLang="en" trgLang="ja">
+  <file id="f1">
+    <unit id="u1" name="title">
+      <segment><source>Rice — Specification</source><target>米 — 仕様</target></segment>
+    </unit>
+    <unit id="u2" name="scope">
+      <segment><source>This document specifies rice.</source><target>この文書は米を規定する。</target></segment>
+    </unit>
+  </file>
+</xliff>

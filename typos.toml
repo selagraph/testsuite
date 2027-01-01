@@ -14,3 +14,6 @@ lutaml = "lutaml"
 Oryza = "Oryza"
 # AOCS Official Method Ba Ai 4-91, cited by the rice reference document
 Ba = "Ba"
+# Asset Administration Shell (IDTA 02004), the AAS interop surface
+AAS = "AAS"
+aas = "aas"
