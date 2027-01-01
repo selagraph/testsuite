@@ -19,10 +19,9 @@
       "name": "selagraph-rs",
       "repository": "selagraph/selagraph-rs",
       "kind": "engine",
-      "runtime_version": "0.0.21",
-      "engine_version": "0.0.21",
+      "runtime_version": "0.0.22",
+      "engine_version": "0.0.22",
       "recorded": "2027-01-01",
-      "source": "release selagraph-cli-v0.0.21 (selagraph-aarch64-apple-darwin binary); `selagraph test --conformance testsuite --class <class>` for every class: 0 failed",
       "status": "pass",
       "classes": {
         "reader": {
@@ -45,7 +44,8 @@
           "passed": 686,
           "failed": 0
         }
-      }
+      },
+      "source": "selagraph-v0.0.22 release (CI run 53127242845; crates.io selagraph 0.0.22); 686 passed, 0 failed"
     },
     {
       "name": "selagraph-py",
